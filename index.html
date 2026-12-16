@@ -81,6 +81,31 @@ header .hb.pop{animation:popb .3s forwards}
 @keyframes popb{to{transform:scale(1.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.fb-layer,header .hb{display:none}}
 </style>
+
+<style>
+/* ===== extra decoration ===== */
+body{background-image:radial-gradient(color-mix(in srgb,var(--lil) 45%,transparent) 2.5px,transparent 3px),radial-gradient(color-mix(in srgb,var(--peach) 60%,transparent) 2px,transparent 2.5px);background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
+header{padding-bottom:70px}
+header::before{content:"";position:absolute;left:50%;top:84px;width:420px;height:210px;margin-left:-210px;border-radius:210px 210px 0 0;background:radial-gradient(circle at 50% 100%,transparent 0 118px,#ffffff66 119px 132px,#ffc2d4aa 133px 146px,#fff1b8cc 147px 160px,#c7f0dcaa 161px 174px,#bfe9ffaa 175px 188px,#e3d0ffaa 189px 205px,transparent 206px);z-index:1;pointer-events:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg);-webkit-mask:radial-gradient(28px 24px at 50% 0,transparent 98%,#000) 0 0/56px 46px repeat-x;mask:radial-gradient(28px 24px at 50% 0,transparent 98%,#000) 0 0/56px 46px repeat-x;z-index:2}
+.deco{position:absolute;z-index:2;pointer-events:none;font-size:24px;opacity:.9}
+.card{position:relative;border:2px solid color-mix(in srgb,var(--lil) 35%,transparent)}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:repeating-linear-gradient(45deg,#ffc2d4cc 0 8px,#ffe0eacc 8px 16px);border-radius:4px;transform:rotate(-3deg);box-shadow:0 2px 4px #0001}
+.view>.card:nth-of-type(3n+2)::before{background:repeating-linear-gradient(45deg,#c9b2ffcc 0 8px,#e9ddffcc 8px 16px);transform:rotate(2deg)}
+.view>.card:nth-of-type(3n)::before{background:repeating-linear-gradient(45deg,#c7f0dccc 0 8px,#e8fbf1cc 8px 16px);transform:rotate(-1deg)}
+.card::after{content:"✦";position:absolute;top:10px;right:16px;color:#ffd84d;font-size:22px;text-shadow:-22px 14px 0 #ffc2d4}
+.card>h2{display:inline-block;position:relative;width:100%}
+.card>h2::after{content:"";display:block;width:110px;height:10px;margin:6px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 10'%3E%3Cpath d='M2 6 Q11 0 20 6 T38 6 T56 6 T74 6 T92 6 T108 6' fill='none' stroke='%23ff8fab' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.tile{position:relative;overflow:hidden;border:2px dashed #ffffffaa;outline:4px solid transparent}
+.tile::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff55;top:-40px;right:-40px}
+.tile::after{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:#ffffff33;bottom:-20px;left:-14px}
+.tile>*{position:relative;z-index:1}
+nav{left:10px;right:10px;bottom:10px;border-radius:30px;border:2px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 10px 30px -10px #7d5fd655;padding-bottom:6px}
+nav button.on{background:linear-gradient(135deg,var(--lil),var(--peach));color:var(--ink)}
+.need button{background:linear-gradient(135deg,var(--card),var(--bg))}
+footer.kf{text-align:center;padding:26px 16px 10px;font-weight:800;color:var(--soft)}
+footer.kf .hills{height:70px;background:radial-gradient(60px 50px at 20% 100%,var(--mint) 98%,transparent),radial-gradient(80px 60px at 55% 100%,color-mix(in srgb,var(--mint) 70%,var(--lil)) 98%,transparent),radial-gradient(70px 45px at 88% 100%,var(--mint) 98%,transparent);margin:0 -16px}
+</style>
 </head>
 <body>
 
@@ -116,6 +141,7 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
 <header>
   <svg class="cloud" style="top:14px;animation-duration:38s" width="110" height="44" viewBox="0 0 110 44" aria-hidden="true"><path d="M20 40a18 18 0 0 1 4-35 24 24 0 0 1 44 4 16 16 0 0 1 22 31z" fill="#fff"/></svg>
   <svg class="cloud" style="top:120px;animation-duration:55s;animation-delay:-25s;opacity:.6" width="80" height="32" viewBox="0 0 110 44" aria-hidden="true"><path d="M20 40a18 18 0 0 1 4-35 24 24 0 0 1 44 4 16 16 0 0 1 22 31z" fill="#fff"/></svg>
+  <span class="deco" style="left:8%;top:120px">✨</span><span class="deco" style="right:9%;top:150px">💖</span><span class="deco" style="left:14%;top:230px;font-size:18px">⭐</span><span class="deco" style="right:16%;top:250px;font-size:18px">🌸</span>
   <div class="in">
     <div class="top"><span class="logo">Kalma ☁️</span><button class="sos" id="sosBtn" aria-label="Get help now">💗 Need help now</button></div>
     <div class="hero">
@@ -777,6 +803,7 @@ details.tip a{color:var(--pink);font-weight:800}
   <p class="muted" style="padding:0 4px">Kalma is a self-help tool, not a replacement for a doctor, counselor or therapist. If you're in danger, call 911 or the NCMH Crisis Hotline, 1553.</p>
 </section>
 
+<footer class="kf"><div class="hills"></div>Made with 💜 by someone who gets it.<br>Ulap ☁️ &amp; Tala ⭐ are always here.</footer>
 </main>
 
 <!-- NAV -->
