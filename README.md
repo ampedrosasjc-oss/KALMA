@@ -4,9 +4,15 @@ A soft, cozy pocket app for getting through hard moments. Made with Taglish, pas
 
 ## Install it on your phone
 
-1. Open the app link in your phone's browser.
-2. **iPhone (Safari):** tap the Share button, then **Add to Home Screen**.
-3. **Android (Chrome):** tap the ⋮ menu, then **Install app** or **Add to Home screen**.
+Link: **https://tinyurl.com/KalmaTayo**
+
+> 💡 Opened the link inside Instagram or Messenger? Tap **⋯** → **Open in browser** first.
+
+**iPhone (iOS 26):** open in **Safari** → tap **⋯** next to the address bar → **Share** → **Add to Home Screen** → **Add**
+
+**Older iPhone:** open in **Safari** → tap **Share ⬆️** at the bottom → **Add to Home Screen** → **Add**
+
+**Android:** open in **Chrome** → tap **⋮** at the top right → **Install app** → **Install**
 
 It then opens like a normal app, and works even without internet after the first visit.
 
