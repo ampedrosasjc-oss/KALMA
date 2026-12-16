@@ -70,6 +70,17 @@ details.tip summary{justify-content:center;text-align:center}
 .tarm{transform-origin:20% 80%;transform-box:fill-box;animation:wave 1.4s ease-in-out infinite}
 @keyframes wave{50%{transform:rotate(-30deg)}}
 </style>
+
+<style>
+.fb-layer{position:fixed;inset:0;z-index:44;pointer-events:none;overflow:hidden}
+.fbub{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#ffffffee 0 10%,#ffffff33 22%,#c9b2ff33 55%,#ffc2d455 80%,#ffffff88 100%);box-shadow:inset -4px -6px 12px #ffffff66,0 0 0 1.5px #ffffffaa;animation:floatup linear infinite}
+@keyframes floatup{0%{transform:translate(0,0)}25%{transform:translate(18px,-28vh)}50%{transform:translate(-14px,-56vh)}75%{transform:translate(16px,-84vh)}100%{transform:translate(0,-118vh)}}
+main,nav,.tala,.tbub{position:relative;z-index:1}nav,.tala,.tbub{position:fixed}nav{z-index:45}
+header .hb{position:absolute;z-index:3;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 12%,#ffffff44 26%,#ffffff22 70%,#ffffffaa 100%);box-shadow:0 0 0 1.5px #ffffffcc;cursor:pointer;animation:floatup linear infinite;padding:0;min-height:0;border:0}
+header .hb.pop{animation:popb .3s forwards}
+@keyframes popb{to{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fb-layer,header .hb{display:none}}
+</style>
 </head>
 <body>
 
@@ -95,6 +106,7 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
 .cloud{position:absolute;z-index:1;opacity:.85;animation:float-x linear infinite}
 @keyframes float-x{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
 </style>
+<div class="fb-layer" id="fbLayer" aria-hidden="true"></div>
 <div class="sky" aria-hidden="true">
   <div class="blob" style="width:300px;height:300px;background:#c9b2ff;top:30%;left:-80px"></div>
   <div class="blob" style="width:260px;height:260px;background:#ffd6c2;top:60%;right:-60px;animation-delay:-6s"></div>
@@ -1217,6 +1229,14 @@ let tbT=null,curView='home';
 function talaSay(t){const b=$('tbub');b.textContent=t;b.classList.add('on');clearTimeout(tbT);tbT=setTimeout(()=>b.classList.remove('on'),4500)}
 $('tala').onclick=()=>talaSay(talaExtra[Math.floor(Math.random()*talaExtra.length)]);
 setTimeout(()=>talaSay(talaMsgs.home),1500);
+
+// FLOATING BUBBLES
+{const L=$('fbLayer');for(let i=0;i<14;i++){const b=document.createElement('span');b.className='fbub';const sz=14+Math.random()*46;b.style.width=b.style.height=sz+'px';b.style.left=(Math.random()*96)+'%';b.style.animationDuration=(14+Math.random()*16)+'s';b.style.animationDelay=(-Math.random()*30)+'s';b.style.opacity=.35+Math.random()*.4;L.appendChild(b)}
+ const H=document.querySelector('header');let popsN=0;
+ function hb(){const b=document.createElement('button');b.className='hb';b.setAttribute('aria-label','Pop bubble');const sz=26+Math.random()*30;b.style.width=b.style.height=sz+'px';b.style.left=(4+Math.random()*88)+'%';const d=7+Math.random()*6;b.style.animationDuration=d+'s';
+   b.onclick=e=>{e.stopPropagation();b.classList.add('pop');popsN++;if(popsN%5===0&&typeof talaSay==='function')talaSay(popsN+' bubbles popped! Hehe 🫧');setTimeout(()=>b.remove(),300)};
+   H.appendChild(b);setTimeout(()=>b.remove(),d*1000)}
+ for(let i=0;i<3;i++)setTimeout(hb,i*900);setInterval(()=>{if(document.querySelectorAll('header .hb').length<7)hb()},1600)}
 
 // JOURNAL
 function when(t){const d=new Date(t);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
