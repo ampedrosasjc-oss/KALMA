@@ -242,7 +242,7 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
       <div class="row"><button class="chip sel" id="voOn" aria-pressed="true">🔊 Voice guide: on</button><button class="chip" data-l="en" id="voEn">English</button><button class="chip" data-l="fil" id="voFil">Tagalog</button><button class="chip sel" id="voZen" aria-pressed="true">🔔 Bell: on</button></div>
       <div class="row" style="margin-top:8px"><select id="voPick" aria-label="Voice" style="max-width:240px;font-size:15px;border-radius:12px;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)"></select><button class="chip" id="voTry">▶ Try</button></div>
       <p class="muted" id="voNote" style="text-align:center;font-size:13px;margin:6px 0 0"></p>
-      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v17</p>
+      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v18</p>
     </div>
     <div class="stage"><div class="bub" id="bub">Tap start</div></div>
     <div class="row"><button id="bStart" style="background:var(--pink);color:#fff">Start</button><span class="muted" id="bCount" style="align-self:center"></span></div>
@@ -1845,7 +1845,6 @@ cats();pal();draw();rules()}
    // soft bamboo pulse on the off-beats
    if(pos===3||pos===7)bamboo(t,.022,.4);if(pos===5&&Math.random()<.4)bamboo(t,.016,-.4);
    // capiz sparkle now and then
-   if(pos===4&&bar%2===1&&Math.random()<.7)capiz(t);
    nextT+=E8;step++}}
  function vol(){if(!m)return;const t=ac.currentTime;m.gain.cancelScheduledValues(t);m.gain.setTargetAtTime(on&&!document.hidden?(duck?.3:1.6):0,t,.9)}
  function start(){if(started||!on)return;if(!init())return;if(ac.state==='suspended')ac.resume();started=true;nextT=ac.currentTime+.15;step=0;vol();sched=setInterval(schedule,180);schedule()}
