@@ -1,5 +1,5 @@
 // Kalma offline support: keeps the app working without internet.
-const CACHE = 'kalma-v9';
+const CACHE = 'kalma-v10';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', e => {

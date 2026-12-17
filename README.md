@@ -21,6 +21,8 @@ It then opens like a normal app, and works even without internet after the first
 - **Need help now:** one-tap Philippine crisis hotlines (NCMH 1553, Hopeline PH, 911) and a personal safety plan
 - **Ride the urge, Breathe, Ground me:** coping tools for hard moments
 - **Love:** self-compassion break, butterfly hug, self-love bingo, love notes, things I like about me, letter to future me
+- **Open When…:** warm letters for hard moments, plus letters to your future self
+- **Alaga:** take care of Mochi the cat by taking care of yourself
 - **Tahan:** build your own cozy, safe home (tahanan), room by room
 - **Play corner:** bubble wrap, doodle pad, reasons jar, little plant, fish pond, memory match, wish sky, kindness wheel, pet the kitty, bubble blower, color mandala, inner weather, pop the worries, flip a thought
 - **Calm sounds, 3 good things, mood diary**
