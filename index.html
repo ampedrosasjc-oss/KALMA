@@ -241,6 +241,7 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
       <div class="row"><button class="chip sel" id="voOn" aria-pressed="true">🔊 Voice guide: on</button><button class="chip sel" data-l="fil" id="voFil">Tagalog</button><button class="chip" data-l="en" id="voEn">English</button></div>
       <div class="row" style="margin-top:8px"><select id="voPick" aria-label="Voice" style="max-width:240px;font-size:15px;border-radius:12px;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)"></select><button class="chip" id="voTry">▶ Try</button></div>
       <p class="muted" id="voNote" style="text-align:center;font-size:13px;margin:6px 0 0"></p>
+      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v14</p>
     </div>
     <div class="stage"><div class="bub" id="bub">Tap start</div></div>
     <div class="row"><button id="bStart" style="background:var(--pink);color:#fff">Start</button><span class="muted" id="bCount" style="align-self:center"></span></div>
@@ -1101,6 +1102,7 @@ const VO_TXT={fil:{'Breathe in':['Huminga nang malalim…','Langhapin… dahan-d
  en:{'Breathe in':['Breathe in… slowly…','Breathe in… through your nose…','Breathe in… deep…'],'Hold':['Hold…','Gently hold…'],'Breathe out':['And breathe out… slowly…','Let it all go…','Breathe out… nice and slow…'],
   start:"Let's breathe together. Just follow the bubble.",cheer:["You're doing great.","I'm right here with you.","You are safe right now.","One breath at a time.","Notice how you feel a little lighter."]}};
 const tts=('speechSynthesis' in window)?window.speechSynthesis:null;
+function voSession(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}voSession();
 function voices(){if(!tts)return[];const all=tts.getVoices();const want=VO.lang==='fil'?['fil','tl']:['en'];
  let v=all.filter(x=>want.some(w=>x.lang.toLowerCase().startsWith(w)));
  if(!v.length&&VO.lang==='fil')v=all.filter(x=>x.lang.toLowerCase().startsWith('en'));
@@ -1115,19 +1117,20 @@ let voHeard=false,voChecked=false;
 function say(t,force){if(!tts||(!VO.on&&!force))return;try{
  // iOS bug: cancel() right before speak() can silence the next line, so only cancel if still talking
  if(tts.speaking||tts.pending)tts.cancel();if(tts.paused)tts.resume();
- const u=new SpeechSynthesisUtterance(t);const v=voices();const pick=v.find(x=>x.name===VO.voice)||v[0];if(pick){u.voice=pick;u.lang=pick.lang}else u.lang=VO.lang==='fil'?'fil-PH':'en-US';
- u.rate=.82;u.pitch=1.05;u.volume=1;u.onstart=()=>{voHeard=true;$('voNote').dataset.err='';};
+ const u=new SpeechSynthesisUtterance(t);const v=voices();const pick=v.find(x=>x.name===VO.voice)||v[0];if(pick){u.voice=pick;u.lang=pick.lang}else{const all=tts.getVoices();const fil=all.find(x=>/^(fil|tl)/i.test(x.lang));u.lang=(VO.lang==='fil'&&fil)?fil.lang:'en-US'}
+ u.rate=.82;u.pitch=1.05;u.volume=1;window.__voU=u;voSession();u.onstart=()=>{voHeard=true;$('voNote').dataset.err='';voStatus('🔊 Nagsasalita: '+(u.voice?u.voice.name:'default')+' ('+(u.lang||'')+')')};
  u.onerror=e=>{if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')voFail()};
  if(tts.speaking||tts.pending)setTimeout(()=>tts.speak(u),80);else tts.speak(u);
  if(!voChecked){voChecked=true;setTimeout(()=>{if(!voHeard)voFail()},2500)}}catch(e){voFail()}}
-function voFail(){const n=$('voNote');n.dataset.err='1';n.innerHTML='🔇 <b>Walang tunog?</b> Check: (1) naka-<b>silent</b> ba ang phone? I-on ang ring/volume. (2) Kung binuksan mo ito sa loob ng Claude, IG o Messenger, buksan sa <b>Safari o Chrome</b> (o sa installed Kalma app). (3) Lakasan ang volume.'}
+function voStatus(t){const n=$('voStat');if(n)n.textContent=t}
+function voFail(){voStatus('⚠️ Hindi nagsimula ang voice ('+(tts?tts.getVoices().length:0)+' voices found)');const n=$('voNote');n.dataset.err='1';n.innerHTML='🔇 <b>Walang tunog?</b> Check: (1) naka-<b>silent</b> ba ang phone? I-on ang ring/volume. (2) Kung binuksan mo ito sa loob ng Claude, IG o Messenger, buksan sa <b>Safari o Chrome</b> (o sa installed Kalma app). (3) Lakasan ang volume.'}
 function voPhase(name){if(!VO.on)return;const T=VO_TXT[VO.lang];if(name==='Breathe in'){VO.n++;if(VO.n>1&&VO.n%3===1){say(T.cheer[Math.floor(Math.random()*T.cheer.length)]+' '+T['Breathe in'][0]);return}}
  const arr=T[name];if(arr)say(arr[(VO.n+arr.length)%arr.length])}
 function voUI(){$('voOn').textContent=VO.on?'🔊 Voice guide: on':'🔈 Voice guide: off';$('voOn').classList.toggle('sel',VO.on);$('voOn').setAttribute('aria-pressed',VO.on);$('voFil').classList.toggle('sel',VO.lang==='fil');$('voEn').classList.toggle('sel',VO.lang==='en');voFill()}
 $('voOn').onclick=()=>{VO.on=!VO.on;store.set('voOn',VO.on);if(!VO.on&&tts)tts.cancel();voUI()};
 [$('voFil'),$('voEn')].forEach(b=>b.onclick=()=>{VO.lang=b.dataset.l;store.set('voLang',VO.lang);VO.voice='';store.set('voVoice','');voUI()});
 $('voPick').onchange=()=>{VO.voice=$('voPick').value;store.set('voVoice',VO.voice)};
-$('voTry').onclick=()=>{voChecked=false;voHeard=false;say(VO_TXT[VO.lang].start,true)};
+$('voTry').onclick=()=>{voChecked=false;voHeard=false;voStatus('… sinusubukan');say(VO_TXT[VO.lang].start,true);setTimeout(()=>{if(voHeard)$('voNote').innerHTML='Kung may 🔊 sa baba pero <b>walang tunog</b>: patayin ang <b>Silent mode</b> (switch sa gilid ng iPhone) at lakasan ang volume.'},1500)};
 if(tts){tts.onvoiceschanged=voFill}voUI();
 
 // WAVE
