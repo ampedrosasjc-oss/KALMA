@@ -924,7 +924,7 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
 .env .seal{position:absolute;left:50%;top:46%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#ff6f91;display:grid;place-items:center;color:#fff;font-size:14px;z-index:2;box-shadow:0 2px 4px #0003}
 .env .lbl{position:absolute;left:8px;right:8px;bottom:8px;font-family:"Baloo 2";font-weight:800;font-size:15px;line-height:1.1;color:#3a2231;text-align:center;z-index:2}
 .env.read .seal{background:#9b8fd8}
-.lt-wrap{position:fixed;inset:0;z-index:60;background:#2d234288;display:none;place-items:center;padding:16px}
+.lt-wrap{position:fixed;inset:0;z-index:80;background:#2d234288;display:none;place-items:center;padding:16px}
 .lt-wrap.on{display:grid;animation:pop .3s}
 .lt-paper{position:relative;max-width:440px;width:100%;max-height:80vh;overflow:auto;background:#fffaf0;color:#3a2231;border-radius:18px;padding:30px 24px 22px;box-shadow:0 30px 60px -20px #0008;background-image:repeating-linear-gradient(transparent 0 31px,#f0e2cf 31px 32px);animation:slideup .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes slideup{from{transform:translateY(60px) scale(.9);opacity:0}}
@@ -1816,7 +1816,7 @@ cats();pal();draw();rules()}
  $('rcQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.dataset.q,$('rcQMsg'))})}
 
 // OPEN WHEN
-{const L=[
+{document.body.appendChild($('ltWrap'));if($('confetti'))document.body.appendChild($('confetti'));const L=[
  ['Open when you can\'t sleep','#e9ddff',['Hi, gising ka pa pala. Okay lang \'yan.','Hindi mo kailangang pilitin ang tulog. Pikit lang muna, at huminga nang mabagal: in for 4, out for 6.','Bukas ay bagong araw. Hindi mo kailangang ayusin ang lahat ngayong gabi. Ang kailangan mo lang ngayon ay magpahinga.','Kung gusto mo, buksan mo ang Calm sounds at pakinggan ang ulan. Nandito lang kami.']],
  ['Open when you feel alone','#ffe0ea',['Alam namin na minsan parang walang nakakaintindi sa\'yo.','Pero totoo ito: may mga taong masaya na nandito ka, kahit hindi nila laging nasasabi.','Subukan mong mag-message sa isang tao ngayon, kahit "Hi, kumusta?" lang. Kadalasan, natutuwa silang makarinig mula sa\'yo.','At habang hinihintay mo ang sagot nila, kasama mo kami.']],
  ['Open when you feel like a burden','#fff1b8',['Hindi ka pabigat. Paulit-ulitin natin: hindi ka pabigat.','Ang paghingi ng tulong ay hindi pang-iistorbo. Ganyan talaga ang pagmamahal: nagbibigayan.','Isipin mo: kung ang kaibigan mo ang nahihirapan, gugustuhin mo bang malaman? Ganun din sila sa\'yo.','Deserve mo ang alaga na ibinibigay mo sa iba.']],
