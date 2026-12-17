@@ -239,10 +239,10 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
     <p class="muted">Sundan mo lang yung bubble. Breathe in pag lumalaki, breathe out pag lumiliit.</p>
     <div class="row" id="patterns"></div>
     <div class="vo-box">
-      <div class="row"><button class="chip sel" id="voOn" aria-pressed="true">🔊 Voice guide: on</button><button class="chip" data-l="en" id="voEn">English</button><button class="chip" data-l="fil" id="voFil">Tagalog</button><button class="chip sel" id="voZen" aria-pressed="true">🔔 Zen sounds: on</button></div>
+      <div class="row"><button class="chip sel" id="voOn" aria-pressed="true">🔊 Voice guide: on</button><button class="chip" data-l="en" id="voEn">English</button><button class="chip" data-l="fil" id="voFil">Tagalog</button><button class="chip sel" id="voZen" aria-pressed="true">🔔 Bell: on</button></div>
       <div class="row" style="margin-top:8px"><select id="voPick" aria-label="Voice" style="max-width:240px;font-size:15px;border-radius:12px;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)"></select><button class="chip" id="voTry">▶ Try</button></div>
       <p class="muted" id="voNote" style="text-align:center;font-size:13px;margin:6px 0 0"></p>
-      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v15</p>
+      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v16</p>
     </div>
     <div class="stage"><div class="bub" id="bub">Tap start</div></div>
     <div class="row"><button id="bStart" style="background:var(--pink);color:#fff">Start</button><span class="muted" id="bCount" style="align-self:center"></span></div>
@@ -1094,32 +1094,27 @@ function stopB(){clearTimeout(bTimer);const wasOn=!!bTimer;if(tts)tts.cancel();i
 function runPhase(i){const ph=pats[pat][1][i];const bub=$('bub');bub.style.transitionDuration=ph[1]+'s';bub.style.transform=`scale(${ph[2]})`;bub.textContent=ph[0];voPhase(ph[0],ph[1]);
   if(i===0){cycles++;$('bCount').textContent=cycles+(cycles===1?' breath':' breaths')+' 💜'}
   bTimer=setTimeout(()=>runPhase((i+1)%pats[pat][1].length),ph[1]*1000)}
-$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';zenOn();bowl(146.8,.26);if(VO.on&&tts){voChecked=false;voHeard=false;sayQ(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),12500)}else bTimer=setTimeout(()=>runPhase(0),2500)};
+$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';zenOn();bowl(146.8,.26);if(VO.on&&tts){voChecked=false;voHeard=false;sayQ(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),4200)}else bTimer=setTimeout(()=>runPhase(0),2500)};
 
 // BREATHING VOICE GUIDE (device text-to-speech)
 const VO={on:store.get('voOn',true),lang:store.get('voLang2','en'),voice:store.get('voVoice',''),n:0,zen:store.get('voZen',true)};
-const VO_TXT={en:{'Breathe in':['Breathe in… gently… through your nose.','Slowly breathe in… let your belly rise.','Breathe in… softly.'],'Hold':['And pause… just for a moment.','Hold… gently.'],'Breathe out':['Now let it go… slowly.','Breathe out… let your shoulders drop.','Release… all the way out.'],
-  start:['Hi. I am glad you are here.','Find a comfortable spot… and soften your gaze.','We will breathe together. There is nothing to fix right now.'],
-  cheer:['You are doing so well.','If your mind wanders… that is okay. Just come back to the breath.','You are safe… in this moment.','Notice how your body feels… a little softer now.','One breath… at a time.'],
-  end:['Take one more easy breath…','Thank you… for taking care of yourself today.']},
- fil:{'Breathe in':['Huminga… nang dahan-dahan… sa ilong.','Langhapin… mabagal… lang.','Huminga… nang malalim.'],'Hold':['Sandali lang… hawakan.','Pigilan… saglit.'],'Breathe out':['Ngayon… bitawan… nang dahan-dahan.','Ilabas… hayaan mong bumaba ang balikat mo.','Ibuga… lahat ng bigat.'],
-  start:['Hi. Salamat at nandito ka.','Humanap ng komportableng pwesto… at ipikit ang mata kung gusto mo.','Sabay tayong huminga. Wala kang kailangang ayusin ngayon.'],
-  cheer:['Ang galing mo.','Kung lumilipad ang isip mo… okay lang. Balik lang sa hinga.','Ligtas ka… ngayon.','Isang hinga… sa bawat sandali.'],
-  end:['Isa pang magaan na hinga…','Salamat… sa pag-aalaga sa sarili mo ngayon.']}};
+const VO_TXT={en:{'Breathe in':['Breathe in.','Breathe in slowly.','And breathe in.'],'Hold':['Hold.','Hold it gently.'],'Breathe out':['Breathe out.','And let it go.','Breathe out slowly.'],
+  start:["Hi! Let's breathe together. Just follow the bubble."],
+  cheer:["You're doing great.","Nice and easy.","You're safe right now.","One breath at a time."],
+  end:["Great job. Thank you for taking care of yourself."]},
+ fil:{'Breathe in':['Huminga.','Huminga nang dahan-dahan.','Huminga ulit.'],'Hold':['Hawakan.','Sandali lang.'],'Breathe out':['Ilabas.','Dahan-dahang ilabas.','Bitawan.'],
+  start:['Hi! Sabay tayong huminga. Sundan mo lang ang bubble.'],
+  cheer:['Ang galing mo.','Dahan-dahan lang.','Ligtas ka ngayon.','Isang hinga lang.'],
+  end:['Ang galing mo. Salamat sa pag-aalaga sa sarili mo.']}};
 // ---- zen soundscape (Web Audio) ----
 const ZEN={ac:null,master:null,drone:null,air:null,airG:null};
 function zenInit(){if(ZEN.ac)return;try{voSession&&voSession()}catch(e){};const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=new A();ZEN.ac=ac;const m=ac.createGain();m.gain.value=0;m.connect(ac.destination);ZEN.master=m;
- const rev=ac.createConvolver();const len=ac.sampleRate*3.5,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.5;rev.connect(wet);wet.connect(m);ZEN.rev=rev;
- // drone: soft fifths with slow movement
- const dg=ac.createGain();dg.gain.value=.05;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;dg.connect(lp);lp.connect(m);lp.connect(rev);
- [110,164.8,220.5,329.6].forEach((f,i)=>{const o=ac.createOscillator();o.type=i<2?'sine':'triangle';o.frequency.value=f;const g=ac.createGain();g.gain.value=[.9,.6,.25,.12][i];const l=ac.createOscillator();l.frequency.value=.05+i*.03;const lg=ac.createGain();lg.gain.value=[.3,.25,.15,.08][i];l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(dg);o.start();l.start()});
- // air: filtered noise that follows the breath
- const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;
- const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=500;bp.Q.value=.7;const ag=ac.createGain();ag.gain.value=.0;ns.connect(bp);bp.connect(ag);ag.connect(m);ns.start();ZEN.airG=ag;ZEN.airF=bp}
+ const rev=ac.createConvolver();const len=ac.sampleRate*3.5,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,5)}rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.18;rev.connect(wet);wet.connect(m);ZEN.rev=rev;
+ ZEN.airG=ac.createGain();ZEN.airF={frequency:{cancelScheduledValues(){},setValueAtTime(){},linearRampToValueAtTime(){}}};}
 function zenOn(){window.ambDuck&&ambDuck(true);if(!VO.zen)return;zenInit();if(!ZEN.ac)return;if(ZEN.ac.state==='suspended')ZEN.ac.resume();const t=ZEN.ac.currentTime;ZEN.master.gain.cancelScheduledValues(t);ZEN.master.gain.setTargetAtTime(.9,t,1.2)}
 function zenOff(){window.ambDuck&&ambDuck(false);if(!ZEN.ac)return;const t=ZEN.ac.currentTime;ZEN.master.gain.cancelScheduledValues(t);ZEN.master.gain.setTargetAtTime(0,t,1.4);ZEN.airG.gain.setTargetAtTime(0,t,.5)}
-function bowl(f=196,vol=.22){if(!VO.zen||!ZEN.ac)return;const ac=ZEN.ac,t=ac.currentTime;[[1,1],[2.76,.45],[5.4,.2],[8.9,.08]].forEach(([r,a])=>{const o=ac.createOscillator();o.frequency.value=f*r;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+7/r**.3);const tr=ac.createOscillator();tr.frequency.value=4+r;const tg=ac.createGain();tg.gain.value=vol*a*.25;tr.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(ZEN.master);g.connect(ZEN.rev);o.start(t);tr.start(t);o.stop(t+8);tr.stop(t+8)})}
-function zenBreath(name,sec){if(!VO.zen||!ZEN.ac)return;const t=ZEN.ac.currentTime,g=ZEN.airG.gain,f=ZEN.airF.frequency;g.cancelScheduledValues(t);f.cancelScheduledValues(t);
+function bowl(f=196,vol=.22){f=f<300?f*2.5:f;vol=vol*.55;if(!VO.zen||!ZEN.ac)return;const ac=ZEN.ac,t=ac.currentTime;[[1,1],[2.76,.45],[5.4,.2],[8.9,.08]].forEach(([r,a])=>{const o=ac.createOscillator();o.frequency.value=f*r;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+3.2/r**.3);const tr=ac.createOscillator();tr.frequency.value=5+r;const tg=ac.createGain();tg.gain.value=vol*a*.25;tr.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(ZEN.master);g.connect(ZEN.rev);o.start(t);tr.start(t);o.stop(t+8);tr.stop(t+8)})}
+function zenBreath(name,sec){return;const t=ZEN.ac.currentTime,g=ZEN.airG.gain,f=ZEN.airF.frequency;g.cancelScheduledValues(t);f.cancelScheduledValues(t);
  if(name==='Breathe in'){g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.09,t+sec*.8);f.setValueAtTime(380,t);f.linearRampToValueAtTime(900,t+sec)}
  else if(name==='Breathe out'){g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.06,t+.3);g.linearRampToValueAtTime(.0,t+sec);f.setValueAtTime(900,t);f.linearRampToValueAtTime(300,t+sec)}
  else{g.setTargetAtTime(.015,t,.4)}}
@@ -1140,7 +1135,7 @@ function say(t,force){if(!tts||(!VO.on&&!force))return;try{
  // iOS bug: cancel() right before speak() can silence the next line, so only cancel if still talking
  if(tts.speaking||tts.pending)tts.cancel();if(tts.paused)tts.resume();
  const u=new SpeechSynthesisUtterance(t);const v=voices();const pick=v.find(x=>x.name===VO.voice)||v[0];if(pick){u.voice=pick;u.lang=pick.lang}else{const all=tts.getVoices();const fil=all.find(x=>/^(fil|tl)/i.test(x.lang));u.lang=(VO.lang==='fil'&&fil)?fil.lang:'en-US'}
- u.rate=.72;u.pitch=.92;u.volume=.9;window.__voU=u;voSession();u.onstart=()=>{voHeard=true;$('voNote').dataset.err='';voStatus('🔊 Nagsasalita: '+(u.voice?u.voice.name:'default')+' ('+(u.lang||'')+')')};
+ u.rate=.9;u.pitch=1.08;u.volume=.9;window.__voU=u;voSession();u.onstart=()=>{voHeard=true;$('voNote').dataset.err='';voStatus('🔊 Nagsasalita: '+(u.voice?u.voice.name:'default')+' ('+(u.lang||'')+')')};
  u.onerror=e=>{if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')voFail()};
  if(tts.speaking||tts.pending)setTimeout(()=>tts.speak(u),80);else tts.speak(u);
  if(!voChecked){voChecked=true;setTimeout(()=>{if(!voHeard)voFail()},2500)}}catch(e){voFail()}}
@@ -1150,7 +1145,7 @@ function sayQ(list,force){if(!tts||(!VO.on&&!force))return;try{if(tts.speaking||
 function voPhase(name,sec){zenBreath(name,sec||4);if(name==='Breathe in'){VO.n++;bowl(VO.n%4===0?261.6:196,.2)}
  if(!VO.on)return;const T=VO_TXT[VO.lang];if(name==='Breathe in'&&VO.n>1&&VO.n%3===1){sayQ([T.cheer[Math.floor(Math.random()*T.cheer.length)],T['Breathe in'][0]]);return}
  const arr=T[name];if(arr)say(arr[(VO.n+arr.length)%arr.length])}
-function voUI(){$('voZen').textContent=VO.zen?'🔔 Zen sounds: on':'🔕 Zen sounds: off';$('voZen').classList.toggle('sel',VO.zen);$('voZen').setAttribute('aria-pressed',VO.zen);$('voOn').textContent=VO.on?'🔊 Voice guide: on':'🔈 Voice guide: off';$('voOn').classList.toggle('sel',VO.on);$('voOn').setAttribute('aria-pressed',VO.on);$('voFil').classList.toggle('sel',VO.lang==='fil');$('voEn').classList.toggle('sel',VO.lang==='en');voFill()}
+function voUI(){$('voZen').textContent=VO.zen?'🔔 Bell: on':'🔕 Bell: off';$('voZen').classList.toggle('sel',VO.zen);$('voZen').setAttribute('aria-pressed',VO.zen);$('voOn').textContent=VO.on?'🔊 Voice guide: on':'🔈 Voice guide: off';$('voOn').classList.toggle('sel',VO.on);$('voOn').setAttribute('aria-pressed',VO.on);$('voFil').classList.toggle('sel',VO.lang==='fil');$('voEn').classList.toggle('sel',VO.lang==='en');voFill()}
 $('voOn').onclick=()=>{VO.on=!VO.on;store.set('voOn',VO.on);if(!VO.on&&tts)tts.cancel();voUI()};
 [$('voFil'),$('voEn')].forEach(b=>b.onclick=()=>{VO.lang=b.dataset.l;store.set('voLang2',VO.lang);VO.voice='';store.set('voVoice','');voUI()});
 $('voZen').onclick=()=>{VO.zen=!VO.zen;store.set('voZen',VO.zen);if(!VO.zen)zenOff();else if(bTimer)zenOn();voUI()};
