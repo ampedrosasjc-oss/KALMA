@@ -1092,7 +1092,7 @@ function stopB(){clearTimeout(bTimer);if(tts)tts.cancel();VO.n=0;bTimer=null;$('
 function runPhase(i){const ph=pats[pat][1][i];const bub=$('bub');bub.style.transitionDuration=ph[1]+'s';bub.style.transform=`scale(${ph[2]})`;bub.textContent=ph[0];voPhase(ph[0]);
   if(i===0){cycles++;$('bCount').textContent=cycles+(cycles===1?' breath':' breaths')+' 💜'}
   bTimer=setTimeout(()=>runPhase((i+1)%pats[pat][1].length),ph[1]*1000)}
-$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';if(VO.on&&tts){say(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),3600)}else runPhase(0)};
+$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';if(VO.on&&tts){voChecked=false;voHeard=false;say(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),3600)}else runPhase(0)};
 
 // BREATHING VOICE GUIDE (device text-to-speech)
 const VO={on:store.get('voOn',true),lang:store.get('voLang','fil'),voice:store.get('voVoice',''),n:0};
@@ -1106,20 +1106,28 @@ function voices(){if(!tts)return[];const all=tts.getVoices();const want=VO.lang=
  if(!v.length&&VO.lang==='fil')v=all.filter(x=>x.lang.toLowerCase().startsWith('en'));
  const score=x=>(/natural|enhanced|premium|neural|siri|google/i.test(x.name)?4:0)+(/samantha|karen|moira|tessa|serena|ava|allison|susan|zoe|female/i.test(x.name)?2:0)+(x.localService?1:0)+(/en-(ph|au|gb)/i.test(x.lang)?1:0);
  return v.sort((a,b)=>score(b)-score(a))}
-function voFill(){const sel=$('voPick');if(!tts){sel.style.display='none';$('voTry').style.display='none';$('voNote').textContent='Walang voice sa browser na ito. Try Chrome or Safari.';return}
+function voFill(){const sel=$('voPick');if(!tts){sel.style.display='none';$('voTry').style.display='none';$('voNote').textContent='Walang voice sa app o browser na ito. Buksan ang Kalma sa Safari o Chrome, o sa installed Kalma app.';return}
  const v=voices();sel.innerHTML=v.map(x=>`<option value="${esc(x.name)}">${esc(x.name.replace(/\s*\(.*\)/,''))} · ${esc(x.lang)}</option>`).join('')||'<option>Default voice</option>';
  if(VO.voice&&v.some(x=>x.name===VO.voice))sel.value=VO.voice;
  const hasFil=tts.getVoices().some(x=>/^(fil|tl)/i.test(x.lang));
- $('voNote').textContent=VO.lang==='fil'&&!hasFil?'Walang Tagalog voice sa phone mo, kaya English voice ang magbabasa. Mas natural ang tunog kung "English" ang pipiliin mo.':'Tip: mas natural ang voice kapag naka-download ang "Enhanced" voices sa phone settings mo.'}
-function say(t){if(!tts||!VO.on)return;try{tts.cancel();const u=new SpeechSynthesisUtterance(t);const v=voices();const pick=v.find(x=>x.name===VO.voice)||v[0];if(pick){u.voice=pick;u.lang=pick.lang}else u.lang=VO.lang==='fil'?'fil-PH':'en-US';
- u.rate=.82;u.pitch=1.05;u.volume=.9;tts.speak(u)}catch(e){}}
+ if($('voNote').dataset.err)return;$('voNote').textContent=VO.lang==='fil'&&!hasFil?'Walang Tagalog voice sa phone mo, kaya English voice ang magbabasa. Mas natural ang tunog kung "English" ang pipiliin mo.':'Tip: mas natural ang voice kapag naka-download ang "Enhanced" voices sa phone settings mo.'}
+let voHeard=false,voChecked=false;
+function say(t,force){if(!tts||(!VO.on&&!force))return;try{
+ // iOS bug: cancel() right before speak() can silence the next line, so only cancel if still talking
+ if(tts.speaking||tts.pending)tts.cancel();if(tts.paused)tts.resume();
+ const u=new SpeechSynthesisUtterance(t);const v=voices();const pick=v.find(x=>x.name===VO.voice)||v[0];if(pick){u.voice=pick;u.lang=pick.lang}else u.lang=VO.lang==='fil'?'fil-PH':'en-US';
+ u.rate=.82;u.pitch=1.05;u.volume=1;u.onstart=()=>{voHeard=true;$('voNote').dataset.err='';};
+ u.onerror=e=>{if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')voFail()};
+ if(tts.speaking||tts.pending)setTimeout(()=>tts.speak(u),80);else tts.speak(u);
+ if(!voChecked){voChecked=true;setTimeout(()=>{if(!voHeard)voFail()},2500)}}catch(e){voFail()}}
+function voFail(){const n=$('voNote');n.dataset.err='1';n.innerHTML='🔇 <b>Walang tunog?</b> Check: (1) naka-<b>silent</b> ba ang phone? I-on ang ring/volume. (2) Kung binuksan mo ito sa loob ng Claude, IG o Messenger, buksan sa <b>Safari o Chrome</b> (o sa installed Kalma app). (3) Lakasan ang volume.'}
 function voPhase(name){if(!VO.on)return;const T=VO_TXT[VO.lang];if(name==='Breathe in'){VO.n++;if(VO.n>1&&VO.n%3===1){say(T.cheer[Math.floor(Math.random()*T.cheer.length)]+' '+T['Breathe in'][0]);return}}
  const arr=T[name];if(arr)say(arr[(VO.n+arr.length)%arr.length])}
 function voUI(){$('voOn').textContent=VO.on?'🔊 Voice guide: on':'🔈 Voice guide: off';$('voOn').classList.toggle('sel',VO.on);$('voOn').setAttribute('aria-pressed',VO.on);$('voFil').classList.toggle('sel',VO.lang==='fil');$('voEn').classList.toggle('sel',VO.lang==='en');voFill()}
 $('voOn').onclick=()=>{VO.on=!VO.on;store.set('voOn',VO.on);if(!VO.on&&tts)tts.cancel();voUI()};
 [$('voFil'),$('voEn')].forEach(b=>b.onclick=()=>{VO.lang=b.dataset.l;store.set('voLang',VO.lang);VO.voice='';store.set('voVoice','');voUI()});
 $('voPick').onchange=()=>{VO.voice=$('voPick').value;store.set('voVoice',VO.voice)};
-$('voTry').onclick=()=>{const was=VO.on;VO.on=true;say(VO_TXT[VO.lang].start);VO.on=was};
+$('voTry').onclick=()=>{voChecked=false;voHeard=false;say(VO_TXT[VO.lang].start,true)};
 if(tts){tts.onvoiceschanged=voFill}voUI();
 
 // WAVE
