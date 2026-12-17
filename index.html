@@ -795,6 +795,95 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
   </div>
 </section>
 
+<!-- TAHAN -->
+<style>
+.th-intro{background:linear-gradient(150deg,#ffe0c7,#ffd6e0 60%,#e9ddff);color:#3a2231}
+.th-name{font-family:"Baloo 2";font-weight:800;font-size:24px;text-align:center;border:0;background:transparent;color:inherit;padding:4px}
+.th-rooms{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.th-rooms button{border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:16px}
+.th-rooms button.sel{background:#ff6f91;color:#fff;border-color:#ff6f91}
+.house{position:relative;margin:84px auto 0;max-width:520px}
+.roof{height:70px;background:#ff8fab;clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 -14px;position:relative}
+.roof::after{content:"";position:absolute;left:46%;top:38%;width:8%;aspect-ratio:1;border-radius:50%;background:#fff6}
+.room{position:relative;aspect-ratio:6/5;border:8px solid #e8916b;border-top:0;border-radius:0 0 18px 18px;overflow:hidden;container-type:inline-size;transition:filter .6s}
+.wall{position:absolute;left:0;right:0;top:0;height:62%;transition:background .4s}
+.floor{position:absolute;left:0;right:0;bottom:0;height:38%;transition:background .4s}
+.win{position:absolute;left:39%;top:8%;width:22%;height:30%;border:6px solid #fff;border-radius:12px 12px 4px 4px;background:linear-gradient(#9fd3ff,#e7f7ff);overflow:hidden;box-shadow:inset 0 0 0 3px #e8916b33}
+.win::before,.win::after{content:"";position:absolute;background:#fff}
+.win::before{left:50%;top:0;bottom:0;width:4px;margin-left:-2px}.win::after{top:50%;left:0;right:0;height:4px;margin-top:-2px}
+.night .win{background:linear-gradient(#1d1638,#3a2a6b)}
+.wsun{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:#ffd84d;left:58%;top:12%}
+.night .wsun{background:#fff8d8;box-shadow:inset -6px 2px 0 #1d1638}
+.wrain{position:absolute;inset:0;display:none;background:repeating-linear-gradient(105deg,transparent 0 9px,#ffffffaa 9px 11px);background-size:40px 40px;animation:wr .5s linear infinite}
+.rain .wrain{display:block}
+@keyframes wr{to{background-position:-8px 40px}}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr)}
+.grid button{background:transparent;border:0;border-radius:10px;padding:0;min-height:0;font-size:11cqw;line-height:1;display:grid;place-items:center;transition:background .15s}
+.grid button:hover{background:#ffffff33}
+.grid.placing button:empty{outline:2px dashed #ffffff99;outline-offset:-4px}
+.grid button.pop{animation:thpop .35s}
+@keyframes thpop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.grid button.sway{animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+.grid button.flick{animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{filter:brightness(1.3) drop-shadow(0 0 6px #ffd84d)}}
+.grid button.idle{animation:bob 3s ease-in-out infinite}
+.night .room{filter:brightness(.62) saturate(.9)}
+.night .grid button.glow{filter:brightness(1.6) drop-shadow(0 0 14px #ffd84d)}
+.door{position:absolute;bottom:-8px;right:8%;width:16%;height:22%;background:#c9845a;border-radius:10px 10px 0 0;border:4px solid #a86a44;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:800}
+.th-sign{pointer-events:none;position:absolute;top:-58px;left:50%;transform:translateX(-50%);background:#fff;color:#3a2231;border:3px solid #e8916b;border-radius:12px;padding:4px 14px;font-family:"Baloo 2";font-weight:800;font-size:16px;white-space:nowrap;z-index:2;box-shadow:0 4px 0 #0001}
+.th-ground{height:22px;background:#9fdcb4;border-radius:0 0 30px 30px;margin:0 -14px}
+.palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}
+.palette button{font-size:28px;padding:6px 0;background:var(--bg);border:3px solid transparent;border-radius:14px;min-height:50px}
+.palette button.sel{border-color:#ff6f91;background:var(--card);transform:scale(1.08)}
+.ptabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ptabs button{font-size:14px;padding:8px 12px;border-radius:999px;background:var(--bg);border:2px solid var(--line);min-height:40px}
+.ptabs button.sel{background:var(--lil);border-color:var(--lil)}
+.swrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.swrow button{width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;border:3px solid transparent}
+.swrow button.sel{border-color:var(--ink)}
+.th-rules li{margin:6px 0;font-weight:700}
+</style>
+<section class="view" id="tahan">
+  <div class="card th-intro">
+    <h2 style="font-size:30px">Tahan <span class="ic">🏠</span></h2>
+    <p style="text-align:center"><b>Tahan</b> means kalma. <b>Tahanan</b> means home.<br>Kung hindi mo nararamdaman na tahanan ang bahay mo ngayon, valid 'yan. 💛 Dito, ikaw ang gagawa ng safe space mo, piece by piece.</p>
+  </div>
+
+  <div class="card">
+    <input class="th-name" id="thName" maxlength="28" aria-label="Name your home" placeholder="Tap to name your home ✏️">
+    <div class="th-rooms" id="thRooms"></div>
+    <div class="house" id="house">
+      <div class="th-sign" id="thSign"></div>
+      <div class="roof"></div>
+      <div class="room" id="thRoom">
+        <div class="wall" id="thWall"></div><div class="floor" id="thFloor"></div>
+        <div class="win" id="thWin"><div class="wsun"></div><div class="wrain"></div></div>
+        <div class="door" aria-hidden="true">●</div>
+        <div class="grid" id="thGrid"></div>
+      </div>
+      <div class="th-ground"></div>
+    </div>
+    <p class="muted" id="thHint" style="text-align:center;margin-top:12px" aria-live="polite">Pick something below, then tap a spot in the room.</p>
+    <div class="ptabs" id="thCats"></div>
+    <div class="palette" id="thPal"></div>
+    <div class="row" style="margin-top:12px"><button class="chip" id="thErase">🧽 Remove</button><button class="chip" id="thNight">🌙 Night</button><button class="chip" id="thRain">🌧️ Rain</button><button class="chip" id="thClear">Clear room</button></div>
+    <p class="muted" style="text-align:center;margin:14px 0 0">Wall</p><div class="swrow" id="thWalls"></div>
+    <p class="muted" style="text-align:center;margin:10px 0 0">Floor</p><div class="swrow" id="thFloors"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:26px">House rules ng tahanan ko 📜</h2>
+    <p class="muted">Ano ang rules sa safe space mo? Tap to add, or write your own.</p>
+    <div class="likes" id="thRuleChips"></div>
+    <div class="row" style="margin-top:10px"><input id="thRuleIn" maxlength="60" placeholder="e.g. Pwedeng umiyak dito" style="flex:1"><button class="chip" id="thRuleAdd">Add</button></div>
+    <ul class="th-rules" id="thRules"></ul>
+  </div>
+
+  <div class="card" style="background:var(--bg)">
+    <p style="text-align:center;margin:0">💗 Kung hindi ka <b>safe</b> sa bahay ngayon, hindi mo kasalanan 'yan. Tap <b>Need help now</b> para sa hotlines, or call <b>911</b> kung may panganib.</p>
+  </div>
+</section>
+
 <!-- TIPS -->
 <style>
 details.tip{background:var(--card);border-radius:22px;margin:12px 0;box-shadow:0 5px 0 var(--line)}
@@ -856,7 +945,7 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go
 $('sosBtn').onclick=()=>{go('plan');$('hotCard').scrollIntoView({behavior:'smooth'})};
 
 // HOME
-const tiles=[['wave','🌊','Ride the urge','May urge ka ngayon? Start here.','var(--peach)'],['breathe','🫧','Breathe','1 minute of calm','var(--lil)'],['ground','🌿','Ground me','5-4-3-2-1','var(--mint)'],['ideas','🍵','Something to do','Shuffle a gentle idea','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--lil)'],['good','🌼','3 good things','A tiny gratitude garden','var(--mint)'],['love','💜','Love yourself','Kind activities for you','var(--peach)'],['play','🎈','Play corner','Bubble wrap, doodles, a little plant and more','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['tips','📚','Why this helps','Tips backed by research','var(--mint)'],['journal','📔','My diary','Check-ins and little wins','var(--card)']];
+const tiles=[['wave','🌊','Ride the urge','May urge ka ngayon? Start here.','var(--peach)'],['breathe','🫧','Breathe','1 minute of calm','var(--lil)'],['ground','🌿','Ground me','5-4-3-2-1','var(--mint)'],['ideas','🍵','Something to do','Shuffle a gentle idea','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--lil)'],['good','🌼','3 good things','A tiny gratitude garden','var(--mint)'],['love','💜','Love yourself','Kind activities for you','var(--peach)'],['tahan','🏠','Tahan','Build your own safe home','var(--mint)'],['play','🎈','Play corner','Bubble wrap, doodles, a little plant and more','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['tips','📚','Why this helps','Tips backed by research','var(--mint)'],['journal','📔','My diary','Check-ins and little wins','var(--card)']];
 $('tiles').innerHTML=tiles.map(t=>`<button class="tile" data-v="${t[0]}" style="background:${t[4]}"><i>${t[1]}</i><b>${t[2]}</b><span>${t[3]}</span></button>`).join('');
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)go(b.dataset.v)});
 const moods=['😭','😔','😐','🙂','🥰'];let mood=null;
@@ -974,7 +1063,7 @@ const quick=['Sleep, food and water first. Everything feels heavier when you\'re
 $('quick').innerHTML=quick.map(q=>`<li style="margin:6px 0">${q}</li>`).join('');
 
 // PLAY HUB
-const playT=[['pet','🐱','Pet the kitty','Stroke for purrs','var(--peach)'],['blow','🫧','Bubble blower','Hold while you breathe out','var(--lil)'],['mandala','🌸','Color mandala','Tap to fill with color','var(--mint)'],['weather','🌦️','Inner weather','How\'s the sky inside?','var(--card)'],['fish','🐠','Fish pond','Feed and watch','var(--mint)'],['match','🃏','Match the cuties','A gentle memory game','var(--peach)'],['stars','🌌','Make a wish sky','Tap to make stars','var(--lil)'],['spin','🎡','Kindness wheel','Spin for self-care','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--peach)'],['good','🌼','3 good things','Grow a gratitude garden','var(--lil)'],['wrapv','💥','Bubble wrap','Pop pop pop','var(--lil)'],['doodle','✏️','Doodle pad','Draw and mirror','var(--mint)'],['jar','🫙','Reasons jar','Shake for a reason','var(--peach)'],['plant','🌱','My little plant','Grows when you care for you','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['pop','🫧','Pop the worries','Type it, then pop it','var(--card)'],['flip','🔄','Flip a thought','Be your own best friend','var(--card)'],['ideas','🍵','Gentle ideas','Shuffle the deck','var(--peach)']];
+const playT=[['tahan','🏠','Tahan','Build your own cozy home','var(--peach)'],['pet','🐱','Pet the kitty','Stroke for purrs','var(--peach)'],['blow','🫧','Bubble blower','Hold while you breathe out','var(--lil)'],['mandala','🌸','Color mandala','Tap to fill with color','var(--mint)'],['weather','🌦️','Inner weather','How\'s the sky inside?','var(--card)'],['fish','🐠','Fish pond','Feed and watch','var(--mint)'],['match','🃏','Match the cuties','A gentle memory game','var(--peach)'],['stars','🌌','Make a wish sky','Tap to make stars','var(--lil)'],['spin','🎡','Kindness wheel','Spin for self-care','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--peach)'],['good','🌼','3 good things','Grow a gratitude garden','var(--lil)'],['wrapv','💥','Bubble wrap','Pop pop pop','var(--lil)'],['doodle','✏️','Doodle pad','Draw and mirror','var(--mint)'],['jar','🫙','Reasons jar','Shake for a reason','var(--peach)'],['plant','🌱','My little plant','Grows when you care for you','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['pop','🫧','Pop the worries','Type it, then pop it','var(--card)'],['flip','🔄','Flip a thought','Be your own best friend','var(--card)'],['ideas','🍵','Gentle ideas','Shuffle the deck','var(--peach)']];
 $('playTiles').innerHTML=playT.map(t=>`<button class="tile" data-v="${t[0]}" style="background:${t[4]}"><i>${t[1]}</i><b>${t[2]}</b><span>${t[3]}</span></button>`).join('');
 document.querySelectorAll('#playTiles .tile').forEach((t,i)=>{t.style.animationDelay=(i*70)+'ms'});
 $('playTiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)go(b.dataset.v)});
@@ -1266,8 +1355,51 @@ $('spinDid').onclick=()=>{if(spinPick){addWin('Kindness wheel: '+spinPick[1]);co
    $('wxT').textContent=w[0];$('wxM').textContent=w[1];$('wxGo').textContent=w[2];goV=w[3]}
  $('wxR').oninput=setW;$('wxGo').onclick=()=>go(goV);setW()}
 
+// TAHAN
+{const ROOMS=[['sala','🛋️ Sala'],['kwarto','🛏️ Kwarto'],['kusina','🍳 Kusina'],['garden','🌳 Garden']];
+ const CATS={'Furniture':['🛋️','🛏️','🪑','🛁','🚪','🪞','📺','🎹','🖥️','🧺','🪜','🗄️'],'Cozy':['🕯️','💡','🧸','📚','🖼️','🧶','🎈','🪩','🧦','☕','🍵','🎀'],'Plants':['🪴','🌷','🌻','🌵','🌸','🌿','🌳','🍄','🌼','🌺','🍀','🌾'],'Food':['🍰','🍪','🍓','🍜','🍕','🍩','🥭','🍞','🧁','🍫','🥤','🍙'],'Friends':['🐱','🐶','🐰','🐹','🐢','🐟','🦜','🐻','☁️','⭐','🦋','🐥']};
+ const SWAY='🪴🌷🌻🌸🌿🌳🌼🌺🍀🌾🎈🦋',FLICK='🕯️💡🪩',IDLE='🐱🐶🐰🐹🐢🐟🦜🐻☁️⭐🐥🧸',GLOW='🕯️💡🪩📺🖥️⭐';
+ const WALLS=['#ffe0ea','#e9ddff','#d9f5e8','#fff1b8','#ffe8d6','#dcecff','#f3e6d8','#ffffff'];
+ const FLOORS=['#d9a77c','#c9a0dc','#a8d5b8','#f0c987','#b8b8c8','#e8b4a0','#8fc6e8','#e6d3b3'];
+ const def=()=>({name:'',rooms:Object.fromEntries(ROOMS.map(([k],i)=>[k,{wall:WALLS[i],floor:k==='garden'?'#a8d5b8':FLOORS[i],cells:{}}])),night:false,rain:false,rules:[]});
+ let H=store.get('tahan',null)||def();let room='sala',cat='Furniture',pick='🛋️',erase=false,celebrated=store.get('tahanWin',false);
+ const save=()=>store.set('tahan',H);
+ $('thRooms').innerHTML=ROOMS.map(([k,l])=>`<button data-r="${k}" class="${k===room?'sel':''}">${l}</button>`).join('');
+ $('thRooms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;room=b.dataset.r;document.querySelectorAll('#thRooms button').forEach(x=>x.classList.toggle('sel',x===b));draw()});
+ $('thCats').innerHTML=Object.keys(CATS).map(c=>`<button data-c="${c}" class="${c===cat?'sel':''}">${c}</button>`).join('');
+ $('thCats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#thCats button').forEach(x=>x.classList.toggle('sel',x===b));pal()});
+ function pal(){$('thPal').innerHTML=CATS[cat].map(x=>`<button data-e="${x}" class="${x===pick&&!erase?'sel':''}" aria-label="${x}">${x}</button>`).join('')}
+ $('thPal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.e;erase=false;$('thErase').classList.remove('sel');pal();$('thHint').textContent='Tap a spot in the room to place '+pick});
+ const sw=(id,arr,key)=>{$(id).innerHTML=arr.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="color"></button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;H.rooms[room][key]=b.dataset.c;save();draw()})};
+ sw('thWalls',WALLS,'wall');sw('thFloors',FLOORS,'floor');
+ const cls=x=>(SWAY.includes(x)?'sway':FLICK.includes(x)?'flick':IDLE.includes(x)?'idle':'')+(GLOW.includes(x)?' glow':'');
+ function draw(){const R=H.rooms[room];$('thWall').style.background=R.wall;$('thFloor').style.background=room==='garden'?`linear-gradient(${R.floor},#7fc79a)`:`repeating-linear-gradient(90deg,${R.floor} 0 46px,color-mix(in srgb,${R.floor} 85%,#000) 46px 48px)`;
+   $('thWin').style.display=room==='garden'?'none':'block';if(room==='garden')$('thWall').style.background='linear-gradient(#bfe9ff,#e7f7ff)';
+   let g='';for(let r=0;r<5;r++)for(let c=0;c<6;c++){const k=r+'-'+c,v=R.cells[k]||'';g+=`<button data-k="${k}" class="${v?cls(v):''}" aria-label="${v?'Item '+v:'Empty spot'}">${v}</button>`}
+   $('thGrid').innerHTML=g;$('thGrid').classList.toggle('placing',!erase);
+   document.querySelectorAll('#thWalls button').forEach(b=>b.classList.toggle('sel',b.dataset.c===R.wall));document.querySelectorAll('#thFloors button').forEach(b=>b.classList.toggle('sel',b.dataset.c===R.floor));
+   $('house').classList.toggle('night',H.night);$('house').classList.toggle('rain',H.rain);
+   $('thNight').textContent=H.night?'☀️ Day':'🌙 Night';$('thRain').textContent=H.rain?'🌤️ No rain':'🌧️ Rain';
+   $('thSign').textContent=H.name?H.name:'Tahanan ko';}
+ $('thGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const R=H.rooms[room],k=b.dataset.k;
+   if(erase||R.cells[k]===pick){delete R.cells[k]}else{R.cells[k]=pick}
+   save();draw();const nb=document.querySelector(`#thGrid [data-k="${k}"]`);if(nb&&R.cells[k]){nb.classList.add('pop');setTimeout(()=>nb.classList.remove('pop'),350)}
+   const n=Object.values(H.rooms).reduce((a,r)=>a+Object.keys(r.cells).length,0);
+   if(n>=10&&!celebrated){celebrated=true;store.set('tahanWin',true);addWin('Built a cozy tahanan 🏠');confetti();if(typeof talaSay==='function')talaSay('Ang cozy ng tahanan mo! 🏠⭐')}
+   else if(R.cells[k]&&Math.random()<.15&&typeof talaSay==='function')talaSay(['Ang ganda! ⭐','Cozy! 💛','Bagay diyan! ✨','Welcome home 🏠'][Math.floor(Math.random()*4)])});
+ $('thErase').onclick=()=>{erase=!erase;$('thErase').classList.toggle('sel',erase);pal();draw();$('thHint').textContent=erase?'Tap an item to remove it':'Pick something below, then tap a spot in the room.'};
+ $('thNight').onclick=()=>{H.night=!H.night;save();draw()};
+ $('thRain').onclick=()=>{H.rain=!H.rain;save();draw();if(H.rain)$('thHint').textContent='Maulan sa labas, pero cozy sa loob. 🌧️💛'};
+ let clearArm=false;$('thClear').onclick=()=>{if(!clearArm){clearArm=true;$('thClear').textContent='Tap again to clear';setTimeout(()=>{clearArm=false;$('thClear').textContent='Clear room'},2500);return}H.rooms[room].cells={};save();draw();clearArm=false;$('thClear').textContent='Clear room'};
+ $('thName').value=H.name;$('thName').addEventListener('input',()=>{H.name=$('thName').value.trim();save();draw()});
+ const RULES=['Bawal ang judgment dito','Pwedeng umiyak dito','Pahinga is allowed','Ikaw muna ngayon','Walang sigawan','Lahat ng feelings, welcome','Okay lang hindi maging okay','Laging may kumot at kape'];
+ function rules(){$('thRuleChips').innerHTML=RULES.map(r=>`<button class="${H.rules.includes(r)?'sel':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');$('thRules').innerHTML=H.rules.map(r=>`<li>🏠 ${esc(r)}</li>`).join('')||'<p class="muted" style="text-align:center">Your house rules will appear here.</p>'}
+ $('thRuleChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;H.rules=H.rules.includes(r)?H.rules.filter(x=>x!==r):H.rules.concat(r);save();rules()});
+ $('thRuleAdd').onclick=()=>{const t=$('thRuleIn').value.trim();if(!t)return;H.rules.push(t);$('thRuleIn').value='';save();rules()};
+ pal();draw();rules()}
+
 // TALA
-const talaMsgs={home:'Hi! Ako si Tala ⭐ Kasama mo kami ni Ulap.',breathe:'Inhale... exhale... ang galing mo ⭐',wave:'Urges are waves. Sasakay tayo, hindi lulubog 🌊',ground:'Nandito ka. Safe ka ngayon ⭐',love:'You deserve the same love you give others 💜',play:'Laro muna tayo! 🎈',tips:'Small steps, real science ⭐',plan:'Asking for help is brave. Proud ako sa\'yo 💗',journal:'Look how far you\'ve come ⭐',sounds:'Relax ka lang, I\'ll be quiet 🤫',good:'Every small good thing counts 🌼',fish:'Ang cute nila! Feed them 🐠',match:'No rush. Take your time ⭐',stars:'Make a wish, friend ✨',spin:'Spin it! Kahit ano lumabas, kaya mo 🎡',pet:'Mochi is my friend! Be gentle 🐱',blow:'Slow exhale = big bubble ⭐',mandala:'Walang mali sa coloring 🌸',weather:'All weather passes ⭐'};
+const talaMsgs={home:'Hi! Ako si Tala ⭐ Kasama mo kami ni Ulap.',breathe:'Inhale... exhale... ang galing mo ⭐',wave:'Urges are waves. Sasakay tayo, hindi lulubog 🌊',ground:'Nandito ka. Safe ka ngayon ⭐',love:'You deserve the same love you give others 💜',play:'Laro muna tayo! 🎈',tips:'Small steps, real science ⭐',plan:'Asking for help is brave. Proud ako sa\'yo 💗',journal:'Look how far you\'ve come ⭐',sounds:'Relax ka lang, I\'ll be quiet 🤫',good:'Every small good thing counts 🌼',fish:'Ang cute nila! Feed them 🐠',match:'No rush. Take your time ⭐',stars:'Make a wish, friend ✨',spin:'Spin it! Kahit ano lumabas, kaya mo 🎡',pet:'Mochi is my friend! Be gentle 🐱',blow:'Slow exhale = big bubble ⭐',mandala:'Walang mali sa coloring 🌸',weather:'All weather passes ⭐',tahan:'Welcome home! Ikaw ang bahala dito 🏠⭐'};
 const talaExtra=['You are not a burden ⭐','Rest is allowed 💤','Kaya mo \'to, one step at a time','I\'m so glad you\'re here 💛','You matter. Talaga.','Bukas ay bagong araw 🌅'];
 let tbT=null,curView='home';
 function talaSay(t){const b=$('tbub');b.textContent=t;b.classList.add('on');clearTimeout(tbT);tbT=setTimeout(()=>b.classList.remove('on'),4500)}
