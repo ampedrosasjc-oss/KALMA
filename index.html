@@ -1004,6 +1004,33 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
   </div>
 </section>
 
+<!-- BIYAHE (calm drive) -->
+<style>
+.dv-wrap{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 0 5px #3a3346;touch-action:none;user-select:none;-webkit-user-select:none}
+#dvCv{display:block;width:100%;aspect-ratio:3/4;max-height:70vh;background:#ffb38a}
+.dv-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;pointer-events:none;font-weight:800;color:#fff;text-shadow:0 2px 4px #0006;font-size:15px}
+.dv-msg{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#ffffffdd;color:#3a2231;border-radius:16px;padding:8px 14px;font-weight:800;font-size:14px;text-align:center;max-width:86%;transition:opacity .8s;pointer-events:none}
+.dv-ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dv-ctl button{min-height:64px;font-size:28px;border-radius:20px;background:var(--bg);border:2px solid var(--line);touch-action:none}
+.dv-ctl button.on{background:var(--lil)}
+</style>
+<section class="view" id="drive">
+  <div class="card" style="background:linear-gradient(150deg,#ffe0c7,#e9ddff)">
+    <h2 style="font-size:30px">Biyahe <span class="ic">🚙</span></h2>
+    <p style="text-align:center">Isang chill na biyahe sa probinsya. Walang karera, walang nagmamadali. Steer gently and catch the fireflies. ✨</p>
+  </div>
+  <div class="card" style="padding:14px">
+    <div class="dv-wrap" id="dvWrap">
+      <canvas id="dvCv" aria-label="Calm drive on a provincial road. Hold left or right to steer."></canvas>
+      <div class="dv-hud"><span id="dvFly">✨ 0</span><span id="dvKm">0.0 km</span></div>
+      <div class="dv-msg" id="dvMsg">Tap ▶ to start the biyahe</div>
+    </div>
+    <div class="dv-ctl"><button id="dvL" aria-label="Steer left">⬅️</button><button id="dvR" aria-label="Steer right">➡️</button></div>
+    <div class="row" style="margin-top:10px"><button id="dvGo" style="background:#ff6f91;color:#fff">▶ Start</button><button class="chip" id="dvTime">🌙 Night</button></div>
+    <p class="muted" style="text-align:center;font-size:13px;margin:8px 0 0">Hold ⬅️ ➡️, or touch the left/right side of the road. On a computer, use the arrow keys.</p>
+  </div>
+</section>
+
 <!-- TIPS -->
 <style>
 details.tip{background:var(--card);border-radius:22px;margin:12px 0;box-shadow:0 5px 0 var(--line)}
@@ -1065,7 +1092,7 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go
 $('sosBtn').onclick=()=>{go('plan');$('hotCard').scrollIntoView({behavior:'smooth'})};
 
 // HOME
-const tiles=[['wave','🌊','Ride the urge','May urge ka ngayon? Start here.','var(--peach)'],['breathe','🫧','Breathe','1 minute of calm','var(--lil)'],['ground','🌿','Ground me','5-4-3-2-1','var(--mint)'],['ideas','🍵','Something to do','Shuffle a gentle idea','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--lil)'],['good','🌼','3 good things','A tiny gratitude garden','var(--mint)'],['love','💜','Love yourself','Kind activities for you','var(--peach)'],['tahan','🏠','Tahan','Build your own safe home','var(--mint)'],['openwhen','💌','Open When…','Letters for hard moments','var(--lil)'],['alaga','🐱','Alaga','Take care of Mochi','var(--peach)'],['play','🎈','Play corner','Bubble wrap, doodles, a little plant and more','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['tips','📚','Why this helps','Tips backed by research','var(--mint)'],['journal','📔','My diary','Check-ins and little wins','var(--card)']];
+const tiles=[['wave','🌊','Ride the urge','May urge ka ngayon? Start here.','var(--peach)'],['breathe','🫧','Breathe','1 minute of calm','var(--lil)'],['ground','🌿','Ground me','5-4-3-2-1','var(--mint)'],['ideas','🍵','Something to do','Shuffle a gentle idea','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--lil)'],['good','🌼','3 good things','A tiny gratitude garden','var(--mint)'],['love','💜','Love yourself','Kind activities for you','var(--peach)'],['tahan','🏠','Tahan','Build your own safe home','var(--mint)'],['openwhen','💌','Open When…','Letters for hard moments','var(--lil)'],['drive','🚙','Biyahe','A calm jeepney drive','var(--mint)'],['alaga','🐱','Alaga','Take care of Mochi','var(--peach)'],['play','🎈','Play corner','Bubble wrap, doodles, a little plant and more','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['tips','📚','Why this helps','Tips backed by research','var(--mint)'],['journal','📔','My diary','Check-ins and little wins','var(--card)']];
 $('tiles').innerHTML=tiles.map(t=>`<button class="tile" data-v="${t[0]}" style="background:${t[4]}"><i>${t[1]}</i><b>${t[2]}</b><span>${t[3]}</span></button>`).join('');
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)go(b.dataset.v)});
 const moods=['😭','😔','😐','🙂','🥰'];let mood=null;
@@ -1240,7 +1267,7 @@ const quick=['Sleep, food and water first. Everything feels heavier when you\'re
 $('quick').innerHTML=quick.map(q=>`<li style="margin:6px 0">${q}</li>`).join('');
 
 // PLAY HUB
-const playT=[['alaga','🐱','Alaga','Take care of Mochi','var(--mint)'],['openwhen','💌','Open When…','Letters for hard moments','var(--peach)'],['tahan','🏠','Tahan','Build your own cozy home','var(--peach)'],['pet','🐱','Pet the kitty','Stroke for purrs','var(--peach)'],['blow','🫧','Bubble blower','Hold while you breathe out','var(--lil)'],['mandala','🌸','Color mandala','Tap to fill with color','var(--mint)'],['weather','🌦️','Inner weather','How\'s the sky inside?','var(--card)'],['fish','🐠','Fish pond','Feed and watch','var(--mint)'],['match','🃏','Match the cuties','A gentle memory game','var(--peach)'],['stars','🌌','Make a wish sky','Tap to make stars','var(--lil)'],['spin','🎡','Kindness wheel','Spin for self-care','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--peach)'],['good','🌼','3 good things','Grow a gratitude garden','var(--lil)'],['wrapv','💥','Bubble wrap','Pop pop pop','var(--lil)'],['doodle','✏️','Doodle pad','Draw and mirror','var(--mint)'],['jar','🫙','Reasons jar','Shake for a reason','var(--peach)'],['plant','🌱','My little plant','Grows when you care for you','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['pop','🫧','Pop the worries','Type it, then pop it','var(--card)'],['flip','🔄','Flip a thought','Be your own best friend','var(--card)'],['ideas','🍵','Gentle ideas','Shuffle the deck','var(--peach)']];
+const playT=[['drive','🚙','Biyahe','A calm jeepney drive','var(--lil)'],['alaga','🐱','Alaga','Take care of Mochi','var(--mint)'],['openwhen','💌','Open When…','Letters for hard moments','var(--peach)'],['tahan','🏠','Tahan','Build your own cozy home','var(--peach)'],['pet','🐱','Pet the kitty','Stroke for purrs','var(--peach)'],['blow','🫧','Bubble blower','Hold while you breathe out','var(--lil)'],['mandala','🌸','Color mandala','Tap to fill with color','var(--mint)'],['weather','🌦️','Inner weather','How\'s the sky inside?','var(--card)'],['fish','🐠','Fish pond','Feed and watch','var(--mint)'],['match','🃏','Match the cuties','A gentle memory game','var(--peach)'],['stars','🌌','Make a wish sky','Tap to make stars','var(--lil)'],['spin','🎡','Kindness wheel','Spin for self-care','var(--card)'],['sounds','🎧','Calm sounds','Rain, waves, sleepy hum','var(--peach)'],['good','🌼','3 good things','Grow a gratitude garden','var(--lil)'],['wrapv','💥','Bubble wrap','Pop pop pop','var(--lil)'],['doodle','✏️','Doodle pad','Draw and mirror','var(--mint)'],['jar','🫙','Reasons jar','Shake for a reason','var(--peach)'],['plant','🌱','My little plant','Grows when you care for you','var(--mint)'],['feel','🎨','Name the feeling','Find the right word','var(--lil)'],['pop','🫧','Pop the worries','Type it, then pop it','var(--card)'],['flip','🔄','Flip a thought','Be your own best friend','var(--card)'],['ideas','🍵','Gentle ideas','Shuffle the deck','var(--peach)']];
 $('playTiles').innerHTML=playT.map(t=>`<button class="tile" data-v="${t[0]}" style="background:${t[4]}"><i>${t[1]}</i><b>${t[2]}</b><span>${t[3]}</span></button>`).join('');
 document.querySelectorAll('#playTiles .tile').forEach((t,i)=>{t.style.animationDelay=(i*70)+'ms'});
 $('playTiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)go(b.dataset.v)});
@@ -1883,8 +1910,97 @@ cats();pal();draw();rules()}
  document.addEventListener('visibilitychange',()=>{vol();if(ac){if(document.hidden){setTimeout(()=>{if(document.hidden&&ac.state==='running')ac.suspend()},1500)}else if(on&&ac.state==='suspended'){ac.resume();nextT=ac.currentTime+.15}}});
  window.ambDuck=d=>{duck=!!d;vol()};})();
 
+// BIYAHE: calm pseudo-3D drive (no crashes, no timer)
+{const cv=$('dvCv'),cx=cv.getContext('2d');let W=0,H=0;
+ const SEG=200,RW=2000,CAM_H=1000,DEPTH=1/Math.tan((100/2)*Math.PI/180),DRAW=140,LANES=2;
+ const segs=[];const easeIn=(a,b,p)=>a+(b-a)*p*p,easeIO=(a,b,p)=>a+(b-a)*((-Math.cos(p*Math.PI)/2)+.5);
+ const lastY=()=>segs.length?segs[segs.length-1].p2.world.y:0;
+ function seg(curve,y){const n=segs.length;segs.push({index:n,p1:{world:{y:lastY(),z:n*SEG},camera:{},screen:{}},p2:{world:{y,z:(n+1)*SEG},camera:{},screen:{}},curve,sprites:[],fly:null,color:Math.floor(n/3)%2})}
+ function road(enter,hold,leave,curve,dy){const sy=lastY(),ey=sy+dy*SEG,tot=enter+hold+leave;for(let i=0;i<enter;i++)seg(easeIn(0,curve,i/enter),easeIO(sy,ey,i/tot));for(let i=0;i<hold;i++)seg(curve,easeIO(sy,ey,(enter+i)/tot));for(let i=0;i<leave;i++)seg(easeIO(curve,0,i/leave),easeIO(sy,ey,(enter+hold+i)/tot))}
+ const L=[[25,25,25,0,0],[25,50,25,2,20],[25,25,25,0,-15],[30,40,30,-3,0],[25,60,25,0,30],[25,40,25,2.5,-30],[20,30,20,0,10],[30,50,30,-2,-15],[25,25,25,0,0],[25,40,25,3,25],[25,40,25,-1.5,-25],[25,30,25,0,0]];
+ L.forEach(r=>road(...r));
+ // scenery
+ const R=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
+ segs.forEach((g,i)=>{if(i%6===0)g.sprites.push({t:'coco',o:(R(i)<.5?-1:1)*(1.4+R(i+1)*1.4)});if(i%23===5)g.sprites.push({t:'kubo',o:(R(i+2)<.5?-1:1)*(2.2+R(i+3)*.8)});if(i%11===3)g.sprites.push({t:'lamp',o:R(i+7)<.5?-1.15:1.15});if(i%40===20)g.sprites.push({t:'kalabaw',o:(R(i+9)<.5?-1:1)*(2+R(i)*1)});if(i%15===0&&i>30)g.fly={o:(R(i+4)-.5)*1.4,got:false}});
+ const TRACK=segs.length*SEG;
+ let pos=0,px=0,speed=0,night=store.get('dvNight',false),flies=0,dist=0,run=false,last=0,keys={l:false,r:false},msgT=0,mi=0,sparks=[];
+ const MAX=SEG/(1/60),CRUISE=MAX*.42;
+ const MSG=['Walang nagmamadali dito. 🌾','Relax your grip… and your shoulders.','Hinga nang malalim habang nagmamaneho tayo.','Look at the view. Ang ganda, \'no?','Ikaw ang bahala kung saan tayo pupunta.','Isang kilometro sa bawat sandali. 🚙','You are doing great. 💛'];
+ const findSeg=z=>segs[Math.floor(z/SEG)%segs.length];
+ function size(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);W=cv.width;H=cv.height;if(!run)draw()}
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ function project(p,camX,camY,camZ){p.camera.x=-camX;p.camera.y=p.world.y-camY;p.camera.z=p.world.z-camZ;const sc=DEPTH/p.camera.z;p.screen.scale=sc;p.screen.x=Math.round(W/2+sc*p.camera.x*W/2);p.screen.y=Math.round(H/2-sc*p.camera.y*H/2);p.screen.w=Math.round(sc*RW*W/2)}
+ const poly=(x1,y1,x2,y2,x3,y3,x4,y4,c)=>{cx.fillStyle=c;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.lineTo(x3,y3);cx.lineTo(x4,y4);cx.closePath();cx.fill()};
+ function sky(baseCurve){const g=cx.createLinearGradient(0,0,0,H*.62);if(night){g.addColorStop(0,'#0f0b26');g.addColorStop(1,'#3a2a6b')}else{g.addColorStop(0,'#7b6fd6');g.addColorStop(.55,'#ff9fb5');g.addColorStop(1,'#ffd08a')}cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  const t=performance.now()/1000;if(night){cx.fillStyle='#fff';for(let i=0;i<70;i++){cx.globalAlpha=.4+.6*Math.abs(Math.sin(t+i));cx.fillRect((R(i)*W+skyOff*.2)%W,R(i+50)*H*.45,2,2)}cx.globalAlpha=1;cx.fillStyle='#fff8d8';cx.beginPath();cx.arc(W*.78,H*.14,W*.05,0,7);cx.fill();cx.fillStyle='#3a2a6b';cx.beginPath();cx.arc(W*.8,H*.13,W*.045,0,7);cx.fill()}
+  else{cx.fillStyle='#fff3b0';cx.beginPath();cx.arc(W*.5-skyOff*.05,H*.47,W*.12,0,7);cx.fill();cx.fillStyle='#ffe27a55';cx.beginPath();cx.arc(W*.5-skyOff*.05,H*.47,W*.2,0,7);cx.fill()}
+  // mountains (parallax)
+  const mt=(col,hh,off,freq)=>{cx.fillStyle=col;cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=W/40){const u=(x+off)/W;cx.lineTo(x,H*.5-hh*H*(.5+.5*Math.sin(u*freq)*Math.sin(u*freq*.37+1)))}cx.lineTo(W,H);cx.fill()};
+  mt(night?'#2a2150':'#b07ac8',.13,-skyOff*.3,9);mt(night?'#1d3a3a':'#6f9a7a',.08,-skyOff*.6,14)}
+ let skyOff=0;
+ function sprite(t,x,y,sc,clip){const u=sc*RW*W/2/RW; // pixels per world unit
+  cx.save();if(clip)cx.beginPath(),cx.rect(0,0,W,clip),cx.clip();cx.translate(x,y);
+  if(t==='coco'){const h=1900*u,w=900*u;cx.strokeStyle='#8a5a3c';cx.lineWidth=Math.max(1,90*u);cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(w*.25,-h*.5,w*.1,-h);cx.stroke();cx.fillStyle=night?'#1f5a3c':'#3f9a6e';for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.5;cx.beginPath();cx.ellipse(w*.1+Math.cos(a)*w*.35,-h+Math.sin(a)*w*.12+w*.08,w*.42,w*.09,a,0,7);cx.fill()}cx.fillStyle='#6b4a2a';cx.beginPath();cx.arc(w*.1,-h+w*.08,w*.07,0,7);cx.fill()}
+  else if(t==='kubo'){const w=1500*u,h=1300*u;cx.fillStyle='#c9905f';cx.fillRect(-w/2,-h*.55,w,h*.45);cx.fillStyle='#8a5a3c';cx.fillRect(-w*.45,-h*.1,w*.06,h*.1);cx.fillRect(w*.39,-h*.1,w*.06,h*.1);cx.fillStyle=night?'#ffd98a':'#6b4a2a';cx.fillRect(-w*.12,-h*.45,w*.24,h*.22);cx.fillStyle=night?'#7a6a3a':'#d9b77a';cx.beginPath();cx.moveTo(-w*.62,-h*.52);cx.lineTo(0,-h);cx.lineTo(w*.62,-h*.52);cx.closePath();cx.fill()}
+  else if(t==='lamp'){const h=1500*u;cx.fillStyle='#4a4a5a';cx.fillRect(-25*u,-h,50*u,h);cx.fillRect(-25*u,-h,220*u*(x<W/2?1:-1),40*u);if(night){const lx=200*u*(x<W/2?1:-1);const g=cx.createRadialGradient(lx,-h+60*u,0,lx,-h+60*u,700*u);g.addColorStop(0,'#ffe9a8cc');g.addColorStop(1,'#ffe9a800');cx.fillStyle=g;cx.beginPath();cx.arc(lx,-h+60*u,700*u,0,7);cx.fill()}cx.fillStyle=night?'#fff3c0':'#e6e6ee';cx.beginPath();cx.arc(200*u*(x<W/2?1:-1),-h+50*u,45*u,0,7);cx.fill()}
+  else if(t==='kalabaw'){const w=900*u;cx.fillStyle=night?'#3a3346':'#6b6b7a';cx.beginPath();cx.ellipse(0,-w*.35,w*.45,w*.22,0,0,7);cx.fill();cx.fillRect(-w*.35,-w*.2,w*.08,w*.2);cx.fillRect(w*.25,-w*.2,w*.08,w*.2);cx.beginPath();cx.ellipse(w*.48,-w*.42,w*.14,w*.12,0,0,7);cx.fill();cx.strokeStyle=cx.fillStyle;cx.lineWidth=Math.max(1,w*.05);cx.beginPath();cx.arc(w*.48,-w*.5,w*.2,Math.PI*1.1,Math.PI*1.9);cx.stroke()}
+  else if(t==='fly'){const r=Math.max(2,160*u),tt=performance.now()/300;const g=cx.createRadialGradient(0,0,0,0,0,r*3);g.addColorStop(0,'#fffbd0');g.addColorStop(.3,'#ffe46acc');g.addColorStop(1,'#ffe46a00');cx.fillStyle=g;cx.globalAlpha=.75+.25*Math.sin(tt);cx.beginPath();cx.arc(0,0,r*3,0,7);cx.fill()}
+  cx.restore()}
+ function jeep(){const w=W*.3,h=w*.62,x=W/2,y=H*.98,tilt=(keys.l?-1:keys.r?1:0)*.04,bob=Math.sin(performance.now()/120)*h*.012*(speed/CRUISE);cx.save();cx.translate(x,y+bob);cx.rotate(tilt);
+  cx.fillStyle='#0003';cx.beginPath();cx.ellipse(0,0,w*.55,h*.08,0,0,7);cx.fill();
+  cx.fillStyle='#2d2342';cx.fillRect(-w*.46,-h*.16,w*.16,h*.16);cx.fillRect(w*.3,-h*.16,w*.16,h*.16);
+  cx.fillStyle='#d9dde6';cx.beginPath();cx.roundRect(-w/2,-h*.85,w,h*.72,w*.05);cx.fill();
+  cx.fillStyle='#ff6f91';cx.fillRect(-w/2,-h*.6,w,h*.06);cx.fillStyle='#ffd84d';cx.fillRect(-w/2,-h*.52,w,h*.04);cx.fillStyle='#5cc8a0';cx.fillRect(-w/2,-h*.46,w,h*.04);
+  cx.fillStyle='#3a3346';cx.beginPath();cx.roundRect(-w*.36,-h*.8,w*.72,h*.17,w*.02);cx.fill();
+  cx.fillStyle='#ffd84d';cx.beginPath();cx.roundRect(-w*.54,-h*1.02,w*1.08,h*.2,w*.04);cx.fill();
+  cx.fillStyle='#2d2342';cx.font=`800 ${Math.round(h*.11)}px Nunito,sans-serif`;cx.textAlign='center';cx.fillText('KALMA',0,-h*.88);
+  cx.fillStyle=night?'#ff6a6a':'#e86a6a';cx.fillRect(-w*.46,-h*.36,w*.1,h*.09);cx.fillRect(w*.36,-h*.36,w*.1,h*.09);
+  cx.fillStyle='#c0c4d0';cx.fillRect(-w*.2,-h*.3,w*.4,h*.1);cx.fillStyle='#2d2342';cx.font=`800 ${Math.round(h*.07)}px Nunito,sans-serif`;cx.fillText('TAHAN',0,-h*.22);
+  [-1,1].forEach(sd=>{cx.fillStyle='#e8557a';cx.beginPath();cx.moveTo(sd*w*.5,-h*1.0);cx.lineTo(sd*w*.62,-h*1.18);cx.lineTo(sd*w*.42,-h*1.02);cx.fill()});
+  cx.restore()}
+ function draw(){if(!W)return;const base=findSeg(pos),pct=(pos%SEG)/SEG,pseg=findSeg(pos+CAM_H*DEPTH*0+SEG*2),py=pseg.p1.world.y+(pseg.p2.world.y-pseg.p1.world.y)*pct;
+  sky();let maxy=H,x=0,dx=-(base.curve*pct);const list=[];
+  for(let n=0;n<DRAW;n++){const g=segs[(base.index+n)%segs.length],looped=g.index<base.index,cz=pos-(looped?TRACK:0);
+   project(g.p1,px*RW-x,py+CAM_H,cz);project(g.p2,px*RW-x-dx,py+CAM_H,cz);x+=dx;dx+=g.curve;g.clip=maxy;
+   if(g.p1.camera.z<=DEPTH||g.p2.screen.y>=g.p1.screen.y||g.p2.screen.y>=maxy)continue;
+   const p1=g.p1.screen,p2=g.p2.screen,fog=Math.min(1,n/DRAW),dark=night;
+   const grass=dark?(g.color?'#173a2c':'#1b4232'):(g.color?'#7fc47a':'#8fd08a'),rumble=g.color?'#ffffff':'#ff6f91',roadc=dark?(g.color?'#3a3a48':'#40404f'):(g.color?'#8a8a98':'#9090a0');
+   cx.fillStyle=grass;cx.fillRect(0,p2.y,W,p1.y-p2.y);
+   // rice paddies stripes
+   if(!dark&&n%2===0){cx.fillStyle='#a8d98a55';cx.fillRect(0,p2.y,W,Math.max(1,(p1.y-p2.y)*.3))}
+   const r1=p1.w/7,r2=p2.w/7;poly(p1.x-p1.w-r1,p1.y,p1.x-p1.w,p1.y,p2.x-p2.w,p2.y,p2.x-p2.w-r2,p2.y,rumble);poly(p1.x+p1.w+r1,p1.y,p1.x+p1.w,p1.y,p2.x+p2.w,p2.y,p2.x+p2.w+r2,p2.y,rumble);
+   poly(p1.x-p1.w,p1.y,p1.x+p1.w,p1.y,p2.x+p2.w,p2.y,p2.x-p2.w,p2.y,roadc);
+   if(g.color){const l1=p1.w/40,l2=p2.w/40;poly(p1.x-l1,p1.y,p1.x+l1,p1.y,p2.x+l2,p2.y,p2.x-l2,p2.y,dark?'#e8e0a0':'#ffffff')}
+   if(fog>.55){cx.fillStyle=night?`rgba(15,11,38,${(fog-.55)*1.4})`:`rgba(255,200,170,${(fog-.55)*1.3})`;cx.fillRect(0,p2.y,W,p1.y-p2.y)}
+   maxy=p1.y;list.push(g)}
+  for(let i=list.length-1;i>=0;i--){const g=list[i],p=g.p1.screen;for(const sp of g.sprites)sprite(sp.t,p.x+p.scale*sp.o*RW*W/2,p.y,p.scale,g.clip);
+   if(g.fly&&!g.fly.got)sprite('fly',p.x+p.scale*g.fly.o*RW*W/2,p.y-p.scale*500*W/2,p.scale,g.clip)}
+  if(night){const g2=cx.createRadialGradient(W/2,H*.7,0,W/2,H*.7,W*.6);g2.addColorStop(0,'#fff3c033');g2.addColorStop(1,'#fff3c000');cx.fillStyle=g2;cx.beginPath();cx.moveTo(W*.38,H*.85);cx.lineTo(W*.05,H*.55);cx.lineTo(W*.95,H*.55);cx.lineTo(W*.62,H*.85);cx.fill()}
+  for(const s of sparks){cx.globalAlpha=Math.max(0,s.life);cx.fillStyle='#ffe46a';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}cx.globalAlpha=1;
+  jeep()}
+ function update(dt){speed+=(CRUISE-speed)*Math.min(1,dt*.8);const sp=speed/MAX,steer=dt*2*sp;if(keys.l)px-=steer;if(keys.r)px+=steer;
+  const ps=findSeg(pos+SEG*2);px-=steer*sp*ps.curve*.25;px=Math.max(-1.6,Math.min(1.6,px));if(Math.abs(px)>1.05)speed=Math.max(speed*.985,CRUISE*.5);
+  pos=(pos+speed*dt)%TRACK;dist+=speed*dt;skyOff+=ps.curve*sp*dt*W*.6;
+  // fireflies
+  for(let n=1;n<4;n++){const g=segs[(Math.floor(pos/SEG)+n)%segs.length];if(g.fly&&!g.fly.got&&n<=2&&Math.abs(g.fly.o-px)<.32){g.fly.got=true;flies++;$('dvFly').textContent='✨ '+flies;for(let i=0;i<10;i++)sparks.push({x:W/2+(Math.random()-.5)*W*.2,y:H*.62,vx:(Math.random()-.5)*W*.4,vy:-Math.random()*H*.4,r:W*.006+Math.random()*W*.006,life:1});if(flies%10===0){say(flies+' fireflies! Ang ganda ng biyahe mo ✨');addWin('Caught '+flies+' fireflies on a biyahe 🚙')}}}
+  // respawn collected fireflies far behind
+  const back=segs[(Math.floor(pos/SEG)+segs.length-5)%segs.length];if(back.fly)back.fly.got=false;
+  for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=H*.6*dt;s.life-=dt*1.4}sparks=sparks.filter(s=>s.life>0);
+  $('dvKm').textContent=(dist/SEG*0.01).toFixed(1)+' km';
+  msgT+=dt;if(msgT>16){msgT=0;say(MSG[mi++%MSG.length])}}
+ function say(t){const m=$('dvMsg');m.textContent=t;m.style.opacity=1;clearTimeout(m._t);m._t=setTimeout(()=>m.style.opacity=0,5000)}
+ function frame(ts){if(!run)return;if(!$('drive').classList.contains('on')||document.hidden){run=false;$('dvGo').textContent='▶ Start';return}const dt=Math.min(.05,(ts-last)/1000||0);last=ts;update(dt);draw();requestAnimationFrame(frame)}
+ $('dvGo').onclick=()=>{if(run){run=false;$('dvGo').textContent='▶ Start';return}run=true;$('dvGo').textContent='⏸ Pause';last=performance.now();say(MSG[0]);msgT=0;requestAnimationFrame(frame)};
+ $('dvTime').onclick=()=>{night=!night;store.set('dvNight',night);$('dvTime').textContent=night?'🌅 Sunset':'🌙 Night';if(!run)draw()};$('dvTime').textContent=night?'🌅 Sunset':'🌙 Night';
+ const hold=(el,k)=>{const on=e=>{e.preventDefault();keys[k]=true;el.classList.add('on')},off=()=>{keys[k]=false;el.classList.remove('on')};el.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,off))};
+ hold($('dvL'),'l');hold($('dvR'),'r');
+ $('dvWrap').addEventListener('pointerdown',e=>{const r=$('dvWrap').getBoundingClientRect();const k=(e.clientX-r.left)<r.width/2?'l':'r';keys[k]=true;if(!run)$('dvGo').click();const up=()=>{keys[k]=false;removeEventListener('pointerup',up)};addEventListener('pointerup',up)});
+ addEventListener('keydown',e=>{if(!$('drive').classList.contains('on'))return;if(e.key==='ArrowLeft'){keys.l=true;e.preventDefault()}if(e.key==='ArrowRight'){keys.r=true;e.preventDefault()}if(e.key===' '){e.preventDefault();$('dvGo').click()}});
+ addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keys.l=false;if(e.key==='ArrowRight')keys.r=false});
+ size()}
+
 // TALA
-const talaMsgs={home:'Hi! Ako si Tala ⭐ Kasama mo kami ni Ulap.',breathe:'Inhale... exhale... ang galing mo ⭐',wave:'Urges are waves. Sasakay tayo, hindi lulubog 🌊',ground:'Nandito ka. Safe ka ngayon ⭐',love:'You deserve the same love you give others 💜',play:'Laro muna tayo! 🎈',tips:'Small steps, real science ⭐',plan:'Asking for help is brave. Proud ako sa\'yo 💗',journal:'Look how far you\'ve come ⭐',sounds:'Relax ka lang, I\'ll be quiet 🤫',good:'Every small good thing counts 🌼',fish:'Ang cute nila! Feed them 🐠',match:'No rush. Take your time ⭐',stars:'Make a wish, friend ✨',spin:'Spin it! Kahit ano lumabas, kaya mo 🎡',pet:'Mochi is my friend! Be gentle 🐱',blow:'Slow exhale = big bubble ⭐',mandala:'Walang mali sa coloring 🌸',weather:'All weather passes ⭐',tahan:'Welcome home! Ikaw ang bahala dito 🏠⭐',openwhen:'May sulat kami para sa\'yo 💌',alaga:'Alagaan mo si Mochi, at ang sarili mo ⭐'};
+const talaMsgs={home:'Hi! Ako si Tala ⭐ Kasama mo kami ni Ulap.',breathe:'Inhale... exhale... ang galing mo ⭐',wave:'Urges are waves. Sasakay tayo, hindi lulubog 🌊',ground:'Nandito ka. Safe ka ngayon ⭐',love:'You deserve the same love you give others 💜',play:'Laro muna tayo! 🎈',tips:'Small steps, real science ⭐',plan:'Asking for help is brave. Proud ako sa\'yo 💗',journal:'Look how far you\'ve come ⭐',sounds:'Relax ka lang, I\'ll be quiet 🤫',good:'Every small good thing counts 🌼',fish:'Ang cute nila! Feed them 🐠',match:'No rush. Take your time ⭐',stars:'Make a wish, friend ✨',spin:'Spin it! Kahit ano lumabas, kaya mo 🎡',pet:'Mochi is my friend! Be gentle 🐱',blow:'Slow exhale = big bubble ⭐',mandala:'Walang mali sa coloring 🌸',weather:'All weather passes ⭐',tahan:'Welcome home! Ikaw ang bahala dito 🏠⭐',openwhen:'May sulat kami para sa\'yo 💌',alaga:'Alagaan mo si Mochi, at ang sarili mo ⭐',drive:'Biyahe tayo! Chill lang 🚙⭐'};
 const talaExtra=['You are not a burden ⭐','Rest is allowed 💤','Kaya mo \'to, one step at a time','I\'m so glad you\'re here 💛','You matter. Talaga.','Bukas ay bagong araw 🌅'];
 let tbT=null,curView='home';
 function talaSay(t){const b=$('tbub');b.textContent=t;b.classList.add('on');clearTimeout(tbT);tbT=setTimeout(()=>b.classList.remove('on'),4500)}
