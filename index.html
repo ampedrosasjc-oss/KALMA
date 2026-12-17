@@ -316,6 +316,12 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
     <a href="tel:911" style="background:var(--pink);color:#fff">Emergency · 911<span style="color:#fff">If you're hurt or in danger right now</span></a>
     <p class="muted">If the call button doesn't work here, dial the number yourself.</p>
   </div>
+  <div class="card" id="reachCard">
+    <h2 style="font-size:28px">Reach out 🤝</h2>
+    <p class="muted">Hindi mo kailangang mag-explain. Tap a message, then send it to someone you trust.</p>
+    <div id="rcQuick" style="display:grid;gap:8px;margin-top:10px"></div>
+    <p class="muted" id="rcQMsg" style="text-align:center" aria-live="polite"></p>
+  </div>
   <div class="card" id="installCard">
     <h2 style="font-size:28px">Install Kalma on your phone 📲</h2>
     <p class="muted">Para one tap lang si Ulap sa home screen mo. Libre!</p>
@@ -437,7 +443,19 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
   </div>
   <div class="ltabs" id="ltabs"></div>
 
-  <div class="card lp on" id="lp-break">
+  <div class="card lp on" id="lp-reach">
+    <h3 style="font-size:24px">Letter to someone I love 💌</h3>
+    <p class="muted">Minsan, ang pinakamahirap sabihin ay ang pinaka-kailangan nilang marinig. Isulat mo, tapos <b>ipadala mo ngayon</b>, habang nandito ka para marinig ang sagot nila. 💛</p>
+    <label for="rcTo" style="display:block;font-weight:800;margin-top:10px;text-align:center">Para kay...</label>
+    <input id="rcTo" maxlength="40" placeholder="e.g. Ate, Mama, best friend">
+    <p class="muted" style="text-align:center;margin:12px 0 4px">Tap a starter if you don't know where to begin:</p>
+    <div class="likes" id="rcStart"></div>
+    <textarea id="rcBody" rows="7" style="margin-top:10px" placeholder="Hi! Gusto ko lang sabihin na..."></textarea>
+    <div class="row" style="margin-top:10px"><button id="rcSend" style="background:#ff6f91;color:#fff">💌 Send now</button><button class="chip" id="rcCopy">📋 Copy</button><button class="chip" id="rcSms">💬 Text</button></div>
+    <p class="muted" id="rcMsg" style="text-align:center" aria-live="polite"></p>
+  </div>
+
+  <div class="card lp" id="lp-break">
     <h3 style="font-size:24px">Self-compassion break 🤲</h3>
     <p class="muted">A 3-step practice from psychologist Kristin Neff. Put a hand on your heart if you want, then go step by step.</p>
     <div class="bigheart"><span id="scHeart">🤍</span></div>
@@ -1158,7 +1176,7 @@ renderStreak();$('saveMood').addEventListener('click',renderStreak);
 
 // LOVE
 for(let i=0;i<8;i++){const h=document.createElement('span');h.className='heart-float';h.textContent=['💜','💗','🤍','💖'][i%4];h.style.left=(8+i*12)+'%';h.style.animationDelay=(-i*0.9)+'s';$('loveHero').appendChild(h)}
-const lt=[['break','🤲 Kind break'],['hug','🦋 Butterfly hug'],['bingo','🎯 Bingo'],['notes','💌 Love notes'],['likes','🌷 I like me'],['letter','✉️ Future me']];
+const lt=[['reach','💌 To someone I love'],['break','🤲 Kind break'],['hug','🦋 Butterfly hug'],['bingo','🎯 Bingo'],['notes','💌 Love notes'],['likes','🌷 I like me'],['letter','✉️ Future me']];
 $('ltabs').innerHTML=lt.map((t,i)=>`<button class="${i?'':'sel'}" data-l="${t[0]}">${t[1]}</button>`).join('');
 $('ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#ltabs button').forEach(x=>x.classList.toggle('sel',x===b));document.querySelectorAll('.lp').forEach(p=>p.classList.toggle('on',p.id==='lp-'+b.dataset.l))});
 // self-compassion break
@@ -1566,6 +1584,25 @@ function rules(){$('thRuleChips').innerHTML=RULES.map(r=>`<button class="${H.rul
 $('thRuleChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;H.rules=H.rules.includes(r)?H.rules.filter(x=>x!==r):H.rules.concat(r);ensureBoard();save();rules()});
 $('thRuleAdd').onclick=()=>{const t=$('thRuleIn').value.trim();if(!t)return;H.rules.push(t);$('thRuleIn').value='';ensureBoard();save();rules()};
 cats();pal();draw();rules()}
+
+// REACH OUT / LETTER TO SOMEONE I LOVE
+{const starters=['Salamat sa ','Gusto kong malaman mo na ','Hindi ako okay lately, kasi ','Ang kailangan ko ngayon ay ','Mahal kita kasi ','Na-miss kita. Pwede ba tayong magkita?'];
+ $('rcStart').innerHTML=starters.map(x=>`<button data-s="${esc(x)}">${esc(x.trim())}…</button>`).join('');
+ const d=store.get('reachDraft',{to:'',body:''});$('rcTo').value=d.to;$('rcBody').value=d.body;
+ const keep=()=>store.set('reachDraft',{to:$('rcTo').value,body:$('rcBody').value});
+ $('rcTo').addEventListener('input',keep);$('rcBody').addEventListener('input',keep);
+ $('rcStart').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$('rcBody');t.value=(t.value.trim()?t.value.trim()+'\n\n':'')+b.dataset.s;t.focus();keep()});
+ const text=()=>{const to=$('rcTo').value.trim(),b=$('rcBody').value.trim();return (to?`Para kay ${to},\n\n`:'')+b};
+ async function copy(t,msgEl){try{await navigator.clipboard.writeText(t);msgEl.textContent='Copied! I-paste mo sa chat nila (Messenger, Viber, text). 💛';return true}catch(e){msgEl.textContent='Hindi ma-copy dito. Pindutin nang matagal ang text para i-copy.';return false}}
+ async function send(t,msgEl){if(!t.trim()){msgEl.textContent='Isulat mo muna ang message mo 💌';return}
+   if(navigator.share){try{await navigator.share({text:t});msgEl.textContent='Sent! Proud ako sa\'yo for reaching out. 💛';addWin('Reached out to someone I love 💌');return}catch(e){if(e&&e.name==='AbortError')return}}
+   if(await copy(t,msgEl))addWin('Reached out to someone I love 💌')}
+ $('rcSend').onclick=()=>send(text(),$('rcMsg'));
+ $('rcCopy').onclick=()=>{if(!text().trim()){$('rcMsg').textContent='Isulat mo muna ang message mo 💌';return}copy(text(),$('rcMsg'))};
+ $('rcSms').onclick=()=>{const t=text();if(!t.trim()){$('rcMsg').textContent='Isulat mo muna ang message mo 💌';return}const a=document.createElement('a');a.href='sms:?&body='+encodeURIComponent(t);a.click();$('rcMsg').textContent='Kung hindi bumukas ang Messages app, gamitin ang Copy. 💛'};
+ const quick=['Hindi ako okay ngayon. Pwede mo ba akong tawagan?','Pwede mo ba akong samahan ngayon? Kahit sandali lang.','Kailangan ko ng kausap. Free ka ba?','Mabigat ang araw ko. Pwede mo ba akong i-check mamaya?'];
+ $('rcQuick').innerHTML=quick.map(q=>`<button class="chip" style="text-align:left;justify-content:flex-start;display:block;width:100%;white-space:normal;line-height:1.3;padding:12px 16px" data-q="${esc(q)}">💬 ${esc(q)}</button>`).join('');
+ $('rcQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.dataset.q,$('rcQMsg'))})}
 
 // TALA
 const talaMsgs={home:'Hi! Ako si Tala ⭐ Kasama mo kami ni Ulap.',breathe:'Inhale... exhale... ang galing mo ⭐',wave:'Urges are waves. Sasakay tayo, hindi lulubog 🌊',ground:'Nandito ka. Safe ka ngayon ⭐',love:'You deserve the same love you give others 💜',play:'Laro muna tayo! 🎈',tips:'Small steps, real science ⭐',plan:'Asking for help is brave. Proud ako sa\'yo 💗',journal:'Look how far you\'ve come ⭐',sounds:'Relax ka lang, I\'ll be quiet 🤫',good:'Every small good thing counts 🌼',fish:'Ang cute nila! Feed them 🐠',match:'No rush. Take your time ⭐',stars:'Make a wish, friend ✨',spin:'Spin it! Kahit ano lumabas, kaya mo 🎡',pet:'Mochi is my friend! Be gentle 🐱',blow:'Slow exhale = big bubble ⭐',mandala:'Walang mali sa coloring 🌸',weather:'All weather passes ⭐',tahan:'Welcome home! Ikaw ang bahala dito 🏠⭐'};
