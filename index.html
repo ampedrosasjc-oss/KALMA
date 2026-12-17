@@ -814,6 +814,7 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
 .ti.wl::after,.ti.rg::after{display:none}
 .ti.wl svg{filter:drop-shadow(2px 4px 3px #0003)}
 .ti.sel{outline:3px dashed #ff6f91;outline-offset:4px;border-radius:8px}
+.ti .spin{animation:thspin .5s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes thspin{to{rotate:360deg}}
 .ti.pet svg{animation:thbob 2.6s ease-in-out infinite}
 .ti.sway svg{animation:thsway 4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes thbob{50%{translate:0 -4%}}
@@ -869,12 +870,19 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
     <div class="thpal" id="thPal"></div>
     <div id="thStyle">
       <p class="muted" style="text-align:center;margin:16px 0 0">Wall</p><div class="swrow" id="thWalls"></div><div class="swrow" id="thPats"></div>
+      <p class="muted" style="text-align:center;margin:12px 0 0">Window</p><div class="swrow" id="thWins"></div>
       <p class="muted" style="text-align:center;margin:12px 0 0">Floor</p><div class="swrow" id="thFloors"></div><div class="swrow" id="thFtypes"></div>
     </div>
   </div>
 
+  <div class="card" style="background:linear-gradient(150deg,#fff6e0,#ffe6ee)">
+    <h2 style="font-size:26px">Para sa'yo 💌</h2>
+    <p style="font-size:17px;line-height:1.6;text-align:center;margin-bottom:0">Hindi mo kailangang maging matatag palagi. Kung mabigat ang loob mo ngayon, pahinga ka muna. Hindi ka pabigat, at hindi ka nag-iisa. Kahit maliit na hakbang lang ngayong araw, sapat na 'yon. Darating din ang araw na gagaan ulit ang lahat. Habang hinihintay mo 'yon, may tahanan ka rito, kasama sina Ulap at Tala. 💛</p>
+  </div>
+
   <div class="card">
     <h2 style="font-size:26px">House rules ng tahanan ko 📜</h2>
+    <p class="muted" style="margin-top:0">Lalabas sila sa House Rules board sa loob ng bahay mo. 🏠</p>
     <p class="muted">Ano ang rules sa safe space mo? Tap to add, or write your own.</p>
     <div class="likes" id="thRuleChips"></div>
     <div class="row" style="margin-top:10px"><input id="thRuleIn" maxlength="60" placeholder="e.g. Pwedeng umiyak dito" style="flex:1"><button class="chip" id="thRuleAdd">Add</button></div>
@@ -1402,25 +1410,46 @@ pond:{n:'Pond',w:34,rug:1,vb:'0 0 200 70',svg:`<ellipse cx="100" cy="35" rx="100
 swing:{n:'Swing',w:20,vb:'0 0 120 150',svg:`<path d="M10 150L30 0M110 150L90 0M24 4h72" stroke="#8a5a3c" stroke-width="8" stroke-linecap="round"/><path d="M42 6v100M78 6v100" stroke="#e8d2b4" stroke-width="3"/><rect x="34" y="104" width="52" height="10" rx="3" fill="#e98aa5"/>`},
 };
 
+Object.assign(TI,{
+rattan:{n:'Rattan sofa',w:36,vb:'0 0 200 112',c:['#f4e1c1','#e98aa5','#9fd0b4','#bfe0ff'],svg:`<path d="M12 10h176v62H12z" fill="#c9905f" rx="14"/><rect x="12" y="10" width="176" height="62" rx="16" fill="#c9905f"/><g stroke="#a86a44" stroke-width="2" opacity=".55">${Array.from({length:16},(_,i)=>`<path d="M${20+i*11} 14l-10 54M${12+i*11} 14l10 54"/>`).join('')}</g><rect x="0" y="40" width="30" height="58" rx="12" fill="#b07a52"/><rect x="170" y="40" width="30" height="58" rx="12" fill="#b07a52"/><g stroke="#8a5a3c" stroke-width="2" opacity=".5">${[50,62,74,86].map(y=>`<path d="M4 ${y}h22M174 ${y}h22"/>`).join('')}</g><rect x="24" y="60" width="152" height="30" rx="10" fill="{C}"/><rect x="24" y="60" width="152" height="7" rx="4" fill="#fff" opacity=".3"/><path d="M100 62v28" stroke="{D}" stroke-width="2"/><rect x="40" y="34" width="36" height="28" rx="9" fill="#fff4e8" transform="rotate(-8 58 48)"/><rect x="124" y="34" width="36" height="28" rx="9" fill="{C}" transform="rotate(7 142 48)"/><rect x="8" y="96" width="8" height="14" rx="3" fill="#8a5a3c"/><rect x="184" y="96" width="8" height="14" rx="3" fill="#8a5a3c"/>`},
+fan:{n:'Electric fan',w:12,vb:'0 0 70 160',c:['#8fb6e0','#ff8fab','#7fbf9e','#f2f2f6'],svg:`<ellipse cx="35" cy="154" rx="26" ry="6" fill="{D}"/><rect x="32" y="66" width="6" height="88" rx="3" fill="#d9d9e3"/><rect x="28" y="120" width="14" height="10" rx="3" fill="{C}"/>${[0,1,2].map(i=>`<circle cx="${31+i*4}" cy="125" r="1.3" fill="#fff"/>`).join('')}<circle cx="35" cy="36" r="34" fill="{C}" opacity=".25"/><g class="spin">${[0,120,240].map(a=>`<ellipse cx="35" cy="20" rx="9" ry="16" fill="{C}" opacity=".85" transform="rotate(${a} 35 36)"/>`).join('')}</g><circle cx="35" cy="36" r="34" fill="none" stroke="#e6e6ee" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<path d="M35 36L${35+34*Math.cos(i*Math.PI/6)} ${36+34*Math.sin(i*Math.PI/6)}" stroke="#e6e6ee" stroke-width="1.2"/>`).join('')}<circle cx="35" cy="36" r="7" fill="#fff"/><circle cx="35" cy="36" r="3.5" fill="{D}"/>`},
+spoonfork:{n:'Giant spoon & fork',w:16,wall:1,vb:'0 0 80 150',svg:`<ellipse cx="22" cy="28" rx="16" ry="26" fill="#a86a44"/><ellipse cx="22" cy="28" rx="11" ry="20" fill="#c08a5e"/><rect x="18" y="50" width="8" height="96" rx="4" fill="#a86a44"/><path d="M44 4h28v26c0 10-6 16-14 16s-14-6-14-16z" fill="#a86a44"/><path d="M51 4v22M58 4v22M65 4v22" stroke="#7a4a2c" stroke-width="3.5"/><rect x="54" y="44" width="8" height="102" rx="4" fill="#a86a44"/><path d="M14 24c2-8 8-12 12-12" stroke="#fff" stroke-width="2.5" opacity=".35" fill="none" stroke-linecap="round"/>`},
+parol:{n:'Parol',w:15,wall:1,light:1,vb:'0 0 100 150',c:['#ff6f91','#ffd84d','#9b8fd8','#5cc8a0'],svg:`<path d="M50 0v8" stroke="#9a9ab0" stroke-width="2"/><path d="M50 8L61 36 92 38 68 58 76 88 50 72 24 88 32 58 8 38 39 36Z" fill="{C}"/><path d="M50 18L57 38 78 39 62 52 67 72 50 62 33 72 38 52 22 39 43 38Z" fill="#fff6c9"/><circle cx="50" cy="48" r="9" fill="{C}"/><circle cx="50" cy="48" r="4" fill="#fff"/>${[30,42,50,58,70].map((x,i)=>`<path d="M${x} 80q${i%2?6:-6} 30 0 ${60-Math.abs(2-i)*8}" stroke="${['#ff6f91','#ffd84d','#fff','#5cc8a0','#9b8fd8'][i]}" stroke-width="3" fill="none"/>`).join('')}`},
+banig:{n:'Banig',w:46,rug:1,vb:'0 0 200 60',svg:`<path d="M20 0H180L200 60H0Z" fill="#e9cf9a"/><g opacity=".9">${Array.from({length:10},(_,i)=>`<path d="M${20+i*16} 0L${i*20} 60" stroke="${['#e86a8a','#5ca07e','#e8b86b','#9b8fd8'][i%4]}" stroke-width="5" opacity=".55"/>`).join('')}${[12,26,42].map((y,i)=>`<path d="M${20-20*y/60} ${y}H${180+20*y/60}" stroke="${['#e86a8a','#5ca07e','#9b8fd8'][i]}" stroke-width="4" opacity=".55"/>`).join('')}</g><path d="M20 0H180L200 60H0Z" fill="none" stroke="#c9a86a" stroke-width="3"/>`},
+monobloc:{n:'Monobloc chair',w:11,vb:'0 0 60 100',c:['#f6f6f8','#e86a6a','#8fb6e0','#7fbf9e'],svg:`<path d="M10 4h40c4 0 6 4 5 8l-4 40H9L5 12c-1-4 1-8 5-8z" fill="{C}"/><path d="M14 10h32l-2 8H16z" fill="{D}" opacity=".35"/><path d="M14 22h32l-2 8H16z" fill="{D}" opacity=".35"/><rect x="2" y="50" width="56" height="10" rx="4" fill="{C}"/><rect x="2" y="50" width="56" height="3" rx="2" fill="#fff" opacity=".6"/><path d="M6 60L2 98M54 60l4 38M14 60l2 36M46 60l-2 36" stroke="{D}" stroke-width="5" stroke-linecap="round"/>`},
+ricecooker:{n:'Rice cooker',w:7,vb:'0 0 60 56',svg:`<ellipse cx="30" cy="12" rx="22" ry="8" fill="#f2f2f6"/><rect x="26" y="0" width="8" height="6" rx="2" fill="#9a9ab0"/><path d="M6 14h48v30a10 10 0 0 1-10 10H16A10 10 0 0 1 6 44z" fill="#fff"/><path d="M6 14h48v8H6z" fill="#e6e6ee"/>${[[16,32],[30,40],[44,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ff8fab"/><circle cx="${x}" cy="${y}" r="2" fill="#ffd84d"/>`).join('')}<rect x="22" y="44" width="16" height="6" rx="2" fill="#5cc8a0"/>`},
+banga:{n:'Banga',w:10,vb:'0 0 70 90',svg:`<path d="M24 4h22l-2 10c18 6 24 24 22 40-2 20-14 32-31 32S6 74 4 54C2 38 8 20 26 14z" fill="#c4734a"/><path d="M24 4h22l-2 10H26z" fill="#a85c38"/><path d="M8 46c18 8 36 8 54 0" stroke="#e9a27a" stroke-width="3" fill="none"/><path d="M10 56c16 7 34 7 50 0" stroke="#8a4a2c" stroke-width="2" fill="none" opacity=".6"/><path d="M14 36c4-12 10-16 16-18" stroke="#fff" stroke-width="3" opacity=".25" fill="none" stroke-linecap="round"/>`},
+takip:{n:'Food cover',w:9,vb:'0 0 70 44',c:['#ff8fab','#8fb6e0','#7fbf9e','#ffd84d'],svg:`<ellipse cx="35" cy="40" rx="34" ry="4" fill="#fff"/><path d="M4 40C4 14 18 4 35 4s31 10 31 36z" fill="{C}" opacity=".75"/><g stroke="#fff" stroke-width="1" opacity=".55">${Array.from({length:8},(_,i)=>`<path d="M${8+i*8} 40C${10+i*7} 20 ${20+i*4} 8 35 4"/>`).join('')}<path d="M10 28h50M16 18h38"/></g><circle cx="35" cy="4" r="4" fill="{D}"/>`},
+altar:{n:'Altar',w:16,vb:'0 0 90 110',svg:`<rect x="4" y="50" width="82" height="58" rx="4" fill="#8a5a3c"/><rect x="0" y="46" width="90" height="8" rx="3" fill="#a86a44"/><rect x="10" y="62" width="70" height="20" rx="2" fill="#7a4a2c"/><circle cx="45" cy="72" r="3" fill="#e8c27a"/><path d="M45 6v34M35 16h20" stroke="#e8c27a" stroke-width="5" stroke-linecap="round"/><rect x="14" y="30" width="6" height="16" fill="#fff6ea"/><rect x="70" y="30" width="6" height="16" fill="#fff6ea"/><path d="M17 22c3 4 3 7 0 8s-3-4 0-8zM73 22c3 4 3 7 0 8s-3-4 0-8z" fill="#ffb02e"/><path d="M26 46c0-8 4-10 6-10s6 2 6 10" fill="#ff8fab"/><path d="M52 46c0-8 4-10 6-10s6 2 6 10" fill="#fff"/>`},
+calendar:{n:'Kalendaryo',w:10,wall:1,vb:'0 0 60 90',svg:`<rect x="0" y="4" width="60" height="84" rx="2" fill="#fff"/><rect x="0" y="4" width="60" height="30" fill="#ffd84d"/><path d="M30 0v8" stroke="#9a9ab0" stroke-width="2"/><text x="30" y="17" text-anchor="middle" font-size="8" font-weight="800" fill="#c94a4a" font-family="sans-serif">BAKERY</text><ellipse cx="30" cy="26" rx="9" ry="5" fill="#d9a066"/><text x="30" y="46" text-anchor="middle" font-size="9" font-weight="800" fill="#2d2342" font-family="sans-serif">2027</text>${Array.from({length:20},(_,i)=>`<rect x="${6+(i%5)*10}" y="${52+Math.floor(i/5)*8}" width="7" height="5" fill="${i===12?'#ff6f91':'#e6e6ee'}"/>`).join('')}`},
+walis:{n:'Walis tingting',w:7,vb:'0 0 40 140',svg:`<path d="M20 4v60" stroke="#c9a86a" stroke-width="4"/><path d="M20 60L4 136M20 60L10 138M20 60L16 138M20 60L22 138M20 60L28 138M20 60L34 136M20 60L38 132" stroke="#d9b77a" stroke-width="1.8"/><rect x="14" y="54" width="12" height="10" rx="2" fill="#e86a6a"/>`},
+tsinelas:{n:'Tsinelas',w:9,vb:'0 0 70 34',c:['#5cc8a0','#ff8fab','#8fb6e0','#ffd84d'],svg:`<ellipse cx="18" cy="18" rx="15" ry="13" fill="{C}"/><ellipse cx="52" cy="18" rx="15" ry="13" fill="{C}"/><path d="M8 14q10-12 20 0M42 14q10-12 20 0" stroke="#fff" stroke-width="3.5" fill="none"/><ellipse cx="18" cy="18" rx="15" ry="13" fill="none" stroke="{D}" stroke-width="2"/><ellipse cx="52" cy="18" rx="15" ry="13" fill="none" stroke="{D}" stroke-width="2"/>`},
+mango:{n:'Mango tree',w:30,vb:'0 0 160 200',svg:`<path d="M72 200l4-80h8l4 80z" fill="#7a4a2c"/><path d="M80 130l-30-24M80 118l28-22" stroke="#7a4a2c" stroke-width="7" stroke-linecap="round"/><circle cx="80" cy="62" r="52" fill="#2f7a54"/><circle cx="40" cy="96" r="34" fill="#2f7a54"/><circle cx="122" cy="94" r="36" fill="#2f7a54"/><circle cx="64" cy="44" r="28" fill="#3f9a6e"/><circle cx="108" cy="58" r="24" fill="#3f9a6e"/>${[[56,86],[100,100],[84,58],[38,110],[126,80],[70,112]].map(([x,y])=>`<path d="M${x} ${y-10}v6" stroke="#2f7a54" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="6" ry="9" fill="#ffc83d" transform="rotate(-15 ${x} ${y})"/>`).join('')}`},
+gumamela:{n:'Gumamela',w:16,vb:'0 0 100 70',svg:`<circle cx="26" cy="44" r="24" fill="#3f9a6e"/><circle cx="74" cy="44" r="24" fill="#3f9a6e"/><circle cx="50" cy="32" r="26" fill="#4aa37a"/>${[[24,34],[52,22],[78,36],[40,50],[66,52]].map(([x,y])=>`<g>${[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-5}" rx="4" ry="6" fill="#e8304a" transform="rotate(${a} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y}" r="2" fill="#ffd84d"/></g>`).join('')}`},
+duyan:{n:'Duyan',w:32,vb:'0 0 180 110',svg:`<path d="M10 110V10M170 110V10" stroke="#8a5a3c" stroke-width="8" stroke-linecap="round"/><path d="M12 20Q90 110 168 20" stroke="#e86a8a" stroke-width="3" fill="none"/><path d="M14 22Q90 100 166 22L160 30Q90 112 20 30Z" fill="#f4e1c1"/><g stroke="#e86a8a" stroke-width="3" opacity=".7"><path d="M40 52l6 10M70 66l4 10M110 66l-4 10M140 52l-6 10"/></g>`},
+sampayan:{n:'Sampayan',w:40,vb:'0 0 200 110',svg:`<path d="M8 110V10M192 110V10" stroke="#9a9ab0" stroke-width="5"/><path d="M8 16Q100 32 192 16" stroke="#6b6b80" stroke-width="2" fill="none"/>${[[30,'#ff8fab','shirt'],[70,'#8fb6e0','pants'],[112,'#ffd84d','shirt'],[152,'#7fbf9e','towel']].map(([x,c,k])=>k==='shirt'?`<path d="M${x-16} 24l8-4h16l8 4 8 10-8 4v26h-32V38l-8-4z" fill="${c}"/>`:k==='pants'?`<path d="M${x-12} 25h24l2 46h-10l-4-30-4 30h-10z" fill="${c}"/>`:`<rect x="${x-14}" y="24" width="28" height="40" rx="2" fill="${c}"/><path d="M${x-14} 56h28" stroke="#fff" stroke-width="3"/>`).join('')}${[30,70,112,152].map(x=>`<rect x="${x-3}" y="18" width="6" height="8" fill="#e86a6a"/>`).join('')}`},
+rules:{n:'House rules board',w:32,wall:1,vb:'0 0 210 100',svg:''},
+});
+
 // TAHAN (realistic room builder)
 {
 const ROOMS=[['sala','🛋️ Sala'],['kwarto','🛏️ Kwarto'],['kusina','🍳 Kusina'],['garden','🌳 Garden']];
-const CATS=[['Sala',['sofa','armchair','coffee','rug','tv','bookshelf','floorlamp']],['Kwarto',['bed','nightstand','lamp','desk','chair','teddy','mirror']],['Kusina',['counter','fridge','dining','vase','candles']],['Plants',['monstera','pot','vase','flowerbed','bush']],['Pets',['cat','dog','ulap','tala']],['Wall',['painting','frames','clock','shelf','mirror','lights']],['Garden',['tree','bench','swing','pond','lantern','flowerbed','bush']]];
+const CATS=[['Pinoy 🇵🇭',['rattan','fan','monobloc','banig','spoonfork','parol','calendar','altar','ricecooker','banga','takip','walis','tsinelas']],['Sala',['sofa','armchair','coffee','rug','tv','bookshelf','floorlamp']],['Kwarto',['bed','nightstand','lamp','desk','chair','teddy','mirror']],['Kusina',['counter','fridge','dining','vase','candles']],['Plants',['monstera','pot','vase','flowerbed','bush']],['Pets',['cat','dog','ulap','tala']],['Wall',['rules','spoonfork','parol','calendar','painting','frames','clock','shelf','mirror','lights']],['Garden',['mango','gumamela','duyan','sampayan','tree','bench','swing','pond','lantern','flowerbed','bush']]];
 const WALLS=['#fbe3ea','#ece4ff','#e2f4ea','#fff3cf','#fde8dc','#e2eefc','#f1e7dc','#fbfaf7','#c9d8c5','#3d4a6b'];
 const FLOORS=['#c99a6e','#a8774f','#e0c39b','#8a6a52','#d9d4cc','#bfd8e8','#e8c4c4','#9fc9a8'];
 const PATS=[['plain','Plain'],['stripes','Stripes'],['dots','Dots'],['flowers','Flowers'],['tiles','Tiles']];
 const FTYPES=[['wood','Wood'],['tiles','Tiles'],['carpet','Carpet']];
 const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*(1-a));g=Math.round(g*(1-a));b=Math.round(b*(1-a));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)};
-const it=(t,x,y,u=1,f=0,c=0)=>({id:Math.random().toString(36).slice(2,9),t,x,y,u,f,c});
+const it=(t,x,y,u=1,f=0,c=0,zb=0)=>({id:Math.random().toString(36).slice(2,9),t,x,y,u,f,c,zb});
 const defRooms=()=>({
- sala:{wall:WALLS[0],pat:'stripes',floor:FLOORS[0],ft:'wood',items:[it('rug',50,86),it('sofa',50,78),it('coffee',50,90),it('monstera',20,80),it('floorlamp',80,76),it('painting',24,34),it('clock',78,30)]},
- kwarto:{wall:WALLS[1],pat:'dots',floor:FLOORS[2],ft:'wood',items:[it('rug',50,92,1,0,1),it('bed',50,84),it('nightstand',22,76),it('lamp',22,62),it('lights',50,14)]},
- kusina:{wall:WALLS[7],pat:'tiles',floor:FLOORS[4],ft:'tiles',items:[it('counter',40,70),it('fridge',76,72),it('dining',50,94)]},
- garden:{wall:'#bfe9ff',pat:'plain',floor:'#8fd19e',ft:'grass',items:[it('tree',22,72),it('bench',58,80),it('flowerbed',80,94),it('lantern',86,70)]}});
-const old=store.get('tahan',null);
-let H=store.get('tahan2',null)||{name:old&&old.name||'',night:false,rain:false,rules:old&&old.rules||[],rooms:defRooms()};
-let room='sala',cat='Sala',sel=null,celebrated=store.get('tahanWin',false);
-const save=()=>store.set('tahan2',H);
+ sala:{wall:'#fdf0dc',pat:'plain',floor:'#8a5a3c',ft:'wood',win:'capiz',items:[it('banig',50,91),it('rattan',44,81),it('fan',86,82),it('monstera',12,86),it('tsinelas',64,98,1,0,1),it('spoonfork',22,46),it('parol',50,30),it('rules',75,42)]},
+ kwarto:{wall:'#e9f1fb',pat:'dots',floor:'#a8774f',ft:'wood',win:'capiz',items:[it('banig',50,94,1.1),it('bed',46,86),it('fan',87,85,1,1,1),it('nightstand',16,78),it('lamp',16,64),it('calendar',80,40)]},
+ kusina:{wall:'#fbfaf7',pat:'tiles',floor:'#d9d4cc',ft:'tiles',win:'glass',items:[it('counter',36,71),it('ricecooker',22,53,1,0,0,1000),it('fridge',79,73,1,0,1),it('dining',50,95),it('takip',50,81,1,0,0,1000),it('banga',10,93),it('walis',92,96)]},
+ garden:{wall:'#bfe9ff',pat:'plain',floor:'#8fd19e',ft:'grass',items:[it('mango',18,75),it('sampayan',68,70),it('gumamela',90,92),it('duyan',46,96),it('monobloc',28,96)]}});
+const old=store.get('tahan2',null)||store.get('tahan',null);
+let H=store.get('tahan3',null)||{name:old&&old.name||'',night:false,rain:false,rules:old&&old.rules||[],rooms:defRooms()};
+let room='sala',cat='Pinoy 🇵🇭',sel=null,celebrated=store.get('tahanWin',false);
+const save=()=>store.set('tahan3',H);
 const R=()=>H.rooms[room];
 const isGarden=()=>room==='garden';
 // ---------- shell ----------
@@ -1451,10 +1480,10 @@ function shell(){const r=R(),W=r.wall,F=r.floor;let s='<defs>';
  s+=`<rect x="56" y="0" width="288" height="174" fill="url(#gAmb)"/>`;
  // window
  if(room!=='kusina'||true){const wx=150,wy=26,ww=100,wh=86;
-  s+=`<rect x="${wx-6}" y="${wy-6}" width="${ww+12}" height="${wh+12}" rx="4" fill="#fff"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="url(#gSky)"/>`;
+  s+=`<rect x="${wx-6}" y="${wy-6}" width="${ww+12}" height="${wh+12}" rx="4" fill="${r.win==='capiz'?'#7a4a2c':'#fff'}"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="url(#gSky)"/>`;
   s+=H.night?`<circle cx="${wx+72}" cy="${wy+22}" r="10" fill="#fff8d8"/><circle cx="${wx+77}" cy="${wy+19}" r="9" fill="#1d1846"/>${[[12,14],[40,30],[60,10],[30,52],[86,46]].map(([a,b])=>`<circle cx="${wx+a}" cy="${wy+b}" r="1" fill="#fff"/>`).join('')}`:`<circle cx="${wx+74}" cy="${wy+22}" r="11" fill="#ffe27a"/><ellipse cx="${wx+30}" cy="${wy+30}" rx="16" ry="6" fill="#fff"/><path d="M${wx} ${wy+wh-14}Q${wx+30} ${wy+wh-30} ${wx+60} ${wy+wh-16}T${wx+ww} ${wy+wh-18}V${wy+wh}H${wx}z" fill="#9fd9b0"/>`;
   if(H.rain)s+=`<g stroke="#ffffffaa" stroke-width="1.4">${Array.from({length:14},(_,i)=>`<path d="M${wx+4+i*7} ${wy+((i*23)%60)}l-3 9"><animateTransform attributeName="transform" type="translate" from="0 -20" to="-6 ${wh}" dur="${.5+(i%4)*.08}s" repeatCount="indefinite"/></path>`).join('')}</g>`;
-  s+=`<path d="M${wx+ww/2} ${wy}V${wy+wh}M${wx} ${wy+wh/2}H${wx+ww}" stroke="#fff" stroke-width="4"/><rect x="${wx-10}" y="${wy+wh+4}" width="${ww+20}" height="7" rx="2" fill="#fff"/><rect x="${wx-10}" y="${wy+wh+9}" width="${ww+20}" height="3" fill="#0001"/>`;
+  if(r.win==='capiz'){const pw=ww*.62,cols=6,rows=7,cw=pw/cols,chh=wh/rows;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)s+=`<rect x="${wx+i*cw+1}" y="${wy+j*chh+1}" width="${cw-2}" height="${chh-2}" fill="${H.night?'#f6d9a8':'#fff8ec'}" opacity="${H.night?.55:.82}"/><path d="M${wx+i*cw+cw*.3} ${wy+j*chh+chh*.35}q${cw*.2} -${chh*.15} ${cw*.4} 0" stroke="#fff" stroke-width=".8" fill="none" opacity=".8"/>`;s+=`<rect x="${wx}" y="${wy}" width="${pw}" height="${wh}" fill="none" stroke="#7a4a2c" stroke-width="3"/><g stroke="#7a4a2c" stroke-width="1.6">${Array.from({length:cols-1},(_,i)=>`<path d="M${wx+(i+1)*cw} ${wy}V${wy+wh}"/>`).join('')}${Array.from({length:rows-1},(_,j)=>`<path d="M${wx} ${wy+(j+1)*chh}H${wx+pw}"/>`).join('')}</g><path d="M${wx+pw} ${wy}V${wy+wh}" stroke="#7a4a2c" stroke-width="4"/>`}else s+=`<path d="M${wx+ww/2} ${wy}V${wy+wh}M${wx} ${wy+wh/2}H${wx+ww}" stroke="#fff" stroke-width="4"/><rect x="${wx-10}" y="${wy+wh+4}" width="${ww+20}" height="7" rx="2" fill="#fff"/><rect x="${wx-10}" y="${wy+wh+9}" width="${ww+20}" height="3" fill="#0001"/>`;
   s+=`<rect x="${wx-22}" y="${wy-14}" width="${ww+44}" height="5" rx="2" fill="#b07a52"/><path d="M${wx-20} ${wy-10}h30c-4 40 6 80 4 112h-34z" fill="#ffc2d4"/><path d="M${wx+ww+20} ${wy-10}h-30c4 40-6 80-4 112h34z" fill="#ffc2d4"/><path d="M${wx-12} ${wy-10}c-2 40 4 80 2 112M${wx+ww+12} ${wy-10}c2 40-4 80-2 112" stroke="#e8a0b4" stroke-width="2" fill="none"/>`;
   if(!H.night)s+=`<path d="M${wx} ${wy+wh}H${wx+ww}L${wx+ww+70} 300H${wx-70}z" fill="url(#gBeam)" opacity="${H.rain?.25:.7}"/>`;}
  // floor
@@ -1471,8 +1500,10 @@ function shell(){const r=R(),W=r.wall,F=r.floor;let s='<defs>';
 // ---------- items ----------
 const vb=t=>TI[t].vb.split(' ').map(Number);
 const scaleAt=(t,y)=>TI[t].wall?1:.55+(Math.max(58,y)-58)/42*.6;
-function svgOf(t,c){const d=TI[t],col=d.c?d.c[c%d.c.length]:'#ccc';return `<svg viewBox="${d.vb}" preserveAspectRatio="xMidYMax meet">${d.svg.replaceAll('{C}',col).replaceAll('{D}',shade(col,.18))}</svg>`}
-function styleOf(o){const d=TI[o.t],s=scaleAt(o.t,o.y)*o.u,w=d.w*s;const z=d.wall?5:d.rug?10:Math.round(o.y*10);return {w,z}}
+function rulesSvg(){const L=(H.rules.length?H.rules:['Tap “Add” sa House rules 💛']).slice(0,5).map(r=>r.length>32?r.slice(0,31)+'…':r);const h=40+L.length*15;TI.rules.vb=`0 0 210 ${h}`;
+ return `<svg viewBox="0 0 210 ${h}" preserveAspectRatio="xMidYMax meet"><rect x="0" y="0" width="210" height="${h}" rx="6" fill="#b07a52"/><rect x="6" y="6" width="198" height="${h-12}" rx="3" fill="#fffaf0"/><rect x="80" y="-4" width="50" height="12" rx="2" fill="#ffc2d4" opacity=".85" transform="rotate(-3 85 2)"/><text x="105" y="26" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" fill="#e8557a">House Rules 🏠</text>${L.map((r,i)=>`<text x="14" y="${44+i*15}" font-family="Nunito,sans-serif" font-weight="800" font-size="10.5" fill="#3a3346">♥ ${esc(r)}</text>`).join('')}</svg>`}
+function svgOf(t,c){if(t==='rules')return rulesSvg();const d=TI[t],col=d.c?d.c[c%d.c.length]:'#ccc';return `<svg viewBox="${d.vb}" preserveAspectRatio="xMidYMax meet">${d.svg.replaceAll('{C}',col).replaceAll('{D}',shade(col,.18))}</svg>`}
+function styleOf(o){const d=TI[o.t],s=scaleAt(o.t,o.y)*o.u,w=d.w*s;const z=d.wall?5:d.rug?10:Math.round(o.y*10)+(o.zb||0);return {w,z}}
 function place(el,o){const {w,z}=styleOf(o);el.style.left=o.x+'%';el.style.top=o.y+'%';el.style.width=w+'%';el.style.zIndex=z;el.classList.toggle('flip',!!o.f)}
 function itemsDraw(){const box=$('thItems');box.innerHTML='';
  for(const o of R().items){if(!TI[o.t])continue;const d=TI[o.t],el=document.createElement('div');el.className='ti fl'+(d.wall?' wl':'')+(d.rug?' rg':'')+(d.pet?' pet':'')+(['monstera','pot','tree','bush','flowerbed','vase'].includes(o.t)?' sway':'')+(sel===o.id?' sel':'');
@@ -1513,24 +1544,27 @@ function styleRows(){const r=R(),g=isGarden();$('thStyle').style.display=g?'none
  $('thWalls').innerHTML=WALLS.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===r.wall?'sel':''}" aria-label="Wall color"></button>`).join('');
  $('thPats').innerHTML=PATS.map(([k,l])=>`<button class="pt ${k===r.pat?'sel':''}" data-p="${k}">${l}</button>`).join('');
  $('thFloors').innerHTML=FLOORS.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===r.floor?'sel':''}" aria-label="Floor color"></button>`).join('');
+ $('thWins').innerHTML=[['capiz','Capiz 🐚'],['glass','Glass']].map(([k,l])=>`<button class="pt ${k===(r.win||'glass')?'sel':''}" data-w="${k}">${l}</button>`).join('');
  $('thFtypes').innerHTML=FTYPES.map(([k,l])=>`<button class="pt ${k===r.ft?'sel':''}" data-f="${k}">${l}</button>`).join('')}
 $('thWalls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R().wall=b.dataset.c;save();draw()});
 $('thPats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R().pat=b.dataset.p;save();draw()});
 $('thFloors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R().floor=b.dataset.c;save();draw()});
+$('thWins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R().win=b.dataset.w;save();draw()});
 $('thFtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R().ft=b.dataset.f;save();draw()});
 function draw(){$('thShell').innerHTML=shell();const rm=$('thRoom');rm.classList.toggle('th-on',H.night);rm.classList.toggle('th-rainy',H.rain&&isGarden());
  $('thNight').textContent=H.night?'☀️ Day':'🌙 Night';$('thRain').textContent=H.rain?'🌤️ No rain':'🌧️ Rain';itemsDraw();bar();styleRows()}
 $('thRooms').innerHTML=ROOMS.map(([k,l])=>`<button data-r="${k}" class="${k===room?'sel':''}">${l}</button>`).join('');
 $('thRooms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;room=b.dataset.r;sel=null;document.querySelectorAll('#thRooms button').forEach(x=>x.classList.toggle('sel',x===b));
- cat=room==='garden'?'Garden':room==='kwarto'?'Kwarto':room==='kusina'?'Kusina':'Sala';cats();pal();draw()});
+ cat=room==='garden'?'Garden':'Pinoy 🇵🇭';cats();pal();draw()});
 $('thNight').onclick=()=>{H.night=!H.night;save();draw()};
 $('thRain').onclick=()=>{H.rain=!H.rain;save();draw();if(H.rain&&typeof talaSay==='function')talaSay('Maulan sa labas, pero cozy sa loob 🌧️💛')};
 let clearArm=false;$('thClear').onclick=()=>{if(!clearArm){clearArm=true;$('thClear').textContent='Tap again to clear';setTimeout(()=>{clearArm=false;$('thClear').textContent='Clear room'},2500);return}R().items=[];sel=null;save();draw();clearArm=false;$('thClear').textContent='Clear room'};
 $('thName').value=H.name;$('thName').addEventListener('input',()=>{H.name=$('thName').value.trim();save()});
 const RULES=['Bawal ang judgment dito','Pwedeng umiyak dito','Pahinga is allowed','Ikaw muna ngayon','Walang sigawan','Lahat ng feelings, welcome','Okay lang hindi maging okay','Laging may kumot at kape'];
-function rules(){$('thRuleChips').innerHTML=RULES.map(r=>`<button class="${H.rules.includes(r)?'sel':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');$('thRules').innerHTML=H.rules.map(r=>`<li>🏠 ${esc(r)}</li>`).join('')||'<p class="muted" style="text-align:center">Your house rules will appear here.</p>'}
-$('thRuleChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;H.rules=H.rules.includes(r)?H.rules.filter(x=>x!==r):H.rules.concat(r);save();rules()});
-$('thRuleAdd').onclick=()=>{const t=$('thRuleIn').value.trim();if(!t)return;H.rules.push(t);$('thRuleIn').value='';save();rules()};
+function ensureBoard(){if(!Object.values(H.rooms).some(r=>r.items.some(i=>i.t==='rules'))){H.rooms.sala.items.push(it('rules',75,42));save()}}
+function rules(){$('thRuleChips').innerHTML=RULES.map(r=>`<button class="${H.rules.includes(r)?'sel':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');$('thRules').innerHTML=H.rules.map(r=>`<li>🏠 ${esc(r)}</li>`).join('')||'<p class="muted" style="text-align:center">Your house rules will appear here.</p>';if(typeof itemsDraw==='function'&&$('thItems').children.length)itemsDraw()}
+$('thRuleChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;H.rules=H.rules.includes(r)?H.rules.filter(x=>x!==r):H.rules.concat(r);ensureBoard();save();rules()});
+$('thRuleAdd').onclick=()=>{const t=$('thRuleIn').value.trim();if(!t)return;H.rules.push(t);$('thRuleIn').value='';ensureBoard();save();rules()};
 cats();pal();draw();rules()}
 
 // TALA
