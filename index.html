@@ -115,6 +115,7 @@ footer.kf .hills{height:70px;background:radial-gradient(60px 50px at 20% 100%,va
 .tbub{left:0!important;top:0!important;right:auto!important;bottom:auto!important;transition:opacity .3s}
 @keyframes hop{0%,100%{translate:0 0;rotate:-6deg}50%{translate:0 -14px;rotate:6deg}}
 </style>
+<style>.amb-btn{background:#ffffffaa;border-radius:50%;width:48px;height:48px;padding:0;font-size:24px;margin-left:auto;margin-right:8px;flex:none}.amb-btn.off{opacity:.5;filter:grayscale(1)}</style>
 </head>
 <body>
 
@@ -152,7 +153,7 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
   <svg class="cloud" style="top:120px;animation-duration:55s;animation-delay:-25s;opacity:.6" width="80" height="32" viewBox="0 0 110 44" aria-hidden="true"><path d="M20 40a18 18 0 0 1 4-35 24 24 0 0 1 44 4 16 16 0 0 1 22 31z" fill="#fff"/></svg>
   <span class="deco" style="left:8%;top:120px">✨</span><span class="deco" style="right:9%;top:150px">💖</span><span class="deco" style="left:14%;top:230px;font-size:18px">⭐</span><span class="deco" style="right:16%;top:250px;font-size:18px">🌸</span>
   <div class="in">
-    <div class="top"><span class="logo">Kalma ☁️</span><button class="sos" id="sosBtn" aria-label="Get help now">💗 Need help now</button></div>
+    <div class="top"><span class="logo">Kalma ☁️</span><button class="amb-btn" id="ambBtn" aria-label="Background chimes on or off" aria-pressed="true">🎐</button><button class="sos" id="sosBtn" aria-label="Get help now">💗 Need help now</button></div>
     <div class="hero">
       <svg class="mascot" viewBox="0 0 200 160" aria-label="Ulap, a friendly cloud">
         <ellipse cx="100" cy="150" rx="60" ry="7" fill="#7d5fd6" opacity=".18"/>
@@ -238,10 +239,10 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
     <p class="muted">Sundan mo lang yung bubble. Breathe in pag lumalaki, breathe out pag lumiliit.</p>
     <div class="row" id="patterns"></div>
     <div class="vo-box">
-      <div class="row"><button class="chip sel" id="voOn" aria-pressed="true">🔊 Voice guide: on</button><button class="chip sel" data-l="fil" id="voFil">Tagalog</button><button class="chip" data-l="en" id="voEn">English</button></div>
+      <div class="row"><button class="chip sel" id="voOn" aria-pressed="true">🔊 Voice guide: on</button><button class="chip" data-l="en" id="voEn">English</button><button class="chip" data-l="fil" id="voFil">Tagalog</button><button class="chip sel" id="voZen" aria-pressed="true">🔔 Zen sounds: on</button></div>
       <div class="row" style="margin-top:8px"><select id="voPick" aria-label="Voice" style="max-width:240px;font-size:15px;border-radius:12px;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)"></select><button class="chip" id="voTry">▶ Try</button></div>
       <p class="muted" id="voNote" style="text-align:center;font-size:13px;margin:6px 0 0"></p>
-      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v14</p>
+      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v15</p>
     </div>
     <div class="stage"><div class="bub" id="bub">Tap start</div></div>
     <div class="row"><button id="bStart" style="background:var(--pink);color:#fff">Start</button><span class="muted" id="bCount" style="align-self:center"></span></div>
@@ -1089,18 +1090,39 @@ const pats=[['Calm 4-4',[['Breathe in',4,1.8],['Breathe out',4,1]]],['Box 4-4-4-
 let pat=0,bTimer=null,cycles=0;
 $('patterns').innerHTML=pats.map((p,i)=>`<button class="chip${i?'':' sel'}" data-i="${i}">${p[0]}</button>`).join('');
 $('patterns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pat=+b.dataset.i;document.querySelectorAll('#patterns button').forEach(x=>x.classList.toggle('sel',x===b));stopB()});
-function stopB(){clearTimeout(bTimer);if(tts)tts.cancel();VO.n=0;bTimer=null;$('bStart').textContent='Start';$('bub').style.transform='scale(1)';$('bub').textContent='Tap start';$('bCount').textContent=''}
-function runPhase(i){const ph=pats[pat][1][i];const bub=$('bub');bub.style.transitionDuration=ph[1]+'s';bub.style.transform=`scale(${ph[2]})`;bub.textContent=ph[0];voPhase(ph[0]);
+function stopB(){clearTimeout(bTimer);const wasOn=!!bTimer;if(tts)tts.cancel();if(wasOn&&VO.n>0){bowl(196,.24);if(VO.on)sayQ(VO_TXT[VO.lang].end);setTimeout(zenOff,4000)}else zenOff();VO.n=0;bTimer=null;$('bStart').textContent='Start';$('bub').style.transform='scale(1)';$('bub').textContent='Tap start';$('bCount').textContent=''}
+function runPhase(i){const ph=pats[pat][1][i];const bub=$('bub');bub.style.transitionDuration=ph[1]+'s';bub.style.transform=`scale(${ph[2]})`;bub.textContent=ph[0];voPhase(ph[0],ph[1]);
   if(i===0){cycles++;$('bCount').textContent=cycles+(cycles===1?' breath':' breaths')+' 💜'}
   bTimer=setTimeout(()=>runPhase((i+1)%pats[pat][1].length),ph[1]*1000)}
-$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';if(VO.on&&tts){voChecked=false;voHeard=false;say(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),3600)}else runPhase(0)};
+$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';zenOn();bowl(146.8,.26);if(VO.on&&tts){voChecked=false;voHeard=false;sayQ(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),12500)}else bTimer=setTimeout(()=>runPhase(0),2500)};
 
 // BREATHING VOICE GUIDE (device text-to-speech)
-const VO={on:store.get('voOn',true),lang:store.get('voLang','fil'),voice:store.get('voVoice',''),n:0};
-const VO_TXT={fil:{'Breathe in':['Huminga nang malalim…','Langhapin… dahan-dahan…','Huminga ka… sa ilong…'],'Hold':['Pigilan muna…','Hawakan lang…'],'Breathe out':['Dahan-dahang ilabas…','Ibuga… nang mabagal…','Bitawan mo… lahat ng bigat…'],
-  start:'Tara, huminga tayo nang sabay. Sundan mo lang ang bubble.',cheer:['Ang galing mo.','Nandito lang ako.','Ligtas ka ngayon.','Isang hinga lang sa bawat sandali.','Ramdam mo ba? Gumagaan.']},
- en:{'Breathe in':['Breathe in… slowly…','Breathe in… through your nose…','Breathe in… deep…'],'Hold':['Hold…','Gently hold…'],'Breathe out':['And breathe out… slowly…','Let it all go…','Breathe out… nice and slow…'],
-  start:"Let's breathe together. Just follow the bubble.",cheer:["You're doing great.","I'm right here with you.","You are safe right now.","One breath at a time.","Notice how you feel a little lighter."]}};
+const VO={on:store.get('voOn',true),lang:store.get('voLang2','en'),voice:store.get('voVoice',''),n:0,zen:store.get('voZen',true)};
+const VO_TXT={en:{'Breathe in':['Breathe in… gently… through your nose.','Slowly breathe in… let your belly rise.','Breathe in… softly.'],'Hold':['And pause… just for a moment.','Hold… gently.'],'Breathe out':['Now let it go… slowly.','Breathe out… let your shoulders drop.','Release… all the way out.'],
+  start:['Hi. I am glad you are here.','Find a comfortable spot… and soften your gaze.','We will breathe together. There is nothing to fix right now.'],
+  cheer:['You are doing so well.','If your mind wanders… that is okay. Just come back to the breath.','You are safe… in this moment.','Notice how your body feels… a little softer now.','One breath… at a time.'],
+  end:['Take one more easy breath…','Thank you… for taking care of yourself today.']},
+ fil:{'Breathe in':['Huminga… nang dahan-dahan… sa ilong.','Langhapin… mabagal… lang.','Huminga… nang malalim.'],'Hold':['Sandali lang… hawakan.','Pigilan… saglit.'],'Breathe out':['Ngayon… bitawan… nang dahan-dahan.','Ilabas… hayaan mong bumaba ang balikat mo.','Ibuga… lahat ng bigat.'],
+  start:['Hi. Salamat at nandito ka.','Humanap ng komportableng pwesto… at ipikit ang mata kung gusto mo.','Sabay tayong huminga. Wala kang kailangang ayusin ngayon.'],
+  cheer:['Ang galing mo.','Kung lumilipad ang isip mo… okay lang. Balik lang sa hinga.','Ligtas ka… ngayon.','Isang hinga… sa bawat sandali.'],
+  end:['Isa pang magaan na hinga…','Salamat… sa pag-aalaga sa sarili mo ngayon.']}};
+// ---- zen soundscape (Web Audio) ----
+const ZEN={ac:null,master:null,drone:null,air:null,airG:null};
+function zenInit(){if(ZEN.ac)return;try{voSession&&voSession()}catch(e){};const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=new A();ZEN.ac=ac;const m=ac.createGain();m.gain.value=0;m.connect(ac.destination);ZEN.master=m;
+ const rev=ac.createConvolver();const len=ac.sampleRate*3.5,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.5;rev.connect(wet);wet.connect(m);ZEN.rev=rev;
+ // drone: soft fifths with slow movement
+ const dg=ac.createGain();dg.gain.value=.05;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;dg.connect(lp);lp.connect(m);lp.connect(rev);
+ [110,164.8,220.5,329.6].forEach((f,i)=>{const o=ac.createOscillator();o.type=i<2?'sine':'triangle';o.frequency.value=f;const g=ac.createGain();g.gain.value=[.9,.6,.25,.12][i];const l=ac.createOscillator();l.frequency.value=.05+i*.03;const lg=ac.createGain();lg.gain.value=[.3,.25,.15,.08][i];l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(dg);o.start();l.start()});
+ // air: filtered noise that follows the breath
+ const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=500;bp.Q.value=.7;const ag=ac.createGain();ag.gain.value=.0;ns.connect(bp);bp.connect(ag);ag.connect(m);ns.start();ZEN.airG=ag;ZEN.airF=bp}
+function zenOn(){window.ambDuck&&ambDuck(true);if(!VO.zen)return;zenInit();if(!ZEN.ac)return;if(ZEN.ac.state==='suspended')ZEN.ac.resume();const t=ZEN.ac.currentTime;ZEN.master.gain.cancelScheduledValues(t);ZEN.master.gain.setTargetAtTime(.9,t,1.2)}
+function zenOff(){window.ambDuck&&ambDuck(false);if(!ZEN.ac)return;const t=ZEN.ac.currentTime;ZEN.master.gain.cancelScheduledValues(t);ZEN.master.gain.setTargetAtTime(0,t,1.4);ZEN.airG.gain.setTargetAtTime(0,t,.5)}
+function bowl(f=196,vol=.22){if(!VO.zen||!ZEN.ac)return;const ac=ZEN.ac,t=ac.currentTime;[[1,1],[2.76,.45],[5.4,.2],[8.9,.08]].forEach(([r,a])=>{const o=ac.createOscillator();o.frequency.value=f*r;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+7/r**.3);const tr=ac.createOscillator();tr.frequency.value=4+r;const tg=ac.createGain();tg.gain.value=vol*a*.25;tr.connect(tg);tg.connect(g.gain);o.connect(g);g.connect(ZEN.master);g.connect(ZEN.rev);o.start(t);tr.start(t);o.stop(t+8);tr.stop(t+8)})}
+function zenBreath(name,sec){if(!VO.zen||!ZEN.ac)return;const t=ZEN.ac.currentTime,g=ZEN.airG.gain,f=ZEN.airF.frequency;g.cancelScheduledValues(t);f.cancelScheduledValues(t);
+ if(name==='Breathe in'){g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.09,t+sec*.8);f.setValueAtTime(380,t);f.linearRampToValueAtTime(900,t+sec)}
+ else if(name==='Breathe out'){g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.06,t+.3);g.linearRampToValueAtTime(.0,t+sec);f.setValueAtTime(900,t);f.linearRampToValueAtTime(300,t+sec)}
+ else{g.setTargetAtTime(.015,t,.4)}}
 const tts=('speechSynthesis' in window)?window.speechSynthesis:null;
 function voSession(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}voSession();
 function voices(){if(!tts)return[];const all=tts.getVoices();const want=VO.lang==='fil'?['fil','tl']:['en'];
@@ -1118,19 +1140,22 @@ function say(t,force){if(!tts||(!VO.on&&!force))return;try{
  // iOS bug: cancel() right before speak() can silence the next line, so only cancel if still talking
  if(tts.speaking||tts.pending)tts.cancel();if(tts.paused)tts.resume();
  const u=new SpeechSynthesisUtterance(t);const v=voices();const pick=v.find(x=>x.name===VO.voice)||v[0];if(pick){u.voice=pick;u.lang=pick.lang}else{const all=tts.getVoices();const fil=all.find(x=>/^(fil|tl)/i.test(x.lang));u.lang=(VO.lang==='fil'&&fil)?fil.lang:'en-US'}
- u.rate=.82;u.pitch=1.05;u.volume=1;window.__voU=u;voSession();u.onstart=()=>{voHeard=true;$('voNote').dataset.err='';voStatus('🔊 Nagsasalita: '+(u.voice?u.voice.name:'default')+' ('+(u.lang||'')+')')};
+ u.rate=.72;u.pitch=.92;u.volume=.9;window.__voU=u;voSession();u.onstart=()=>{voHeard=true;$('voNote').dataset.err='';voStatus('🔊 Nagsasalita: '+(u.voice?u.voice.name:'default')+' ('+(u.lang||'')+')')};
  u.onerror=e=>{if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')voFail()};
  if(tts.speaking||tts.pending)setTimeout(()=>tts.speak(u),80);else tts.speak(u);
  if(!voChecked){voChecked=true;setTimeout(()=>{if(!voHeard)voFail()},2500)}}catch(e){voFail()}}
 function voStatus(t){const n=$('voStat');if(n)n.textContent=t}
 function voFail(){voStatus('⚠️ Hindi nagsimula ang voice ('+(tts?tts.getVoices().length:0)+' voices found)');const n=$('voNote');n.dataset.err='1';n.innerHTML='🔇 <b>Walang tunog?</b> Check: (1) naka-<b>silent</b> ba ang phone? I-on ang ring/volume. (2) Kung binuksan mo ito sa loob ng Claude, IG o Messenger, buksan sa <b>Safari o Chrome</b> (o sa installed Kalma app). (3) Lakasan ang volume.'}
-function voPhase(name){if(!VO.on)return;const T=VO_TXT[VO.lang];if(name==='Breathe in'){VO.n++;if(VO.n>1&&VO.n%3===1){say(T.cheer[Math.floor(Math.random()*T.cheer.length)]+' '+T['Breathe in'][0]);return}}
+function sayQ(list,force){if(!tts||(!VO.on&&!force))return;try{if(tts.speaking||tts.pending)tts.cancel()}catch(e){};let i=0;const next=()=>{if(i>=list.length)return;const t=list[i++];say(t,force);const u=window.__voU;if(u){const prev=u.onend;u.onend=()=>{prev&&prev();setTimeout(next,900)}}};next()}
+function voPhase(name,sec){zenBreath(name,sec||4);if(name==='Breathe in'){VO.n++;bowl(VO.n%4===0?261.6:196,.2)}
+ if(!VO.on)return;const T=VO_TXT[VO.lang];if(name==='Breathe in'&&VO.n>1&&VO.n%3===1){sayQ([T.cheer[Math.floor(Math.random()*T.cheer.length)],T['Breathe in'][0]]);return}
  const arr=T[name];if(arr)say(arr[(VO.n+arr.length)%arr.length])}
-function voUI(){$('voOn').textContent=VO.on?'🔊 Voice guide: on':'🔈 Voice guide: off';$('voOn').classList.toggle('sel',VO.on);$('voOn').setAttribute('aria-pressed',VO.on);$('voFil').classList.toggle('sel',VO.lang==='fil');$('voEn').classList.toggle('sel',VO.lang==='en');voFill()}
+function voUI(){$('voZen').textContent=VO.zen?'🔔 Zen sounds: on':'🔕 Zen sounds: off';$('voZen').classList.toggle('sel',VO.zen);$('voZen').setAttribute('aria-pressed',VO.zen);$('voOn').textContent=VO.on?'🔊 Voice guide: on':'🔈 Voice guide: off';$('voOn').classList.toggle('sel',VO.on);$('voOn').setAttribute('aria-pressed',VO.on);$('voFil').classList.toggle('sel',VO.lang==='fil');$('voEn').classList.toggle('sel',VO.lang==='en');voFill()}
 $('voOn').onclick=()=>{VO.on=!VO.on;store.set('voOn',VO.on);if(!VO.on&&tts)tts.cancel();voUI()};
-[$('voFil'),$('voEn')].forEach(b=>b.onclick=()=>{VO.lang=b.dataset.l;store.set('voLang',VO.lang);VO.voice='';store.set('voVoice','');voUI()});
+[$('voFil'),$('voEn')].forEach(b=>b.onclick=()=>{VO.lang=b.dataset.l;store.set('voLang2',VO.lang);VO.voice='';store.set('voVoice','');voUI()});
+$('voZen').onclick=()=>{VO.zen=!VO.zen;store.set('voZen',VO.zen);if(!VO.zen)zenOff();else if(bTimer)zenOn();voUI()};
 $('voPick').onchange=()=>{VO.voice=$('voPick').value;store.set('voVoice',VO.voice)};
-$('voTry').onclick=()=>{voChecked=false;voHeard=false;voStatus('… sinusubukan');say(VO_TXT[VO.lang].start,true);setTimeout(()=>{if(voHeard)$('voNote').innerHTML='Kung may 🔊 sa baba pero <b>walang tunog</b>: patayin ang <b>Silent mode</b> (switch sa gilid ng iPhone) at lakasan ang volume.'},1500)};
+$('voTry').onclick=()=>{voChecked=false;voHeard=false;voStatus('… sinusubukan');zenInit();zenOn();bowl(196,.22);say(VO_TXT[VO.lang].start[0],true);setTimeout(zenOff,6000);setTimeout(()=>{if(voHeard)$('voNote').innerHTML='Kung may 🔊 sa baba pero <b>walang tunog</b>: patayin ang <b>Silent mode</b> (switch sa gilid ng iPhone) at lakasan ang volume.'},1500)};
 if(tts){tts.onvoiceschanged=voFill}voUI();
 
 // WAVE
@@ -1378,11 +1403,11 @@ function startSnd(k){if(!ac){ac=new (window.AudioContext||window.webkitAudioCont
   if(k==='fire'){const s=src('brown'),l=filt('lowpass',300);s.connect(l);l.connect(g);const c=src('white'),h=filt('highpass',2000),cg=ac.createGain();cg.gain.value=0;c.connect(h);h.connect(cg);cg.connect(g);
     const pop=()=>{if(!playing.fire)return;const t=ac.currentTime;cg.gain.setValueAtTime(.5*Math.random(),t);cg.gain.exponentialRampToValueAtTime(.001,t+.04);playing.fire.t=setTimeout(pop,60+Math.random()*350)};setTimeout(pop,50);g.gain.linearRampToValueAtTime(.6,ac.currentTime+1)}
   if(k==='bowl'){g.gain.value=1;const notes=[523.25,659.25,783.99,587.33,698.46,880];const ring=()=>{if(!playing.bowl)return;const o=ac.createOscillator(),og=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=notes[Math.floor(Math.random()*notes.length)];og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.12,t+.05);og.gain.exponentialRampToValueAtTime(.001,t+4);o.connect(og);og.connect(g);o.start(t);o.stop(t+4.2);playing.bowl.t=setTimeout(ring,1800+Math.random()*2600)};setTimeout(ring,50)}
-  playing[k]={g,nodes,t:null}}
+  playing[k]={g,nodes,t:null};window.ambDuck&&ambDuck(true)}
 function stopSnd(k){const p=playing[k];if(!p)return;clearTimeout(p.t);delete playing[k];p.g.gain.linearRampToValueAtTime(0,ac.currentTime+.6);setTimeout(()=>{p.nodes.forEach(n=>{try{n.stop()}catch(e){}});p.g.disconnect()},700)}
 $('snd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;try{if(playing[k]){stopSnd(k);b.classList.remove('on')}else{startSnd(k);b.classList.add('on')}}catch(err){b.textContent='Sound not available here'}});
 $('vol').oninput=()=>{if(master)master.gain.value=$('vol').value/100};
-function stopAll(){Object.keys(playing).forEach(stopSnd);document.querySelectorAll('#snd button').forEach(b=>b.classList.remove('on'))}
+function stopAll(){Object.keys(playing).forEach(stopSnd);window.ambDuck&&ambDuck(false);document.querySelectorAll('#snd button').forEach(b=>b.classList.remove('on'))}
 $('sndStop').onclick=stopAll;
 let sleepT=null,sleepI=0;const sleeps=[0,15,30,60];
 $('sleepT').onclick=()=>{sleepI=(sleepI+1)%sleeps.length;clearTimeout(sleepT);const m=sleeps[sleepI];$('sleepT').textContent='Sleep timer: '+(m?m+' min':'off');if(m)sleepT=setTimeout(stopAll,m*60000)};
@@ -1795,6 +1820,39 @@ cats();pal();draw();rules()}
    y.onclick=()=>{hits++;y.remove();fx('💗');P.joy=Math.min(100,P.joy+7);if(hits<5){say(`Galing! ${hits}/5 🧶`);mk()}else{say('Ang saya! Salamat sa laro! 💗');mark();save();addWin('Played with '+name()+' 🧶');setTimeout(draw,1200)}};s.appendChild(y)};mk()}
  $('alOutfits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;P.outfit=b.dataset.o;save();draw();fx('✨')});
  draw();setInterval(()=>{if($('alaga').classList.contains('on')&&!$('alStage').classList.contains('sleep'))draw()},60000)}
+
+// FILIPINO AMBIENT: capiz wind chimes, bamboo chimes, kulintang & agung (synthesized)
+(function(){let ac=null,m=null,rev=null,on=store.get('amb',true),started=false,duck=false,timer=null;
+ const btn=$('ambBtn');const ui=()=>{btn.classList.toggle('off',!on);btn.setAttribute('aria-pressed',on);btn.textContent=on?'🎐':'🔕'};ui();
+ function init(){if(ac)return true;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  ac=new A();m=ac.createGain();m.gain.value=0;m.connect(ac.destination);rev=ac.createConvolver();const len=ac.sampleRate*3,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.45;rev.connect(wet);wet.connect(m);return true}
+ const pan=v=>{const p=ac.createStereoPanner?ac.createStereoPanner():null;if(p)p.pan.value=v;return p};
+ function tone(f,t,dur,vol,parts,pv){const out=pan(pv);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  parts.forEach(([r,a,bend])=>{const o=ac.createOscillator();o.frequency.setValueAtTime(f*r*(bend||1),t);if(bend)o.frequency.exponentialRampToValueAtTime(f*r,t+.25);const og=ac.createGain();og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.05)});
+  if(out){g.connect(out);out.connect(m);out.connect(rev)}else{g.connect(m);g.connect(rev)}}
+ // capiz shells: glassy, bright, short clusters
+ const CAP=[2093,2349,2637,3136,3520,4186];
+ function capiz(){const t=ac.currentTime,n=3+Math.floor(Math.random()*5);for(let i=0;i<n;i++){const f=CAP[Math.floor(Math.random()*CAP.length)]*(1+(Math.random()-.5)*.012);tone(f,t+i*(.07+Math.random()*.16),1.1+Math.random()*.9,.035,[[1,1],[2.43,.35],[4.1,.12]],(Math.random()-.5)*1.4)}}
+ // bamboo: hollow wooden knocks
+ const BAM=[523,587,659,784,880];
+ function bamboo(){const t=ac.currentTime,n=2+Math.floor(Math.random()*4);for(let i=0;i<n;i++){const tt=t+i*(.12+Math.random()*.22),f=BAM[Math.floor(Math.random()*BAM.length)];tone(f,tt,.35,.07,[[1,1],[2.9,.25],[5.1,.08]],(Math.random()-.5));
+  const nb=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),d=nb.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*(1-k/d.length);const ns=ac.createBufferSource();ns.buffer=nb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.5;bp.Q.value=3;const ng=ac.createGain();ng.gain.value=.05;ns.connect(bp);bp.connect(ng);ng.connect(m);ns.start(tt)}}
+ // kulintang: pentatonic gong-chimes with a soft agung underneath
+ const KUL=[293.7,329.6,392,440,493.9,587.3,659.3,784];
+ const PH=[[0,2,4,2,5,4,2,0],[4,5,7,5,4,2,4],[2,4,5,4,2,1,0],[5,4,2,4,5,7,5,4]];
+ function kulintang(){const t=ac.currentTime,ph=PH[Math.floor(Math.random()*PH.length)],step=.26;
+  tone(98,t,4.5,.09,[[1,1,1.03],[1.5,.3],[2.02,.25]],0);tone(98.6,t,4.5,.05,[[1,1]],0);
+  ph.forEach((k,i)=>{const sw=i%2?step*1.15:step*.85;tone(KUL[k],t+.4+i*step+(i%2?.03:0),2.2,.045,[[1,1,1.015],[2.0,.35],[2.92,.15],[4.1,.05]],(k-3.5)/5)});
+  tone(98,t+.4+ph.length*step,3.8,.06,[[1,1,1.03],[2.02,.25]],0)}
+ function vol(){if(!m)return;const t=ac.currentTime;m.gain.cancelScheduledValues(t);m.gain.setTargetAtTime(on&&!document.hidden?(duck?.12:.55):0,t,.8)}
+ function loop(){if(!on||document.hidden||duck){timer=setTimeout(loop,2000);return}const r=Math.random();
+  if(r<.5)capiz();else if(r<.78)bamboo();else kulintang();timer=setTimeout(loop,2600+Math.random()*3600)}
+ function start(){if(started||!on)return;if(!init())return;if(ac.state==='suspended')ac.resume();started=true;vol();setTimeout(capiz,300);setTimeout(kulintang,1800);timer=setTimeout(loop,6000)}
+ const first=()=>{start();removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true)};
+ addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+ btn.addEventListener('click',e=>{e.stopPropagation();on=!on;store.set('amb',on);ui();if(on){if(!started)start();else{if(ac.state==='suspended')ac.resume();vol();capiz()}}else vol()});
+ document.addEventListener('visibilitychange',vol);
+ window.ambDuck=d=>{duck=!!d;vol()};})();
 
 // TALA
 const talaMsgs={home:'Hi! Ako si Tala ⭐ Kasama mo kami ni Ulap.',breathe:'Inhale... exhale... ang galing mo ⭐',wave:'Urges are waves. Sasakay tayo, hindi lulubog 🌊',ground:'Nandito ka. Safe ka ngayon ⭐',love:'You deserve the same love you give others 💜',play:'Laro muna tayo! 🎈',tips:'Small steps, real science ⭐',plan:'Asking for help is brave. Proud ako sa\'yo 💗',journal:'Look how far you\'ve come ⭐',sounds:'Relax ka lang, I\'ll be quiet 🤫',good:'Every small good thing counts 🌼',fish:'Ang cute nila! Feed them 🐠',match:'No rush. Take your time ⭐',stars:'Make a wish, friend ✨',spin:'Spin it! Kahit ano lumabas, kaya mo 🎡',pet:'Mochi is my friend! Be gentle 🐱',blow:'Slow exhale = big bubble ⭐',mandala:'Walang mali sa coloring 🌸',weather:'All weather passes ⭐',tahan:'Welcome home! Ikaw ang bahala dito 🏠⭐',openwhen:'May sulat kami para sa\'yo 💌',alaga:'Alagaan mo si Mochi, at ang sarili mo ⭐'};
