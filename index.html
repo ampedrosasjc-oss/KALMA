@@ -238,12 +238,6 @@ header .in{position:relative;z-index:2;max-width:720px;margin:0 auto}
     <h2 style="font-size:30px">Hinga tayo 🫧</h2>
     <p class="muted">Sundan mo lang yung bubble. Breathe in pag lumalaki, breathe out pag lumiliit.</p>
     <div class="row" id="patterns"></div>
-    <div class="vo-box">
-      <div class="row"><button class="chip sel" id="voOn" aria-pressed="true">🔊 Voice guide: on</button><button class="chip" data-l="en" id="voEn">English</button><button class="chip" data-l="fil" id="voFil">Tagalog</button><button class="chip sel" id="voZen" aria-pressed="true">🔔 Bell: on</button></div>
-      <div class="row" style="margin-top:8px"><select id="voPick" aria-label="Voice" style="max-width:240px;font-size:15px;border-radius:12px;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)"></select><button class="chip" id="voTry">▶ Try</button></div>
-      <p class="muted" id="voNote" style="text-align:center;font-size:13px;margin:6px 0 0"></p>
-      <p class="muted" id="voStat" style="text-align:center;font-size:12px;margin:4px 0 0">Kalma v18</p>
-    </div>
     <div class="stage"><div class="bub" id="bub">Tap start</div></div>
     <div class="row"><button id="bStart" style="background:var(--pink);color:#fff">Start</button><span class="muted" id="bCount" style="align-self:center"></span></div>
   </div>
@@ -1094,10 +1088,10 @@ function stopB(){clearTimeout(bTimer);const wasOn=!!bTimer;if(tts)tts.cancel();i
 function runPhase(i){const ph=pats[pat][1][i];const bub=$('bub');bub.style.transitionDuration=ph[1]+'s';bub.style.transform=`scale(${ph[2]})`;bub.textContent=ph[0];voPhase(ph[0],ph[1]);
   if(i===0){cycles++;$('bCount').textContent=cycles+(cycles===1?' breath':' breaths')+' 💜'}
   bTimer=setTimeout(()=>runPhase((i+1)%pats[pat][1].length),ph[1]*1000)}
-$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';zenOn();bowl(146.8,.26);if(VO.on&&tts){voChecked=false;voHeard=false;sayQ(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),4200)}else bTimer=setTimeout(()=>runPhase(0),2500)};
+$('bStart').onclick=()=>{if(bTimer){stopB();return}cycles=0;$('bStart').textContent='Stop';zenOn();bowl(146.8,.26);if(VO.on&&tts){voChecked=false;voHeard=false;sayQ(VO_TXT[VO.lang].start);bTimer=setTimeout(()=>runPhase(0),4200)}else runPhase(0)};
 
 // BREATHING VOICE GUIDE (device text-to-speech)
-const VO={on:store.get('voOn',true),lang:store.get('voLang2','en'),voice:store.get('voVoice',''),n:0,zen:store.get('voZen',true)};
+const VO={on:false,lang:'en',voice:'',n:0,zen:false};
 const VO_TXT={en:{'Breathe in':['Breathe in.','Breathe in slowly.','And breathe in.'],'Hold':['Hold.','Hold it gently.'],'Breathe out':['Breathe out.','And let it go.','Breathe out slowly.'],
   start:["Hi! Let's breathe together. Just follow the bubble."],
   cheer:["You're doing great.","Nice and easy.","You're safe right now.","One breath at a time."],
@@ -1146,12 +1140,12 @@ function voPhase(name,sec){zenBreath(name,sec||4);if(name==='Breathe in'){VO.n++
  if(!VO.on)return;const T=VO_TXT[VO.lang];if(name==='Breathe in'&&VO.n>1&&VO.n%3===1){sayQ([T.cheer[Math.floor(Math.random()*T.cheer.length)],T['Breathe in'][0]]);return}
  const arr=T[name];if(arr)say(arr[(VO.n+arr.length)%arr.length])}
 function voUI(){$('voZen').textContent=VO.zen?'🔔 Bell: on':'🔕 Bell: off';$('voZen').classList.toggle('sel',VO.zen);$('voZen').setAttribute('aria-pressed',VO.zen);$('voOn').textContent=VO.on?'🔊 Voice guide: on':'🔈 Voice guide: off';$('voOn').classList.toggle('sel',VO.on);$('voOn').setAttribute('aria-pressed',VO.on);$('voFil').classList.toggle('sel',VO.lang==='fil');$('voEn').classList.toggle('sel',VO.lang==='en');voFill()}
-$('voOn').onclick=()=>{VO.on=!VO.on;store.set('voOn',VO.on);if(!VO.on&&tts)tts.cancel();voUI()};
-[$('voFil'),$('voEn')].forEach(b=>b.onclick=()=>{VO.lang=b.dataset.l;store.set('voLang2',VO.lang);VO.voice='';store.set('voVoice','');voUI()});
-$('voZen').onclick=()=>{VO.zen=!VO.zen;store.set('voZen',VO.zen);if(!VO.zen)zenOff();else if(bTimer)zenOn();voUI()};
-$('voPick').onchange=()=>{VO.voice=$('voPick').value;store.set('voVoice',VO.voice)};
-$('voTry').onclick=()=>{voChecked=false;voHeard=false;voStatus('… sinusubukan');zenInit();zenOn();bowl(196,.22);say(VO_TXT[VO.lang].start[0],true);setTimeout(zenOff,6000);setTimeout(()=>{if(voHeard)$('voNote').innerHTML='Kung may 🔊 sa baba pero <b>walang tunog</b>: patayin ang <b>Silent mode</b> (switch sa gilid ng iPhone) at lakasan ang volume.'},1500)};
-if(tts){tts.onvoiceschanged=voFill}voUI();
+if(document.getElementById('voOn'))$('voOn').onclick=()=>{VO.on=!VO.on;store.set('voOn',VO.on);if(!VO.on&&tts)tts.cancel();voUI()};
+[$('voFil'),$('voEn')].filter(Boolean).forEach(b=>b.onclick=()=>{VO.lang=b.dataset.l;store.set('voLang2',VO.lang);VO.voice='';store.set('voVoice','');voUI()});
+if(document.getElementById('voOn'))$('voZen').onclick=()=>{VO.zen=!VO.zen;store.set('voZen',VO.zen);if(!VO.zen)zenOff();else if(bTimer)zenOn();voUI()};
+if(document.getElementById('voOn'))$('voPick').onchange=()=>{VO.voice=$('voPick').value;store.set('voVoice',VO.voice)};
+if(document.getElementById('voOn'))$('voTry').onclick=()=>{voChecked=false;voHeard=false;voStatus('… sinusubukan');zenInit();zenOn();bowl(196,.22);say(VO_TXT[VO.lang].start[0],true);setTimeout(zenOff,6000);setTimeout(()=>{if(voHeard)$('voNote').innerHTML='Kung may 🔊 sa baba pero <b>walang tunog</b>: patayin ang <b>Silent mode</b> (switch sa gilid ng iPhone) at lakasan ang volume.'},1500)};
+if(document.getElementById('voOn')){if(tts){tts.onvoiceschanged=voFill}voUI()}
 
 // WAVE
 let wLeft=600,wTotal=600,wInt=null,ph=0;
