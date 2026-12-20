@@ -1,5 +1,5 @@
 // Kalma offline support: keeps the app working without internet.
-const CACHE = 'kalma-v23';
+const CACHE = 'kalma-v24';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -12,6 +12,8 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Leave other pages in this repo (like /my-little-escape/) alone, so they never replace Kalma's cached page.
+  if (new URL(e.request.url).pathname.includes('/my-little-escape/')) return;
   // Network first for the page (so updates arrive), cache as fallback when offline.
   if (e.request.mode === 'navigate') {
     e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })

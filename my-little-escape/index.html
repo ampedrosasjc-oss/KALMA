@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My little escape</title>
+<meta name="claude:search" content="A pink, coquette-style personal trip planner for a short solo bus trip with a one-night hotel stay and a lake visit. It shows a countdown to departure, the outbound and return bus tickets with their QR vouchers, the hotel booking, a day-by-day plan you can add to, suggestions of things to do that add to your plans in one tap, ideas for the bus ride with a random idea button, outfit prep cards for each part of the trip with outfit photos, a budget tracker that totals expenses by category and shows what is left, emergency hotlines with your own saved contacts, an up-next reminder and leave-by planner, a before-you-go to-do list, a daily travel journal with mood hearts, a packing checklist that ticks off, and a photo album sorted by day where you upload, caption and download pictures and videos. Soft blush pink with ribbon bows, like a pretty travel journal or planner page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe6ee,#2a0f1b);--card:light-dark(#fff8fa,#3a1626);--ink:light-dark(#5a1630,#ffe6ee);--soft:light-dark(#9c4a66,#f3b6c9);--rose:light-dark(#e2557f,#ff8fb0);--blush:light-dark(#ffc6d6,#5c2238);--line:light-dark(#f4b3c6,#6e2c45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-style:italic;font-weight:500;margin-bottom:18px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(circle at 20% 20%,var(--blush) 0 2px,transparent 3px) 0 0/28px 28px,var(--bg);border-bottom:2px dashed var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-style:italic;font-weight:700}
+.hero p{color:var(--soft);font-size:18px;margin:12px 0 20px;max-width:34em}
+.cd{display:flex;gap:10px;flex-wrap:wrap}
+.cd div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;text-align:center;min-width:72px}
+.cd b{display:block;font:700 32px/1 "Playfair Display",serif;color:var(--rose)}
+.cd span{font-size:13px;color:var(--soft)}
+#cdnote{margin-top:12px;font-weight:600;color:var(--rose)}
+.next{margin-top:16px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;max-width:30em}.next:empty{display:none}.next small{display:block;color:var(--soft);font-size:13px;font-weight:800}.next b{font-size:17px}.next span{color:var(--rose);font-weight:800}
+.hero svg{width:100%;height:auto;max-height:360px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:220px;order:-1}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>My little escape</h1>
+      <p>A solo trip just for me — Caloocan to San Jose, Mon 21 to Tue 22 December.</p>
+      <div class="cd" id="cd">
+        <div><b id="cd-d">–</b><span>days</span></div>
+        <div><b id="cd-h">–</b><span>hours</span></div>
+        <div><b id="cd-m">–</b><span>minutes</span></div>
+      </div>
+      <div id="cdnote">until the 4:00 AM bus leaves Caloocan</div>
+      <div class="next" id="next" aria-live="polite"></div>
+      <p style="margin:14px 0 0;font-size:15px"><a href="#sos" style="color:var(--rose);font-weight:800">Emergency hotlines ↓</a></p>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="A pink ribbon bow tied around a bus ticket">
+      <g transform="rotate(-6 200 190)">
+        <rect x="60" y="130" width="290" height="130" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>
+        <line x1="260" y1="140" x2="260" y2="250" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>
+        <text x="84" y="180" font-family="Playfair Display,serif" font-style="italic" font-size="26" fill="var(--ink)">Caloocan</text>
+        <text x="84" y="214" font-family="Nunito,sans-serif" font-size="16" fill="var(--soft)">to</text>
+        <text x="108" y="214" font-family="Playfair Display,serif" font-style="italic" font-size="26" fill="var(--ink)">San Jose</text>
+        <text x="84" y="242" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="var(--rose)">21 DEC · 4:00 AM</text>
+        <text x="276" y="200" font-family="Playfair Display,serif" font-size="34" fill="var(--rose)">♡</text>
+      </g>
+      <rect x="186" y="40" width="22" height="220" rx="6" fill="var(--rose)" opacity=".85" transform="rotate(-6 200 190)"/>
+      <g transform="translate(198 92)">
+        <path d="M0 0 C-40 -50 -110 -40 -100 0 C-110 40 -40 50 0 0Z" fill="var(--rose)"/>
+        <path d="M0 0 C40 -50 110 -40 100 0 C110 40 40 50 0 0Z" fill="var(--rose)"/>
+        <path d="M-6 2 C-30 -24 -70 -22 -72 0" fill="none" stroke="var(--bg)" stroke-width="4" opacity=".55"/>
+        <path d="M6 2 C30 -24 70 -22 72 0" fill="none" stroke="var(--bg)" stroke-width="4" opacity=".55"/>
+        <path d="M-6 6 L-40 90 L-22 80 L-14 98 L0 12Z" fill="var(--rose)"/>
+        <path d="M6 6 L44 86 L24 80 L18 100 L0 12Z" fill="var(--rose)"/>
+        <ellipse cx="0" cy="2" rx="16" ry="18" fill="var(--rose)" stroke="var(--bg)" stroke-width="3" opacity=".95"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.nav{position:relative;z-index:5;background:var(--rose)}
+.nav .scroll{display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:6px max(5vw,16px)}
+.nav a{color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.2)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="scroll">
+<a href="#tickets">Tickets</a><a href="#sos">Hotlines</a><a href="#plans">Plans</a><a href="#todo">Ideas</a><a href="#bus">Bus</a><a href="#outfits">Outfits</a><a href="#budget">Budget</a><a href="#pack">Pack</a><a href="#journal">Journal</a><a href="#photos">Photos</a>
+</div></nav>
+
+<style>
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tk{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;position:relative}
+.tk small{color:var(--soft);font-weight:800;font-size:13px}
+.tk h3{font-size:clamp(26px,3.4vw,34px);font-style:italic;font-weight:500;margin:6px 0 4px}
+.tk .when{font-weight:800;color:var(--rose);font-size:18px}
+.tk dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0}
+.tk dt{color:var(--soft);font-size:14px}.tk dd{margin:0;font-weight:600}
+.tk.stay{grid-column:1/-1;background:var(--rose);border-color:var(--rose);color:#fff}.tk.stay small,.tk.stay dt{color:#ffe6ee}.tk.stay .when{color:#fff}.tk.stay .cp{background:#fff;color:var(--rose)}.tk.stay summary{color:#fff}.tk.stay dl{grid-template-columns:auto 1fr auto 1fr}@media(max-width:700px){.tk.stay dl{grid-template-columns:auto 1fr}}
+.tk code{font:800 15px Nunito,sans-serif;letter-spacing:.02em}
+.cp{border:0;background:var(--blush);color:var(--ink);border-radius:999px;padding:2px 10px;margin-left:6px;cursor:pointer;font-size:13px;min-height:28px}
+details summary{cursor:pointer;font-weight:800;color:var(--rose);min-height:44px;display:flex;align-items:center}
+details img{max-width:100%;border-radius:14px;margin-top:8px;display:block}
+@media(max-width:700px){.tix{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tickets">
+  <div class="wrap">
+    <h2>My tickets &amp; stay</h2>
+    <div class="tix">
+      <article class="tk">
+        <small>Going · Baliwag Transit via EasyBus</small>
+        <h3>Caloocan → San Jose</h3>
+        <div class="when">Mon 21 Dec, 4:00 AM</div>
+        <dl>
+          <dt>Pick-up</dt><dd>Caloocan Terminal</dd>
+          <dt>Bus</dt><dd>2x2 Aircon · BACS0400</dd>
+          <dt>Seat</dt><dd>8 · Audrey Roxette Pedrosa</dd>
+          <dt>Paid</dt><dd>₱516.00 <span style="font-weight:400">(₱483 fare + ₱33 fee)</span></dd>
+          <dt>Code</dt><dd><code>APRBQVJ7LL</code><button class="cp" data-c="APRBQVJ7LL">Copy</button></dd>
+        </dl>
+        <details><summary>Show QR voucher</summary><img src="ticket-go.png" alt="EasyBus ticket voucher APRBQVJ7LL with QR code, Caloocan to San Jose, 21 Dec 2026 4:00 AM, seat 8"></details>
+      </article>
+      <article class="tk">
+        <small>Coming home · Baliwag Transit via EasyBus</small>
+        <h3>San Jose → Caloocan</h3>
+        <div class="when">Tue 22 Dec, 3:00 PM</div>
+        <dl>
+          <dt>Pick-up</dt><dd>San Jose Terminal</dd>
+          <dt>Bus</dt><dd>2x2 Aircon · BAS1500</dd>
+          <dt>Seat</dt><dd>8 · Audrey Pedrosa</dd>
+          <dt>Paid</dt><dd>₱483.00 <span style="font-weight:400">(₱451 fare + ₱32 fee)</span></dd>
+          <dt>Code</dt><dd><code>QJXP0AEJDD</code><button class="cp" data-c="QJXP0AEJDD">Copy</button></dd>
+        </dl>
+        <details><summary>Show QR voucher</summary><img src="ticket-back.png" alt="EasyBus ticket voucher QJXP0AEJDD with QR code, San Jose to Caloocan, 22 Dec 2026 3:00 PM, seat 8"></details>
+      </article>
+      <article class="tk stay">
+        <small>My stay · Booked on Agoda · San Jose, Nueva Ecija</small>
+        <h3>1 night, Standard Room</h3>
+        <div class="when">Check in Mon 21 Dec → check out Tue 22 Dec</div>
+        <dl>
+          <dt>Booking ID</dt><dd><code>1810992794</code><button class="cp" data-c="1810992794">Copy</button></dd>
+          <dt>Rooms</dt><dd>1</dd>
+          <dt>Paid</dt><dd>₱1,899.95 <span style="font-weight:400">(incl. taxes &amp; fees)</span></dd>
+          <dt>Saved</dt><dd>₱230.95 ♡</dd>
+        </dl>
+        <details><summary>Show booking screenshot</summary><img src="hotel.png" alt="Agoda booking confirmation 1810992794, check-in Mon Dec 21, check-out Tue Dec 22, 1 room, total 1,899.95 pesos"></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.sos{background:var(--ink);color:var(--bg)}
+.sos h2{color:var(--bg)}
+.sos .lead{max-width:62ch;margin:-6px 0 20px;opacity:.85}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.hc{background:var(--bg);color:var(--ink);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.hc.big{background:var(--rose);color:#fff;grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.hc.big b.n{font:700 44px/1 "Playfair Display",serif}
+.hc small{font-size:13px;opacity:.8}
+.hc .who{font-weight:800}
+.hc .nums{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.hc .num{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hc a{color:inherit;font-weight:800;font-size:18px;text-decoration:none;border-bottom:2px solid currentColor}
+.hc .cp{min-height:32px}
+.mine{margin-top:20px;background:var(--bg);color:var(--ink);border-radius:20px;padding:18px}
+.mine h3{font-size:22px;font-style:italic;font-weight:500;margin-bottom:10px}
+.mine .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.mine label{font-size:13px;font-weight:800;color:var(--soft);display:block;margin-bottom:2px}
+.mine input{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 10px;min-height:44px}
+.mine .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#cst{color:var(--soft);font-weight:700}
+.sos .note{color:var(--bg);opacity:.75}
+@media(max-width:600px){.mine .row{grid-template-columns:1fr}}
+</style>
+<section class="band sos" id="sos">
+  <div class="wrap">
+    <h2>Emergency hotlines</h2>
+    <p class="lead">Screenshot this section before you leave, in case your signal or data is weak in San Jose.</p>
+    <div class="hl" id="hl"></div>
+    <div class="mine">
+      <h3>My own contacts</h3>
+      <div class="row"><div><label for="c1n">Contact 1 name</label><input id="c1n" type="text" autocomplete="off"></div><div><label for="c1p">Number</label><input id="c1p" type="tel" inputmode="tel"></div></div>
+      <div class="row"><div><label for="c2n">Contact 2 name</label><input id="c2n" type="text" autocomplete="off"></div><div><label for="c2p">Number</label><input id="c2p" type="tel" inputmode="tel"></div></div>
+      <div class="row"><div><label for="ch">Hotel front desk</label><input id="ch" type="tel" inputmode="tel" placeholder="From your Agoda email"></div><div><label for="cb">EasyBus / Baliwag help</label><input id="cb" type="tel" inputmode="tel" placeholder="From your EasyBus email"></div></div>
+      <div class="act"><button class="pill" id="csave">Save contacts</button><span id="cst" role="status"></span></div>
+    </div>
+    <p class="note">San Jose numbers are from the San Jose City government website (sjc.gov.ph). The General Hospital number is from a clinic directory, so double-check it. Some lines may only be answered during office hours, so call 911 first in a real emergency.</p>
+  </div>
+</section>
+
+<style>
+.plan{background:var(--blush)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.day{background:var(--card);border-radius:24px;padding:20px;display:flex;flex-direction:column}
+.day h3{font-size:24px;font-style:italic;font-weight:500}
+.day .sub{color:var(--soft);font-size:14px;margin-bottom:10px}
+.day ul{list-style:none;padding:0;margin:0 0 12px;flex:1}
+.day li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.day li .t{font-weight:800;color:var(--rose);white-space:nowrap;min-width:72px;font-size:15px}
+.day li .x{flex:1}
+.day li.fixed .x{font-weight:700}
+.del{border:0;background:none;color:var(--soft);cursor:pointer;font-size:20px;line-height:1;min-width:32px;min-height:32px;border-radius:50%}
+.add{display:flex;gap:6px;flex-wrap:wrap}
+.add input{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 10px;font-size:16px;min-height:44px}
+.add input[type=time]{width:120px}.add input[type=text]{flex:1 1 140px}
+.pill{border:0;background:var(--rose);color:#fff;border-radius:999px;padding:0 18px;min-height:44px;font-weight:800;cursor:pointer}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.days{grid-template-columns:1fr}}
+</style>
+<style>
+.lv{background:var(--card);border-radius:24px;padding:18px 20px;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+.lv h3{font-size:22px;font-style:italic;font-weight:500;margin-bottom:8px}
+.lv .f{display:flex;gap:10px;flex-wrap:wrap}
+.lv label{font-size:13px;font-weight:800;color:var(--soft);display:flex;flex-direction:column;gap:2px}
+.lv input{font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 10px;min-height:44px;width:120px}
+.lv .out{text-align:center}
+.lv .out b{display:block;font:700 clamp(28px,4vw,40px)/1.1 "Playfair Display",serif;color:var(--rose)}
+.lv .out div{color:var(--soft);font-weight:700}
+@media(max-width:700px){.lv{grid-template-columns:1fr}}
+</style>
+<section class="band plan" id="plans">
+  <div class="wrap">
+    <h2>Day by day</h2>
+    <div class="lv">
+      <div>
+        <h3>Leave-by planner for the 4 AM bus</h3>
+        <div class="f">
+          <label>At terminal<input type="time" id="lvat" value="03:15"></label>
+          <label>Travel (min)<input type="number" id="lvtr" min="0" step="5" inputmode="numeric" value="30"></label>
+          <label>Get ready (min)<input type="number" id="lvrd" min="0" step="5" inputmode="numeric" value="45"></label>
+        </div>
+      </div>
+      <div class="out"><b id="lvleave">–</b><div id="lvwake"></div></div>
+    </div>
+    <div class="days" id="days"></div>
+    <p class="note" id="sync" role="status" style="font-weight:700;color:var(--rose)"></p>
+    <p class="note">Ribbon-bold items come from your tickets. "Be at the terminal" times are my suggestion, and the hotel check-in/out rows sit where they usually fall — your Agoda email has the exact times — change them as you like. Your return ticket is for Tue 22 Dec, so Wed 23 is open for whatever you want.</p>
+  </div>
+</section>
+
+<style>
+.todo .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.sg{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.sg .when{font-size:13px;font-weight:800;color:var(--rose)}
+.sg h3{font-size:22px;font-style:italic;font-weight:500}
+.sg p{margin:0;flex:1}
+.sg .tip{font-size:14px;color:var(--soft)}
+.sg .btns{display:flex;gap:8px;flex-wrap:wrap}
+.sg .btns button{border:2px solid var(--rose);background:none;color:var(--rose);border-radius:999px;padding:0 14px;min-height:44px;font-weight:800;cursor:pointer}
+.sg .btns button.done{background:var(--rose);color:#fff}
+.todo .lead{color:var(--soft);max-width:62ch;margin:-6px 0 20px}
+</style>
+<section class="band todo" id="todo">
+  <div class="wrap">
+    <h2>Things to do in San Jose</h2>
+    <p class="lead">You're visiting at the best time: San Jose is called the "Christmas Capital of Nueva Ecija," and the 21st and 22nd fall during Simbang Gabi. Tap a day to add any idea to your plans.</p>
+    <p class="swipe">Swipe for more →</p>
+    <div class="grid2" id="sugs"></div>
+    <p class="note">Gathered from Wikipedia, news reports and travel sites. Hours and schedules change, so check the day before you go.</p>
+  </div>
+</section>
+
+<style>
+.bus{background:var(--rose);color:#fff}
+.bus h2{color:#fff}
+.bus .lead{max-width:62ch;margin:-6px 0 18px;opacity:.95}
+.pick{background:#fff;color:#5a1630;border-radius:24px;padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.pick b{font:italic 500 clamp(22px,3vw,28px)/1.2 "Playfair Display",serif;flex:1 1 260px}
+.pick button{border:0;background:var(--rose);color:#fff;border-radius:999px;padding:0 20px;min-height:48px;font-weight:800;cursor:pointer;font-size:16px}
+.bgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.bi{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:20px;padding:16px}
+.bi h3{font-size:20px;font-style:italic;font-weight:500;margin-bottom:6px;color:#fff}
+.bi p{margin:0;font-size:15px}
+</style>
+<section class="band bus" id="bus">
+  <div class="wrap">
+    <h2>On the bus</h2>
+    <p class="lead">Your 4:00 AM ride is mostly in the dark, and the 3:00 PM ride home runs into late afternoon — so plan for sleep going, and views coming home.</p>
+    <div class="pick"><b id="bidea">Bored on the bus? Tap for an idea ♡</b><button id="bbtn">Give me an idea</button></div>
+    <p class="swipe">Swipe for more tips →</p>
+    <div class="bgrid2" id="bitems"></div>
+    <p class="note" style="color:#fff;opacity:.85">Sun directions are general: going north to San Jose, east is on the bus's right side; coming home south, west is on the right.</p>
+  </div>
+</section>
+
+<style>
+.of .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.oc{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.oc.ready{border-color:var(--rose)}
+.oc .when{font-size:13px;font-weight:800;color:var(--rose)}
+.oc h3{font-size:24px;font-style:italic;font-weight:500}
+.oc ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.oc textarea{font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:10px 12px;min-height:90px;resize:vertical;width:100%}
+.oc .ph2{aspect-ratio:3/4;border-radius:18px;background:var(--blush);overflow:hidden;display:grid;place-items:center;color:var(--soft);font-weight:700;text-align:center;padding:8px}
+.oc .ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.oc .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.oc .acts button,.oc .acts label{border:2px solid var(--rose);background:none;color:var(--rose);border-radius:999px;padding:0 14px;min-height:44px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;font-size:15px}
+.oc .acts label input{position:absolute;opacity:0;width:1px;height:1px}
+.oc .acts label:focus-within{outline:3px solid var(--rose);outline-offset:2px}
+.oc .acts .rd.on{background:var(--rose);color:#fff}
+.oc .st{font-size:13px;color:var(--soft);min-height:18px}
+.of .tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.of .tips div{background:var(--blush);border-radius:18px;padding:12px 14px;font-size:15px}
+.of .tips b{display:block;font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:18px}
+</style>
+<section class="band of" id="outfits">
+  <div class="wrap">
+    <h2>Outfit prep</h2>
+    <p class="swipe">Swipe through your 4 looks →</p>
+    <div class="ogrid" id="ogrid"></div>
+    <h3 style="font-size:22px;font-style:italic;font-weight:500;margin:22px 0 8px">Styling tips</h3>
+    <p class="swipe">Swipe →</p>
+    <div class="tips">
+      <div><b>Layer up</b>The aircon bus gets cold and December early mornings can feel cool — a cardigan or light jacket covers both.</div>
+      <div><b>Comfy shoes win</b>Tayabo has 100 steps and you'll walk a lot. Cute flats or clean sneakers over heels.</div>
+      <div><b>Coquette in small doses</b>A ribbon in your hair, pearl studs or a lace-trim top gives the look without fuss.</div>
+      <div><b>Small crossbody bag</b>Hands free for photos, and your phone and wallet stay close.</div>
+      <div><b>Photo-ready at night</b>Pink or white shows up beautifully against the Christmas lights.</div>
+      <div><b>Lay it out the night before</b>Especially the bus outfit — at 2 AM you don't want to decide anything.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bud{background:var(--blush)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.bcard{background:var(--card);border-radius:24px;padding:22px}
+.bnum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin:16px 0 10px}
+.bnum b{display:block;font:700 clamp(20px,3vw,28px)/1.1 "Playfair Display",serif;color:var(--ink)}
+.bnum b.left{color:var(--rose)}.bnum b.over{color:#c0283c}
+.bnum span{font-size:13px;color:var(--soft)}
+.bset{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bset label{font-weight:800}
+.bud input,.bud select{font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 10px;min-height:44px}
+#btotal{width:150px}
+.perday{margin-top:8px;font-weight:700;color:var(--soft)}
+.cats{margin-top:16px;display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.cat i{display:block;height:12px;background:var(--rose);border-radius:99px}
+.cat .tr{background:var(--blush);border-radius:99px}
+.badd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-bottom:14px}
+.badd .row2{display:flex;gap:8px;grid-column:1/-1;flex-wrap:wrap}
+.badd .row2 select{flex:1 1 120px}
+.exp{list-style:none;margin:0;padding:0}
+.exp li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.exp small{display:block;color:var(--soft);font-size:13px}
+.exp .amt{font-weight:800}
+@media(max-width:800px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="band bud" id="budget">
+  <div class="wrap">
+    <h2>My budget</h2>
+    <div class="bgrid">
+      <div class="bcard">
+        <form class="bset" id="bsetf"><label for="btotal">Trip budget ₱</label><input type="number" id="btotal" inputmode="decimal" min="0" step="1" placeholder="e.g. 5000"><button class="pill">Set</button></form>
+        <div class="bnum">
+          <div><b id="bb">–</b><span>budget</span></div>
+          <div><b id="bs">₱0.00</b><span>spent</span></div>
+          <div><b id="bl" class="left">–</b><span>left</span></div>
+        </div>
+        <div class="bar"><i id="bbar"></i></div>
+        <div class="perday" id="bpd"></div>
+        <div class="cats" id="bcats"></div>
+      </div>
+      <div class="bcard">
+        <form class="badd" id="baddf">
+          <input type="text" id="bx" placeholder="What did you spend on?" aria-label="Expense">
+          <input type="number" id="ba" inputmode="decimal" min="0" step="0.01" placeholder="₱ amount" aria-label="Amount">
+          <div class="row2">
+            <select id="bc" aria-label="Category"><option>Food</option><option>Transport</option><option>Stay</option><option>Activities</option><option>Pasalubong</option><option>Other</option></select>
+            <select id="bd" aria-label="Day"><option value="pre">Before trip</option><option value="d21">Mon 21</option><option value="d22">Tue 22</option><option value="d23">Wed 23</option></select>
+            <button class="pill">Add</button>
+          </div>
+        </form>
+        <ul class="exp" id="bexp"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+.prog{background:var(--card);border-radius:24px;padding:22px;text-align:center;border:2px solid var(--line)}
+.prog b{font:700 56px/1 "Playfair Display",serif;color:var(--rose);display:block}
+.bar{height:14px;background:var(--blush);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--rose);width:0;transition:width .3s}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.items label{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px 12px;min-height:48px;cursor:pointer;border:2px solid transparent}
+.items label:has(input:checked){border-color:var(--line);color:var(--soft);text-decoration:line-through}
+.items input[type=checkbox]{appearance:none;width:22px;height:22px;border:2px solid var(--rose);border-radius:50%;flex:none;display:grid;place-items:center;margin:0}
+.items input[type=checkbox]:checked{background:var(--rose)}
+.items input[type=checkbox]:checked::after{content:"♡";color:#fff;font-size:12px}
+.items span{flex:1}
+@media(max-width:700px){.pk{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pack">
+  <div class="wrap">
+    <h2>Pack my bag</h2>
+    <div class="pk">
+      <div class="prog"><b id="pc">0/0</b>packed<div class="bar"><i id="pb"></i></div></div>
+      <div>
+        <div class="items" id="items"></div>
+        <form class="add" id="pkadd"><input type="text" id="pknew" placeholder="Add something to pack" aria-label="Add something to pack"><button class="pill">Add</button></form>
+      </div>
+    </div>
+    <h2 style="margin-top:36px">Before I go</h2>
+    <div class="pk">
+      <div class="prog"><b id="prc">0/0</b>done<div class="bar"><i id="prb"></i></div></div>
+      <div>
+        <div class="items" id="prep"></div>
+        <form class="add" id="pradd"><input type="text" id="prnew" placeholder="Add a to-do" aria-label="Add a to-do"><button class="pill">Add</button></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.jr{background:var(--blush)}
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.jd{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.jd h3{font-size:22px;font-style:italic;font-weight:500}
+.hearts{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.hearts button{border:0;background:none;color:var(--line);font-size:28px;line-height:1;cursor:pointer;min-width:40px;min-height:44px;border-radius:12px}
+.hearts button.on{color:var(--rose)}
+.hearts span{font-size:14px;color:var(--soft);font-weight:700;margin-left:4px}
+.jd textarea{font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:10px 12px;min-height:150px;resize:vertical;width:100%}
+.jd .js{font-size:13px;color:var(--soft);min-height:18px}
+@media(max-width:900px){.jgrid{grid-template-columns:1fr}}
+</style>
+<section class="band jr" id="journal">
+  <div class="wrap">
+    <h2>Travel journal</h2>
+    <p class="swipe">Swipe for each day →</p>
+    <div class="jgrid" id="jgrid"></div>
+  </div>
+</section>
+
+<style>
+.ph{background:var(--card);border-top:2px dashed var(--line)}
+.phtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.phtop h2{margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.up{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.up select{font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 10px;min-height:44px}
+.up label.pill{display:inline-flex;align-items:center}
+.up input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.up label.pill:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+#phst{color:var(--soft);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid button{border:0;padding:0;background:var(--blush);border-radius:18px;overflow:hidden;aspect-ratio:1;cursor:pointer;position:relative}
+.grid img,.grid video{width:100%;height:100%;object-fit:cover;display:block}
+.grid .vb{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:2px 8px;font-size:13px}
+.dayhd{font:italic 500 22px "Playfair Display",serif;margin:18px 0 10px}
+.empty{border:2px dashed var(--line);border-radius:24px;padding:36px 20px;text-align:center;color:var(--soft)}
+.empty b{display:block;font:italic 500 26px "Playfair Display",serif;color:var(--ink);margin-bottom:6px}
+.lb{position:fixed;inset:0;background:rgba(42,15,27,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:10;gap:12px}
+.lb.on{display:flex}
+.lb img,.lb video{max-width:100%;max-height:70vh;border-radius:16px}
+.lb .bar2{display:flex;gap:8px;flex-wrap:wrap;width:100%;max-width:600px}
+.lb input{flex:1 1 200px;font-size:16px;border:0;border-radius:14px;padding:10px 12px;min-height:44px;background:#fff8fa;color:#5a1630}
+.lb .gh{background:#fff8fa;color:#5a1630}
+.lb .dl{background:#fff;color:#c0284f}
+</style>
+<section class="band ph" id="photos">
+  <div class="wrap">
+    <div class="phtop">
+      <h2>My photos</h2>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="up" id="up" hidden>
+      <select id="upday" aria-label="Which day are these from?">
+        <option value="d21">Mon 21 Dec</option><option value="d22">Tue 22 Dec</option><option value="d23">Wed 23 Dec</option>
+      </select>
+      <label class="pill">Add photos &amp; videos<input type="file" id="upf" accept="image/*,video/*" multiple></label>
+      <span id="phst" role="status"></span>
+    </div>
+    <div id="gal"><div class="empty"><b>Loading your photos…</b></div></div>
+  </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+    <div id="lbm"></div>
+    <div class="bar2">
+      <input type="text" id="lbcap" placeholder="Add a caption" aria-label="Caption">
+      <button class="pill gh" id="lbsave">Save</button>
+      <button class="pill gh" id="lbdl" hidden>Download</button>
+      <button class="pill dl" id="lbdel">Delete</button>
+      <button class="pill" id="lbx">Close</button>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--rose);color:#fff;text-align:center;font:italic 500 22px "Playfair Display",serif}
+</style>
+
+<style>
+[hidden]{display:none!important}
+.nav{position:sticky;top:0}
+.nav .scroll{overflow-x:auto;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav a{flex:none}
+html{scroll-padding-top:64px}
+.swipe{display:none;font-size:13px;font-weight:800;color:var(--soft);margin:-6px 0 10px}
+.bus .swipe{color:#fff;opacity:.85}
+@media(max-width:600px){
+  .band{padding-block:28px;padding-inline:16px}
+  h2{font-size:28px;margin-bottom:14px}
+  .hero h1{font-size:40px}.hero p{font-size:16px;margin:8px 0 14px}
+  .cd div{min-width:64px;padding:8px 10px}.cd b{font-size:26px}
+  .tk{padding:18px;border-radius:20px}.tk dl{margin:12px 0}
+  .hl{display:block;background:var(--bg);border-radius:20px;padding:2px 14px}
+  .hc{background:none;border-radius:0;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .hc:last-child{border-bottom:0}
+  .hc.big{background:var(--rose);border-radius:18px;margin:12px 0 4px;padding:14px;border:0}
+  .hc.big b.n{font-size:36px}
+  .hc .nums{flex-direction:row;flex-wrap:wrap;gap:6px 14px}
+  .hc a{font-size:16px}
+  .mine{padding:14px}.mine .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mine label{font-size:12px}
+  .lv{padding:14px;gap:10px}.lv h3{font-size:19px}
+  .lv .f{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:end}
+  .lv input[type=time]{font-size:15px;padding:8px 4px}
+  .hero svg{max-height:190px}
+  .of .ogrid,.jgrid{align-items:flex-start}
+  .jgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px;scrollbar-width:none}
+  .jgrid>*{flex:0 0 86%;scroll-snap-align:start}
+  .lv label{font-size:12px}.lv input{width:100%;padding:8px 6px}
+  .day{padding:16px;border-radius:20px}
+  .day .add{flex-wrap:nowrap}.day .add input[type=time]{width:100px;flex:none;padding:8px 4px}.day .add input[type=text]{flex:1 1 0}.day .add .pill{padding:0 14px}
+  .swipe{display:block}
+  .todo .grid2,.bgrid2,.of .ogrid,.of .tips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px;scrollbar-width:none}
+  .todo .grid2>*,.bgrid2>*,.of .ogrid>*,.of .tips>*{flex:0 0 84%;scroll-snap-align:start}
+  .of .tips>*{flex-basis:70%}
+  .oc .ph2:not(:has(img)){aspect-ratio:auto;min-height:52px;font-size:14px}
+  .pk{gap:10px}
+  .prog{padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px}
+  .prog b{font-size:32px}.prog .bar{flex:1;margin:0}
+  .items{gap:6px}.items label{padding:6px 12px}
+  .bcard{padding:16px}.bset input{flex:1 1 0;width:auto}
+  .jd{padding:14px}.jd textarea{min-height:110px}
+  .pick{padding:16px}.pick button{width:100%}
+}
+</style>
+<footer class="band">Safe travels, Audrey ♡</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* countdown */
+const dep=new Date('2026-12-21T04:00:00+08:00'),ret=new Date('2026-12-22T15:00:00+08:00');
+const tick=()=>{
+  const now=Date.now();let target=dep,label='until the 4:00 AM bus leaves Caloocan';
+  if(now>=dep){target=ret;label='until the 3:00 PM bus home from San Jose'}
+  let ms=target-now;
+  if(ms<=0){document.getElementById('cd').style.display='none';document.getElementById('cdnote').textContent='Trip done — welcome home ♡';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=h;document.getElementById('cd-m').textContent=m;
+  document.getElementById('cdnote').textContent=label;
+};
+tick();setInterval(tick,30000);
+
+/* copy codes */
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied ♡'}catch(e){b.textContent='Select & copy'}
+  setTimeout(()=>b.textContent='Copy',1600);
+}));
+
+/* day plans + packing: saved online (db), browser storage as fallback */
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/[^a-zA-Z0-9-]/g,'');
+const DAYS=[
+  {id:'d21',name:'Mon 21 Dec',sub:'Travel day',fixed:[['03:15','Be at Caloocan Terminal (suggested)'],['04:00','Bus BACS0400 leaves for San Jose'],['','Hotel check-in — time is on your Agoda booking','14:00'],['16:00','Lake Isabel ♡']]},
+  {id:'d22',name:'Tue 22 Dec',sub:'Going home',fixed:[['','Hotel check-out — time is on your Agoda booking','11:00'],['14:30','Be at San Jose Terminal (suggested)'],['15:00','Bus BAS1500 leaves for Caloocan']]},
+  {id:'d23',name:'Wed 23 Dec',sub:'Open day',fixed:[]}
+];
+const DEF=['Valid ID','Phone & charger','Powerbank','Ticket QR screenshots','Cash & coins','Jacket or cardigan (aircon bus)','Neck pillow','Earphones','Change of clothes','Pajamas','Toiletries & skincare','Makeup pouch','Medicines','Umbrella','Water & snacks','Tissue & alcohol'];
+const v1p=load('trip-plans-v1',{}),v1k=load('trip-pack-v1',null);
+let plans=load('trip-plans-v2',null)||Object.entries(v1p).flatMap(([day,a])=>a.map((p,i)=>({id:uid(),day,t:p.t||'',x:p.x,ts:i})));
+let pack=load('trip-pack-v2',null)||(v1k||DEF.map(n=>({n,c:false}))).map((p,i)=>({id:uid(),n:p.n,c:!!p.c,o:i}));
+let db=null;
+const keep=()=>{if(!db){save('trip-plans-v2',plans);save('trip-pack-v2',pack)}};
+const fmt=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return((h%12)||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')};
+const syncEl=document.getElementById('sync');
+const oops=()=>{syncEl.textContent='Couldn’t save that — check your connection and try again.'};
+const daysEl=document.getElementById('days');
+daysEl.innerHTML=DAYS.map(d=>`<div class="day"><h3>${d.name}</h3><div class="sub">${d.sub}</div><ul id="ul-${d.id}"></ul><form class="add" data-d="${d.id}"><input type="time" id="t-${d.id}" aria-label="Time"><input type="text" id="x-${d.id}" placeholder="Add a plan" aria-label="Plan"><button class="pill">Add</button></form></div>`).join('');
+const drawDays=()=>{
+  for(const d of DAYS){
+    const mine=plans.filter(p=>p.day===d.id).map(p=>({...p,k:p.t}));
+    const all=[...d.fixed.map(f=>({t:f[0],x:f[1],k:f[2]||f[0],fixed:1})),...mine].sort((a,b)=>(a.k||'99').localeCompare(b.k||'99')||(a.ts||0)-(b.ts||0));
+    document.getElementById('ul-'+d.id).innerHTML=all.map(p=>`<li class="${p.fixed?'fixed':''}"><span class="t">${esc(fmt(p.t))}</span><span class="x">${esc(p.x)}</span>${p.fixed?'':`<button class="del" data-id="${esc(p.id)}" aria-label="Remove">×</button>`}</li>`).join('')||'<li><span class="x" style="color:var(--soft)">Nothing yet — add a plan below</span></li>';
+  }
+  if(nextOK)drawNext();
+};
+daysEl.addEventListener('submit',async e=>{
+  e.preventDefault();const day=e.target.dataset.d,xi=document.getElementById('x-'+day),ti=document.getElementById('t-'+day);
+  const x=xi.value.trim();if(!x)return;const p={id:uid(),day,t:ti.value,x,ts:Date.now()};
+  xi.value='';ti.value='';xi.focus();
+  if(db){try{await db.doc('plans/'+p.id).set({day:p.day,t:p.t,x:p.x,ts:p.ts})}catch(err){oops();xi.value=x}}
+  else{plans.push(p);keep();drawDays()}
+});
+daysEl.addEventListener('click',async e=>{
+  const b=e.target.closest('.del');if(!b)return;const id=b.dataset.id;
+  if(db){try{await db.doc('plans/'+id).delete()}catch(err){oops()}}
+  else{plans=plans.filter(p=>p.id!==id);keep();drawDays()}
+});
+drawDays();
+/* up next */
+const DATE={d21:'2026-12-21',d22:'2026-12-22',d23:'2026-12-23'},DSHORT={d21:'Mon',d22:'Tue',d23:'Wed'};
+const drawNext=()=>{
+  const ev=[];
+  for(const d of DAYS){for(const f of d.fixed)if(f[0])ev.push({d:d.id,t:f[0],x:f[1]});for(const p of plans)if(p.day===d.id&&p.t)ev.push({d:d.id,t:p.t,x:p.x})}
+  const now=Date.now();
+  const list=ev.map(e=>({...e,at:new Date(`${DATE[e.d]}T${e.t}:00+08:00`).getTime()})).filter(e=>e.at>now).sort((a,b)=>a.at-b.at);
+  const el=document.getElementById('next');
+  if(!list.length){el.innerHTML='';return}
+  const n=list[0],ms=n.at-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60;
+  const rel=dd?`in ${dd} day${dd>1?'s':''}${hh?` ${hh} h`:''}`:hh?`in ${hh} h ${mm} min`:`in ${mm} min`;
+  el.innerHTML=`<small>Up next · ${DSHORT[n.d]} ${esc(fmt(n.t))}</small><b>${esc(n.x)}</b> <span>${rel}</span>`;
+};
+var nextOK=true;drawNext();setInterval(drawNext,30000);
+
+/* leave-by */
+const LV=['lvat','lvtr','lvrd'];
+const lvSaved=load('trip-leave-v1',null);if(lvSaved)LV.forEach(k=>{if(lvSaved[k]!=null)document.getElementById(k).value=lvSaved[k]});
+const drawLeave=()=>{
+  const at=document.getElementById('lvat').value||'03:15',tr=+document.getElementById('lvtr').value||0,rd=+document.getElementById('lvrd').value||0;
+  const [h,m]=at.split(':').map(Number),base=h*60+m,lv=((base-tr)%1440+1440)%1440,wk=((lv-rd)%1440+1440)%1440;
+  const t=x=>fmt(String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'));
+  document.getElementById('lvleave').textContent='Leave by '+t(lv);
+  document.getElementById('lvwake').textContent=`Wake up by ${t(wk)} · set two alarms ♡`;
+};
+let lvT;
+LV.forEach(k=>document.getElementById(k).addEventListener('input',()=>{drawLeave();clearTimeout(lvT);lvT=setTimeout(async()=>{const v={};LV.forEach(x=>v[x]=document.getElementById(x).value);if(db){try{await db.doc('settings/leave').set(v)}catch(e){}}else save('trip-leave-v1',v)},800)}));
+drawLeave();
+
+
+/* suggestions */
+const SUG=[
+ {h:'Christmas lights at City Hall',w:'Evening · after Lake Isabel',p:'The city decks the City Hall grounds, the public market and about 3 km of Maharlika Highway in lights — some shaped like golden rice grains.',tip:'Best after dark. In past years the lights stayed up until 6 January.',t:'18:30',x:'See the Christmas lights at City Hall ♡'},
+ {h:'Giant belen & Christmas tree',w:'Evening',p:'A life-sized nativity scene and a giant Christmas tree light up the grounds of the 2nd District Congressional Office.',tip:'Pair it with the City Hall lights on the same night.',t:'19:30',x:'Giant belen & Christmas tree'},
+ {h:'Simbang Gabi at the Cathedral',w:'Early morning or evening',p:'Saint Joseph the Worker Cathedral is the city\'s main church — a lovely, quiet way to start or end a day during the novena of Masses.',tip:'Check the parish Facebook page for this year\'s Mass times.',t:'',x:'Simbang Gabi at St. Joseph the Worker Cathedral'},
+ {h:'Tayabo Nature Park',w:'Morning · before check-in',p:'Climb the 100-step stairway to lamp-lit pagodas on the hilltop, with views of the Sierra Madre. Also called Diamond Park.',tip:'Good use of your first morning while waiting for hotel check-in. Wear comfy shoes.',t:'08:30',x:'Tayabo Nature Park — 100 steps to the pagodas'},
+ {h:'Palasapas Falls',w:'Half day',p:'A calm waterfall surrounded by trees in Barangay Manicla, about 7 km from the town center. Locals go to swim and picnic.',tip:'It\'s mostly a summer swimming spot, so December water may be cold. Bring slippers and a towel.',t:'09:00',x:'Palasapas Falls'},
+ {h:'Old PNR station ruins',w:'Quick stop',p:'The concrete ruins of the old railway station on San Roque Street, Abar 1st. The line closed in 1988.',tip:'A pretty, moody photo spot — good for your album.',t:'',x:'Photo stop at the old PNR station ruins'},
+ {h:'Amangpintor Art Museum',w:'1–2 hours',p:'Nueva Ecija\'s first museum of its kind, showing indigenous art painted with natural pigments like fruit sap.',tip:'Message them ahead to confirm they\'re open during the holidays.',t:'',x:'Amangpintor Art Museum'},
+ {h:'Pancit kanin & kakanin',w:'Any meal',p:'Try pancit kanin, the rice-noodle dish you\'ll find at almost every carinderia in town, and Nueva Ecija favorites nilupak and palitaw.',tip:'Buy kakanin as pasalubong for the ride home on the 22nd.',t:'12:00',x:'Eat pancit kanin + buy nilupak & palitaw'}
+];
+const sugEl=document.getElementById('sugs');
+sugEl.innerHTML=SUG.map((g,i)=>`<article class="sg"><div class="when">${g.w}</div><h3>${g.h}</h3><p>${g.p}</p><div class="tip">${g.tip}</div><div class="btns"><button data-i="${i}" data-d="d21">+ Mon 21</button><button data-i="${i}" data-d="d22">+ Tue 22</button></div></article>`).join('');
+sugEl.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-i]');if(!b||b.classList.contains('done'))return;
+  const g=SUG[+b.dataset.i],day=b.dataset.d,p={id:uid(),day,t:g.t,x:g.x,ts:Date.now()};
+  b.classList.add('done');b.textContent='Added ♡';
+  if(db){try{await db.doc('plans/'+p.id).set({day:p.day,t:p.t,x:p.x,ts:p.ts})}catch(err){oops();b.classList.remove('done');b.textContent=day==='d21'?'+ Mon 21':'+ Tue 22'}}
+  else{plans.push(p);keep();drawDays()}
+});
+
+/* budget */
+const CATS=['Food','Transport','Stay','Activities','Pasalubong','Other'],BD={pre:'Before trip',d21:'Mon 21',d22:'Tue 22',d23:'Wed 23'};
+const peso=n=>'₱'+(+n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+let bl=load('trip-budget-v1',{total:0,ex:[]});let btotal=bl.total||0,bex=bl.ex||[];
+const bkeep=()=>{if(!db)save('trip-budget-v1',{total:btotal,ex:bex})};
+const bIn=document.getElementById('btotal');
+const drawBud=()=>{
+  const spent=bex.reduce((a,e)=>a+(+e.a||0),0),left=btotal-spent;
+  document.getElementById('bb').textContent=btotal?peso(btotal):'–';
+  document.getElementById('bs').textContent=peso(spent);
+  const L=document.getElementById('bl');L.textContent=btotal?(left<0?'−'+peso(-left):peso(left)):'–';L.className=left<0?'over':'left';
+  document.getElementById('bbar').style.width=(btotal?Math.min(100,spent/btotal*100):0)+'%';
+  if(document.activeElement!==bIn)bIn.value=btotal||'';
+  const t=new Date(),end=new Date(2026,11,22),start=new Date(2026,11,21);
+  const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const daysLeft=today>end?0:today<start?2:Math.round((end-today)/864e5)+1;
+  document.getElementById('bpd').textContent=!btotal?'Set a budget to see what you have left.':left<0?'You’re over budget — that’s okay, just watch the rest ♡':daysLeft?`About ${peso(left/daysLeft)} a day for ${daysLeft===1?'the last day':'each of your 2 trip days'}.`:'Trip done ♡';
+  const by=CATS.map(c=>[c,bex.filter(e=>e.c===c).reduce((a,e)=>a+(+e.a||0),0)]).filter(x=>x[1]>0),mx=Math.max(1,...by.map(x=>x[1]));
+  document.getElementById('bcats').innerHTML=by.map(([c,v])=>`<div class="cat"><span>${c}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><b>${peso(v)}</b></div>`).join('');
+  const list=[...bex].sort((a,b)=>(b.ts||0)-(a.ts||0));
+  document.getElementById('bexp').innerHTML=list.map(e=>`<li><div>${esc(e.x)}<small>${esc(e.c)} · ${esc(BD[e.d]||'')}</small></div><span class="amt">${peso(e.a)}</span><button class="del" data-id="${esc(e.id)}" aria-label="Remove ${esc(e.x)}">×</button></li>`).join('')||'<li><span style="color:var(--soft)">No expenses yet — add your first one above.</span></li>';
+};
+document.getElementById('bsetf').addEventListener('submit',async e=>{
+  e.preventDefault();const v=Math.max(0,parseFloat(bIn.value)||0);btotal=v;bIn.blur();drawBud();
+  if(db){try{await db.doc('settings/budget').set({total:v})}catch(err){oops()}}else bkeep();
+});
+{const t=new Date();if(t.getFullYear()===2026&&t.getMonth()===11){const k={21:'d21',22:'d22',23:'d23'}[t.getDate()];if(k)document.getElementById('bd').value=k}}
+document.getElementById('baddf').addEventListener('submit',async e=>{
+  e.preventDefault();const xi=document.getElementById('bx'),ai=document.getElementById('ba');
+  const x=xi.value.trim(),a=Math.round((parseFloat(ai.value)||0)*100)/100;if(!x||!a){(x?ai:xi).focus();return}
+  const ex={id:uid(),x,a,c:document.getElementById('bc').value,d:document.getElementById('bd').value,ts:Date.now()};
+  xi.value='';ai.value='';xi.focus();
+  if(db){try{await db.doc('budget/'+ex.id).set({x:ex.x,a:ex.a,c:ex.c,d:ex.d,ts:ex.ts})}catch(err){oops();xi.value=x;ai.value=a}}
+  else{bex.push(ex);bkeep();drawBud()}
+});
+document.getElementById('bexp').addEventListener('click',async e=>{
+  const b=e.target.closest('.del');if(!b)return;const id=b.dataset.id;
+  if(db){try{await db.doc('budget/'+id).delete()}catch(err){oops()}}else{bex=bex.filter(x=>x.id!==id);bkeep();drawBud()}
+});
+drawBud();
+
+/* hotlines */
+const HL=[
+ {w:'Police — San Jose City (PNP)',n:['(044) 604-7954','0998-598-5421']},
+ {w:'Rescue — CDRRMO / MDRRMO',n:['0915-168-9878'],s:'City rescue hotline'},
+ {w:'Fire — BFP San Jose',n:['(044) 940-5258','0925-453-0777']},
+ {w:'Ospital ng Lungsod ng San Jose',n:['(044) 456-6671'],s:'City hospital, A.O. Pascual St.'},
+ {w:'San Jose City General Hospital',n:['(044) 511-3087'],s:'Maharlika Hi-way, Brgy. Malasin · verify number'},
+ {w:'City Hall / Mayor’s office',n:['(044) 940-1404'],s:'Also listed as an emergency line'},
+ {w:'Power outage — SAJELCO',n:['(044) 940-5818']},
+ {w:'Gov’t complaints & concerns',n:['8888'],s:'National hotline'}
+];
+const tel=n=>n.replace(/[^0-9+]/g,'');
+const num=n=>`<span class="num"><a href="tel:${tel(n)}">${n}</a><button class="cp" data-c="${tel(n)}">Copy</button></span>`;
+document.getElementById('hl').innerHTML=`<div class="hc big"><b class="n">911</b><div><div class="who">National emergency hotline</div><small>Police, fire, ambulance — anywhere in the Philippines, free from any phone</small></div><span class="num"><a href="tel:911" style="color:#fff">Call 911</a></span></div>`+HL.map(h=>`<div class="hc"><span class="who">${h.w}</span>${h.s?`<small>${h.s}</small>`:''}<div class="nums">${h.n.map(num).join('')}</div></div>`).join('');
+document.getElementById('hl').addEventListener('click',async e=>{
+  const b=e.target.closest('.cp');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied ♡'}catch(err){b.textContent='Select & copy'}
+  setTimeout(()=>b.textContent='Copy',1600);
+});
+const CF=['c1n','c1p','c2n','c2p','ch','cb'];
+let contacts=load('trip-contacts-v1',{});
+const fillC=()=>{for(const k of CF){const el=document.getElementById(k);if(document.activeElement!==el)el.value=contacts[k]||''}};
+fillC();
+document.getElementById('csave').addEventListener('click',async()=>{
+  const v={};for(const k of CF)v[k]=document.getElementById(k).value.trim().slice(0,80);contacts=v;
+  const st=document.getElementById('cst');
+  if(db){try{await db.doc('settings/contacts').set(v);st.textContent='Saved ♡'}catch(err){st.textContent='Couldn’t save — try again.'}}
+  else{save('trip-contacts-v1',v);st.textContent='Saved on this device ♡'}
+  setTimeout(()=>st.textContent='',2500);
+});
+
+/* before I go */
+const PDEF=['Charge phone & powerbank','Screenshot both bus QR codes','Message hotel about early check-in or bag drop','Book a ride to Caloocan Terminal','Set two alarms','Download songs & maps offline','Withdraw cash (small bills & coins)','Tell someone my trip details'];
+let prep=load('trip-prep-v1',null)||PDEF.map((n,i)=>({id:'q'+String(i+1).padStart(2,'0'),n,c:false,o:i+1}));
+const prepEl=document.getElementById('prep');
+const drawPrep=()=>{
+  const list=[...prep].sort((a,b)=>(a.o||0)-(b.o||0));
+  prepEl.innerHTML=list.map(p=>`<label><input type="checkbox" data-id="${esc(p.id)}" ${p.c?'checked':''}><span>${esc(p.n)}</span><button class="del" type="button" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.n)}">×</button></label>`).join('');
+  const done=prep.filter(p=>p.c).length;
+  document.getElementById('prc').textContent=done+'/'+prep.length;
+  document.getElementById('prb').style.width=(prep.length?done/prep.length*100:0)+'%';
+};
+const pkeep=()=>{if(!db)save('trip-prep-v1',prep)};
+prepEl.addEventListener('change',async e=>{const id=e.target.dataset.id,c=e.target.checked,it=prep.find(p=>p.id===id);if(!it)return;it.c=c;drawPrep();if(db){try{await db.doc('prep/'+id).update({c})}catch(err){oops()}}else pkeep()});
+prepEl.addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;e.preventDefault();const id=b.dataset.id;if(db){try{await db.doc('prep/'+id).delete()}catch(err){oops()}}else{prep=prep.filter(p=>p.id!==id);pkeep();drawPrep()}});
+document.getElementById('pradd').addEventListener('submit',async e=>{e.preventDefault();const inp=document.getElementById('prnew'),n=inp.value.trim();if(!n)return;const p={id:uid(),n,c:false,o:Date.now()};inp.value='';if(db){try{await db.doc('prep/'+p.id).set({n,c:false,o:p.o})}catch(err){oops();inp.value=n}}else{prep.push(p);pkeep();drawPrep()}});
+drawPrep();
+
+/* journal */
+const MOOD=['','Meh','Okay','Good','So happy','Best day ever'];
+let jour=load('trip-journal-v1',{});
+const jg=document.getElementById('jgrid');
+jg.innerHTML=DAYS.map(d=>`<div class="jd" data-d="${d.id}"><h3>${d.name}</h3><div class="hearts" role="group" aria-label="How was ${d.name}?">${[1,2,3,4,5].map(i=>`<button type="button" data-m="${i}" aria-label="${i} of 5 — ${MOOD[i]}">♥</button>`).join('')}<span></span></div><textarea id="jt-${d.id}" placeholder="What happened today? What made you smile?" aria-label="Journal for ${d.name}"></textarea><div class="js" id="js-${d.id}"></div></div>`).join('');
+const drawJour=()=>{for(const d of DAYS){const j=jour[d.id]||{},box=jg.querySelector(`[data-d="${d.id}"]`);
+  box.querySelectorAll('.hearts button').forEach(b=>b.classList.toggle('on',+b.dataset.m<=(j.m||0)));
+  box.querySelector('.hearts span').textContent=MOOD[j.m||0]||'';
+  const ta=document.getElementById('jt-'+d.id);if(document.activeElement!==ta)ta.value=j.x||'';}};
+const saveJ=async id=>{const st=document.getElementById('js-'+id);const v={m:(jour[id]||{}).m||0,x:(jour[id]||{}).x||''};
+  if(db){try{await db.doc('journal/'+id).set(v);st.textContent='Saved ♡'}catch(e){st.textContent='Couldn’t save — try again.'}}else{save('trip-journal-v1',jour);st.textContent='Saved on this device'}};
+jg.addEventListener('click',e=>{const b=e.target.closest('.hearts button');if(!b)return;const id=b.closest('.jd').dataset.d;jour[id]={...(jour[id]||{}),m:+b.dataset.m};drawJour();saveJ(id)});
+const jT={};
+jg.addEventListener('input',e=>{const ta=e.target.closest('textarea');if(!ta)return;const id=ta.closest('.jd').dataset.d;jour[id]={...(jour[id]||{}),x:ta.value.slice(0,5000)};document.getElementById('js-'+id).textContent='Writing…';clearTimeout(jT[id]);jT[id]=setTimeout(()=>saveJ(id),900)});
+drawJour();
+
+/* on the bus */
+const BUS=[
+ ['Sleep first','Wear your jacket, hug your neck pillow, and set an alarm on your phone so you’re awake before San Jose.'],
+ ['Catch the sunrise','If you’re awake around 6 AM, look out the right side of the bus going north for the sky turning pink.'],
+ ['Golden hour going home','On the 3 PM trip back, the right side faces west, so you may catch the late-afternoon light on the fields.'],
+ ['Watch something downloaded','Save a few episodes or a movie offline the night before — signal can drop on the road.'],
+ ['Write in your journal','Open the Travel journal here and jot down how you feel starting the trip, then how it ended on the ride home.'],
+ ['Curate your photo dump','On the way home, pick your favorite shots and add captions in My photos while it’s all fresh.'],
+ ['Read a few chapters','An e-book or a downloaded long read is easy on a dark, quiet early bus.'],
+ ['Plan your Lake Isabel outfit','Decide what you’ll wear and what to bring for 4 PM so you can rest after check-in.'],
+ ['Do a mini self-care moment','Lip balm, hand cream, a face mist — small things that make a long ride feel cozy.'],
+ ['Keep your things close','Bag on your lap or by your feet, phone and wallet zipped in — especially if you doze off.']
+];
+document.getElementById('bitems').innerHTML=BUS.map(([h,p])=>`<div class="bi"><h3>${h}</h3><p>${p}</p></div>`).join('');
+const IDEAS=['Text a friend a sunrise photo','Write 3 things you’re excited for','Stretch your neck and shoulders','Rate today in your journal','Pick a song for the trip','Delete 20 blurry photos','Drink some water','Close your eyes for 20 minutes','Plan dinner after Lake Isabel','Check your budget so far','Write one thing you’re proud of this year','Look out the window and count carabaos'];
+let lastI=-1;
+document.getElementById('bbtn').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*IDEAS.length)}while(i===lastI);lastI=i;document.getElementById('bidea').textContent=IDEAS[i]+' ♡'});
+
+/* outfits */
+const OF=[
+ {id:'o1',h:'Bus ride',w:'Mon 21 · 3:00 AM',t:['Soft, stretchy pants or a comfy skirt','Cardigan or hoodie for the cold aircon','Slip-on shoes and socks','Hair in a low bun or ribbon braid for sleeping']},
+ {id:'o2',h:'Morning explore',w:'Mon 21 · morning',t:['Something you can climb 100 steps in','Comfy flats or sneakers','Light top + your layer from the bus','Cap or clip for your hair']},
+ {id:'o3',h:'Lake Isabel & Christmas lights',w:'Mon 21 · 4:00 PM onward',t:['Your main outfit — the cute one ♡','Pink, white or cream for photos','A light layer for when it gets cooler after sunset','Ribbon, pearls or a small bag to finish']},
+ {id:'o4',h:'Going home',w:'Tue 22 · 3:00 PM',t:['Comfy again — long ride ahead','Reuse your bus cardigan','Leave space in your bag for pasalubong','Easy shoes for the terminal']}
+];
+let outf=load('trip-outfits-v1',{}),oAssets=null;
+const og=document.getElementById('ogrid');
+og.innerHTML=OF.map(o=>`<div class="oc" data-o="${o.id}"><div class="when">${o.w}</div><h3>${o.h}</h3><ul>${o.t.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ph2" id="op-${o.id}">No outfit photo yet</div><textarea id="ot-${o.id}" placeholder="My outfit: e.g. pink cardigan, white tee, jeans, ribbon" aria-label="My outfit for ${o.h}"></textarea><div class="acts"><button type="button" class="rd" data-a="ready">Laid out</button><button type="button" data-a="pack">Add to packing</button><label class="upl" hidden>Outfit photo<input type="file" accept="image/*" data-a="photo"></label></div><div class="st" id="os-${o.id}"></div></div>`).join('');
+const drawOut=()=>{for(const o of OF){const v=outf[o.id]||{},box=og.querySelector(`[data-o="${o.id}"]`);
+  box.classList.toggle('ready',!!v.r);const rb=box.querySelector('.rd');rb.classList.toggle('on',!!v.r);rb.textContent=v.r?'Laid out ♡':'Laid out';
+  const ta=document.getElementById('ot-'+o.id);if(document.activeElement!==ta)ta.value=v.x||'';
+  const ph=document.getElementById('op-'+o.id);
+  if(v.a){if(ph.dataset.a!==v.a){ph.dataset.a=v.a;ph.innerHTML='';const im=document.createElement('img');im.src='/_blob/'+encodeURIComponent(v.a);im.alt='My '+o.h+' outfit';ph.appendChild(im)}}
+  else{ph.dataset.a='';ph.textContent='No outfit photo yet'}}};
+const saveO=async(id,msg)=>{const st=document.getElementById('os-'+id),v=outf[id]||{};
+  if(db){try{await db.doc('outfits/'+id).set({x:v.x||'',r:!!v.r,a:v.a||''});st.textContent=msg||'Saved ♡'}catch(e){st.textContent='Couldn’t save — try again.'}}else{save('trip-outfits-v1',outf);st.textContent=msg||'Saved on this device'}};
+const oT={};
+og.addEventListener('input',e=>{const ta=e.target.closest('textarea');if(!ta)return;const id=ta.closest('.oc').dataset.o;outf[id]={...(outf[id]||{}),x:ta.value.slice(0,1000)};document.getElementById('os-'+id).textContent='Writing…';clearTimeout(oT[id]);oT[id]=setTimeout(()=>saveO(id),900)});
+og.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.oc').dataset.o,v=outf[id]||{};
+  if(b.dataset.a==='ready'){outf[id]={...v,r:!v.r};drawOut();saveO(id)}
+  if(b.dataset.a==='pack'){const x=(document.getElementById('ot-'+id).value||'').trim();const st=document.getElementById('os-'+id);if(!x){st.textContent='Write your outfit first ♡';return}
+    const o=OF.find(y=>y.id===id),n=(o.h+' outfit: '+x).slice(0,200),it={id:uid(),n,c:false,o:Date.now()};
+    if(db){try{await db.doc('pack/'+it.id).set({n,c:false,o:it.o});st.textContent='Added to packing ♡'}catch(err){oops()}}else{pack.push(it);keep();drawPack();st.textContent='Added to packing ♡'}}});
+og.addEventListener('change',async e=>{const f=e.target.closest('input[type=file]');if(!f||!f.files[0]||!oAssets)return;const id=f.closest('.oc').dataset.o,file=f.files[0];f.value='';
+  const st=document.getElementById('os-'+id);st.textContent='Uploading photo…';
+  try{const r=await oAssets.upload(file);const old=(outf[id]||{}).a;outf[id]={...(outf[id]||{}),a:r.id};drawOut();await saveO(id,'Photo saved ♡');if(old){try{await oAssets.delete(old)}catch(err){}}}catch(err){st.textContent=(err&&err.message)||'Couldn’t upload that photo.'}});
+drawOut();
+
+const itemsEl=document.getElementById('items');
+const drawPack=()=>{
+  const list=[...pack].sort((a,b)=>(a.o||0)-(b.o||0));
+  itemsEl.innerHTML=list.map(p=>`<label><input type="checkbox" data-id="${esc(p.id)}" ${p.c?'checked':''}><span>${esc(p.n)}</span><button class="del" type="button" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.n)}">×</button></label>`).join('');
+  const done=pack.filter(p=>p.c).length;
+  document.getElementById('pc').textContent=done+'/'+pack.length;
+  document.getElementById('pb').style.width=(pack.length?done/pack.length*100:0)+'%';
+};
+itemsEl.addEventListener('change',async e=>{
+  const id=e.target.dataset.id,c=e.target.checked,it=pack.find(p=>p.id===id);if(!it)return;
+  it.c=c;drawPack();
+  if(db){try{await db.doc('pack/'+id).update({c})}catch(err){oops()}}else keep();
+});
+itemsEl.addEventListener('click',async e=>{
+  const b=e.target.closest('.del');if(!b)return;e.preventDefault();const id=b.dataset.id;
+  if(db){try{await db.doc('pack/'+id).delete()}catch(err){oops()}}
+  else{pack=pack.filter(p=>p.id!==id);keep();drawPack()}
+});
+document.getElementById('pkadd').addEventListener('submit',async e=>{
+  e.preventDefault();const inp=document.getElementById('pknew');const n=inp.value.trim();if(!n)return;
+  const p={id:uid(),n,c:false,o:Date.now()};inp.value='';
+  if(db){try{await db.doc('pack/'+p.id).set({n:p.n,c:false,o:p.o})}catch(err){oops();inp.value=n}}
+  else{pack.push(p);keep();drawPack()}
+});
+drawPack();
+
+(async()=>{
+  let d=null;try{d=await window.claude?.use?.('db')}catch(e){}
+  if(!d){syncEl.textContent='Saved on this device only.';return}
+  db=d;syncEl.textContent='Syncing…';
+  let fresh={plans:false,pack:false},migrated=false;
+  let migDone=false;try{migDone=localStorage.getItem('trip-migrated-v1')==='1'}catch(e){migDone=true}
+  const migrate=async()=>{
+    if(migrated||migDone||!fresh.plans||!fresh.pack)return;migrated=true;
+    try{
+      const lp=load('trip-plans-v2',null)||Object.entries(v1p).flatMap(([day,a])=>a.map((p,i)=>({day,t:p.t||'',x:p.x,ts:Date.now()+i})));
+      for(const p of lp)if(!plans.some(q=>q.day===p.day&&q.x===p.x&&q.t===p.t))await db.doc('plans/'+uid()).set({day:p.day,t:p.t||'',x:p.x,ts:p.ts||Date.now()});
+      const lk=load('trip-pack-v2',null)||v1k;
+      if(lk&&pack.length){
+        for(const [i,p] of lk.entries()){const m=pack.find(q=>q.n===p.n);
+          if(m){if(!!p.c!==!!m.c)await db.doc('pack/'+m.id).update({c:!!p.c})}
+          else await db.doc('pack/'+uid()).set({n:p.n,c:!!p.c,o:Date.now()+i});}
+      }
+      try{localStorage.setItem('trip-migrated-v1','1')}catch(e){}
+    }catch(e){}
+  };
+  db.collection('budget').onSnapshot(snap=>{bex=snap.docs.map(x=>({id:x.id,...x.data()})).filter(e=>e.x);drawBud()},()=>{});
+  db.collection('settings').onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==='budget');if(d){btotal=+d.data().total||0;drawBud()}const c=snap.docs.find(x=>x.id==='contacts');if(c){contacts={...c.data()};fillC()}const lv=snap.docs.find(x=>x.id==='leave');if(lv){const v=lv.data();LV.forEach(k=>{const el=document.getElementById(k);if(v[k]!=null&&document.activeElement!==el)el.value=v[k]});drawLeave()}},()=>{});
+  try{oAssets=await window.claude.use('assets')}catch(e){oAssets=null}
+  if(oAssets)og.querySelectorAll('.upl').forEach(l=>l.hidden=false);
+  db.collection('outfits').onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{o[x.id]={...x.data()}});for(const f of OF){const ta=document.getElementById('ot-'+f.id);if(document.activeElement===ta&&outf[f.id])o[f.id]={...(o[f.id]||{}),x:outf[f.id].x}}outf=o;drawOut()},()=>{});
+  db.collection('prep').onSnapshot(snap=>{prep=snap.docs.map(x=>({id:x.id,...x.data()})).filter(p=>p.n);drawPrep()},()=>{});
+  db.collection('journal').onSnapshot(snap=>{const o={};snap.docs.forEach(x=>{o[x.id]={...x.data()}});for(const d of DAYS){const ta=document.getElementById('jt-'+d.id);if(document.activeElement===ta&&jour[d.id])o[d.id]={...(o[d.id]||{}),x:jour[d.id].x}}jour=o;drawJour()},()=>{});
+  db.collection('plans').onSnapshot(snap=>{
+    plans=snap.docs.map(x=>({id:x.id,...x.data()})).filter(p=>p.x);drawDays();
+    if(!snap.metadata?.fromCache){fresh.plans=true;syncEl.textContent='Saved online — same on your phone and laptop ♡';migrate()}
+  },()=>{syncEl.textContent='Couldn’t load your saved plans — try refreshing.'});
+  db.collection('pack').onSnapshot(snap=>{
+    pack=snap.docs.map(x=>({id:x.id,...x.data()})).filter(p=>p.n);drawPack();
+    if(!snap.metadata?.fromCache){fresh.pack=true;migrate()}
+  },()=>{syncEl.textContent='Couldn’t load your packing list — try refreshing.'});
+})();
+}
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DN={d21:'Mon 21 Dec',d22:'Tue 22 Dec',d23:'Wed 23 Dec'};
+const gal=document.getElementById('gal'),chips=document.getElementById('chips'),st=document.getElementById('phst');
+const lb=document.getElementById('lb'),lbm=document.getElementById('lbm'),cap=document.getElementById('lbcap'),del=document.getElementById('lbdel');
+let photos=[],filt='all',db=null,assets=null,dls=null,cur=null,armed=false;
+const src=p=>'/_blob/'+encodeURIComponent(p.a);
+const isVid=p=>(p.type||'').startsWith('video');
+const drawChips=()=>{
+  const n=k=>photos.filter(p=>k==='all'||p.day===k).length;
+  chips.innerHTML=[['all','All'],['d21','Mon 21'],['d22','Tue 22'],['d23','Wed 23']].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${filt===k}">${l} · ${n(k)}</button>`).join('');
+};
+const tile=p=>`<button data-id="${esc(p.id)}" aria-label="${esc(p.cap||'Open photo')}">${isVid(p)?`<video src="${src(p)}" muted preload="metadata"></video><span class="vb">▶ video</span>`:`<img src="${src(p)}" alt="${esc(p.cap||'Trip photo')}" loading="lazy">`}</button>`;
+const draw=()=>{
+  drawChips();
+  const list=photos.filter(p=>filt==='all'||p.day===filt);
+  if(!list.length){gal.innerHTML=`<div class="empty"><b>No photos yet</b>${assets?'Pick a day and tap “Add photos & videos” to start your little album ♡':'Photos you add will show up here.'}</div>`;return}
+  const days=filt==='all'?['d21','d22','d23']:[filt];
+  gal.innerHTML=days.map(d=>{const ps=list.filter(p=>p.day===d);return ps.length?`<div class="dayhd">${DN[d]}</div><div class="grid">${ps.map(tile).join('')}</div>`:''}).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.k;draw()});
+gal.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;open(b.dataset.id)});
+const open=id=>{
+  cur=photos.find(p=>p.id===id);if(!cur)return;
+  lbm.innerHTML=isVid(cur)?`<video src="${src(cur)}" controls playsinline></video>`:`<img src="${src(cur)}" alt="${esc(cur.cap||'Trip photo')}">`;
+  cap.value=cur.cap||'';armed=false;del.textContent='Delete';
+  const ed=!!assets;cap.disabled=!ed;document.getElementById('lbsave').hidden=!ed;del.hidden=!ed;
+  document.getElementById('lbdl').hidden=!dls;document.getElementById('lbdl').textContent='Download';
+  lb.classList.add('on');document.getElementById('lbx').focus();
+};
+const close=()=>{lb.classList.remove('on');lbm.innerHTML='';cur=null};
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+document.getElementById('lbsave').addEventListener('click',async()=>{
+  if(!cur||!db)return;
+  try{await db.doc('photos/'+cur.id).update({cap:cap.value.trim()});close()}catch(e){st.textContent='Couldn’t save the caption — try again.'}
+});
+del.addEventListener('click',async()=>{
+  if(!cur||!db||!assets)return;
+  if(!armed){armed=true;del.textContent='Tap again to delete';return}
+  const p=cur;close();
+  try{await db.doc('photos/'+p.id).delete();try{await assets.delete(p.a)}catch(e){}}catch(e){st.textContent='Couldn’t delete that one — try again.'}
+});
+const EXT={'image/jpeg':'jpg','image/jpg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/tiff':'tif','video/mp4':'mp4','video/webm':'webm'};
+document.getElementById('lbdl').addEventListener('click',async()=>{
+  if(!cur||!dls)return;const b=document.getElementById('lbdl'),p=cur;
+  try{
+    b.textContent='Preparing…';
+    const res=await fetch(src(p));const blob=await res.blob();
+    const ext=EXT[(p.type||blob.type||'').toLowerCase()]||(isVid(p)?'mp4':'jpg');
+    const n=photos.filter(x=>x.day===p.day).indexOf(p)+1;
+    const name=('My little escape '+DN[p.day]+' '+(p.cap?p.cap.slice(0,40):'photo '+n)).replace(/[^a-zA-Z0-9 _.-]/g,'').trim()+'.'+ext;
+    await dls.save({filename:name,data:blob});b.textContent='Saved ♡';
+  }catch(e){
+    const c=e&&e.code;
+    b.textContent=c==='declined'?'Download':c==='rate_limited'?'Wait a sec, then try again':c==='host_unavailable'?'Open in a browser to download':'Couldn’t download';
+  }
+});
+/* default upload day = today if it's a trip day */
+{const t=new Date(),k=t.getFullYear()===2026&&t.getMonth()===11?{21:'d21',22:'d22',23:'d23'}[t.getDate()]:null;if(k)document.getElementById('upday').value=k}
+document.getElementById('upf').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length||!db||!assets)return;
+  const day=document.getElementById('upday').value;let ok=0;
+  for(const [i,f] of files.entries()){
+    st.textContent=`Uploading ${i+1} of ${files.length}…`;
+    try{
+      const r=await assets.upload(f);
+      const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+i).replace(/[^a-zA-Z0-9-]/g,'');
+      await db.doc('photos/'+id).set({a:r.id,day,cap:'',type:r.contentType||f.type||'',ts:Date.now()});ok++;
+    }catch(err){st.textContent=(err&&err.message)||'One file couldn’t upload.'}
+  }
+  st.textContent=ok?`Added ${ok} ♡`:st.textContent;filt=day;draw();
+});
+drawChips();
+(async()=>{
+  const timer=setTimeout(()=>{if(!db)gal.innerHTML='<div class="empty"><b>Photos aren’t available here</b>Open this page on claude.ai while signed in to see and add photos.</div>'},10000);
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);gal.innerHTML='<div class="empty"><b>Photos aren’t available here</b>Open this page on claude.ai while signed in to see and add photos.</div>';return}
+  try{assets=await window.claude.use('assets')}catch(e){assets=null}
+  if(assets)document.getElementById('up').hidden=false;
+  try{dls=await window.claude.use('downloads')}catch(e){dls=null}
+  db.collection('photos').onSnapshot(snap=>{
+    clearTimeout(timer);
+    photos=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.a).sort((a,b)=>(a.ts||0)-(b.ts||0));
+    draw();
+  },err=>{clearTimeout(timer);gal.innerHTML='<div class="empty"><b>Couldn’t load photos</b>Try refreshing the page.</div>'});
+})();
+}
+</script>
+</body>
+</html>
