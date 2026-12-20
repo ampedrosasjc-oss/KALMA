@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My little escape</title>
-<meta name="claude:search" content="A pink, coquette-style personal trip planner for a short solo bus trip with a one-night hotel stay and a lake visit. It shows a countdown to departure, the outbound and return bus tickets with their QR vouchers, the hotel booking, a day-by-day plan you can add to, suggestions of things to do that add to your plans in one tap, ideas for the bus ride with a random idea button, outfit prep cards for each part of the trip with outfit photos, a budget tracker that totals expenses by category and shows what is left, emergency hotlines with your own saved contacts, an up-next reminder and leave-by planner, a before-you-go to-do list, a daily travel journal with mood hearts, a packing checklist that ticks off, and a photo album sorted by day where you upload, caption and download pictures and videos. Soft blush pink with ribbon bows, like a pretty travel journal or planner page.">
+<meta name="claude:search" content="A pink, coquette-style personal trip planner for a short solo bus trip with a one-night hotel stay and a lake visit. It shows a countdown to departure, the outbound and return bus tickets with their QR vouchers, the hotel booking, a day-by-day plan you can add to, suggestions of things to do that add to your plans in one tap, ideas for the bus ride with a random idea button, bus games (memory match, word scramble, catch the falling bows, window bingo), outfit prep cards for each part of the trip with outfit photos, a budget tracker that totals expenses by category and shows what is left, emergency hotlines with your own saved contacts, an up-next reminder and leave-by planner, a before-you-go to-do list, a daily travel journal with mood hearts, a packing checklist that ticks off, and a photo album sorted by day where you upload, caption and download pictures and videos. Soft blush pink with ribbon bows, like a pretty travel journal or planner page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -83,7 +83,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 @media(min-width:900px){.nav{position:sticky;top:0}}
 </style>
 <nav class="nav" aria-label="Sections"><div class="scroll">
-<a href="#tickets">Tickets</a><a href="#sos">Hotlines</a><a href="#plans">Plans</a><a href="#todo">Ideas</a><a href="#bus">Bus</a><a href="#outfits">Outfits</a><a href="#budget">Budget</a><a href="#pack">Pack</a><a href="#journal">Journal</a><a href="#photos">Photos</a>
+<a href="#tickets">Tickets</a><a href="#sos">Hotlines</a><a href="#plans">Plans</a><a href="#todo">Ideas</a><a href="#bus">Bus</a><a href="#games">Games</a><a href="#outfits">Outfits</a><a href="#budget">Budget</a><a href="#pack">Pack</a><a href="#journal">Journal</a><a href="#photos">Photos</a>
 </div></nav>
 
 <style>
@@ -281,6 +281,71 @@ details img{max-width:100%;border-radius:14px;margin-top:8px;display:block}
     <p class="note" style="color:#fff;opacity:.85">Sun directions are general: going north to San Jose, east is on the bus's right side; coming home south, west is on the right.</p>
   </div>
 </section>
+<style>
+.bg2 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.bg2 .tabs button{border:2px solid var(--rose);background:none;color:var(--rose);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;cursor:pointer}
+.bg2 .tabs button[aria-selected=true]{background:var(--rose);color:#fff}
+.gpanel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.gtop h3{font-size:24px;font-style:italic;font-weight:500}
+.gtop .sc{font-weight:800;color:var(--rose)}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px}
+.mem button{aspect-ratio:1;border:0;border-radius:16px;background:var(--rose);cursor:pointer;padding:8px;display:grid;place-items:center;line-height:0;min-height:0;width:100%}.mem{grid-auto-rows:auto;align-items:start}
+.mem button svg{display:block;width:80%;height:80%;opacity:0;transition:opacity .15s}
+.mem button.up,.mem button.ok{background:var(--blush)}
+.mem button.up svg,.mem button.ok svg{opacity:1}
+.mem button.ok{outline:3px solid var(--rose)}
+.scr .letters{font:700 clamp(30px,8vw,44px)/1.1 "Playfair Display",serif;letter-spacing:.15em;color:var(--rose);margin:8px 0;overflow-wrap:anywhere}
+.scr .hint{color:var(--soft);font-weight:700;margin-bottom:10px}
+.scr form{display:flex;gap:8px;flex-wrap:wrap}
+.scr input{flex:1 1 180px;font:inherit;font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 12px;min-height:44px;text-transform:uppercase}
+.scr .fb{min-height:24px;font-weight:800;margin-top:10px}
+.gbtn2{border:2px solid var(--rose);background:none;color:var(--rose);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;cursor:pointer}
+.catch{position:relative;height:360px;border-radius:18px;background:linear-gradient(var(--blush),var(--bg));overflow:hidden;user-select:none;touch-action:manipulation}
+.catch .it{position:absolute;top:-50px;width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer}
+.catch .it svg{width:100%;height:100%}
+.catch .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:color-mix(in srgb,var(--bg) 85%,transparent)}
+.catch .ov b{font:italic 500 26px/1.15 "Playfair Display",serif}
+.wb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wb button{aspect-ratio:1.2;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;font-weight:800;font-size:14px;line-height:1.2;padding:6px;cursor:pointer}
+.wb button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+@media(max-width:600px){.mem{gap:6px}}
+</style>
+<section class="band bg2" id="games">
+  <div class="wrap">
+    <h2>Bus games</h2>
+    <p class="lead" style="color:var(--soft);margin:-6px 0 16px;max-width:60ch">For when you're awake, bored and the scenery is just palay. Open this page before the bus leaves and keep the tab open — signal can drop on the road.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="mem">Memory match</button>
+      <button role="tab" aria-selected="false" data-t="scr">Word scramble</button>
+      <button role="tab" aria-selected="false" data-t="cat">Catch the bows</button>
+      <button role="tab" aria-selected="false" data-t="win">Window bingo</button>
+    </div>
+    <div class="gpanel" id="t-mem">
+      <div class="gtop"><h3>Memory match</h3><span class="sc">Moves <span id="mm">0</span> · Best <span id="mb">–</span></span></div>
+      <div class="mem" id="mem"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="gbtn2" id="mnew">New game</button><span id="mmsg" style="font-weight:800;color:var(--rose)"></span></div>
+    </div>
+    <div class="gpanel scr" id="t-scr" hidden>
+      <div class="gtop"><h3>Word scramble</h3><span class="sc">Score <span id="ss">0</span> · Streak <span id="sk">0</span></span></div>
+      <div class="letters" id="sl"></div>
+      <div class="hint" id="sh"></div>
+      <form id="sf"><input id="si" autocomplete="off" autocapitalize="characters" placeholder="Your answer" aria-label="Your answer"><button class="pill">Check</button><button type="button" class="gbtn2" id="sskip">Skip</button></form>
+      <div class="fb" id="sfb"></div>
+    </div>
+    <div class="gpanel" id="t-cat" hidden>
+      <div class="gtop"><h3>Catch the bows</h3><span class="sc">Score <span id="cs">0</span> · <span id="ct">30</span>s · Best <span id="cb">0</span></span></div>
+      <div class="catch" id="cf"><div class="ov" id="co"><b>Tap the falling bows and hearts.</b><span>Avoid the alarm clocks — they mean you overslept! 30 seconds.</span><button class="pill" id="cgo">Start</button></div></div>
+    </div>
+    <div class="gpanel" id="t-win" hidden>
+      <div class="gtop"><h3>Window bingo</h3><span class="sc"><span id="wn">0</span>/12 spotted</span></div>
+      <p style="margin:0 0 10px;color:var(--soft)">Look out the window. Tap what you see.</p>
+      <div class="wb" id="wb"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="gbtn2" id="wreset">Reset for the ride home</button><span id="wmsg" style="font-weight:800;color:var(--rose)"></span></div>
+    </div>
+  </div>
+</section>
+
 
 <style>
 .of .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
@@ -963,6 +1028,61 @@ drawChips();
     draw();
   },err=>{clearTimeout(timer);gal.innerHTML='<div class="empty"><b>Couldn’t load photos</b>Try refreshing the page.</div>'});
 })();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+document.querySelectorAll('.bg2 .tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.bg2 .tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['mem','scr','cat','win'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)}));
+/* memory match */
+const IC={bow:'<path d="M50 50 C30 25 10 30 12 50 C10 70 30 75 50 50Z M50 50 C70 25 90 30 88 50 C90 70 70 75 50 50Z" fill="#e2557f"/><circle cx="50" cy="50" r="9" fill="#b83a62"/>',
+ heart:'<path d="M50 84 C18 62 12 40 26 28 C36 20 48 26 50 36 C52 26 64 20 74 28 C88 40 82 62 50 84Z" fill="#e2557f"/>',
+ bus:'<rect x="16" y="24" width="68" height="46" rx="10" fill="#e2557f"/><rect x="24" y="32" width="24" height="16" rx="3" fill="#fff"/><rect x="52" y="32" width="24" height="16" rx="3" fill="#fff"/><circle cx="32" cy="72" r="7" fill="#5a1630"/><circle cx="68" cy="72" r="7" fill="#5a1630"/>',
+ ticket:'<path d="M14 32 h72 v12 a6 6 0 0 0 0 12 v12 h-72 v-12 a6 6 0 0 0 0 -12Z" fill="#f4b3c6"/><path d="M60 34 v32" stroke="#e2557f" stroke-width="3" stroke-dasharray="4 4"/><text x="34" y="55" font-size="13" font-weight="800" fill="#5a1630" text-anchor="middle">GO</text>',
+ lake:'<ellipse cx="50" cy="62" rx="36" ry="16" fill="#7cc3e0"/><path d="M26 60 q6 -4 12 0 M54 66 q6 -4 12 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 48 L34 26 L46 48Z" fill="#6fae7a"/>',
+ sun:'<circle cx="50" cy="56" r="16" fill="#f6b04a"/><g stroke="#f6b04a" stroke-width="5" stroke-linecap="round"><path d="M50 24v8M24 56h8M68 56h8M31 37l6 6M69 37l-6 6"/></g><path d="M14 74 h72" stroke="#e2557f" stroke-width="5" stroke-linecap="round"/>',
+ cam:'<rect x="16" y="32" width="68" height="44" rx="10" fill="#e2557f"/><rect x="36" y="24" width="20" height="10" rx="3" fill="#e2557f"/><circle cx="50" cy="54" r="13" fill="#fff"/><circle cx="50" cy="54" r="7" fill="#5a1630"/>',
+ flower:'<g fill="#f4b3c6"><circle cx="50" cy="32" r="12"/><circle cx="68" cy="50" r="12"/><circle cx="50" cy="68" r="12"/><circle cx="32" cy="50" r="12"/></g><circle cx="50" cy="50" r="9" fill="#f6b04a"/>'};
+const svgI=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${IC[k]}</svg>`;
+let deck=[],open=[],moves=0,lock=false,matched=0;
+const newMem=()=>{const ks=Object.keys(IC);deck=[...ks,...ks].map(k=>({k,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.k);open=[];moves=0;matched=0;lock=false;$('mm').textContent=0;$('mmsg').textContent='';
+  $('mem').innerHTML=deck.map((k,i)=>`<button data-i="${i}" aria-label="Card ${i+1}">${svgI(k)}</button>`).join('');const b=ld('lp-mem',0);$('mb').textContent=b||'–'};
+$('mem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lock||b.classList.contains('up')||b.classList.contains('ok'))return;b.classList.add('up');b.setAttribute('aria-label',deck[+b.dataset.i]);open.push(b);
+  if(open.length===2){moves++;$('mm').textContent=moves;const[a,c]=open;if(deck[+a.dataset.i]===deck[+c.dataset.i]){a.classList.add('ok');c.classList.add('ok');open=[];matched+=2;
+      if(matched===deck.length){const best=ld('lp-mem',0);const nb=!best||moves<best;if(nb)sv('lp-mem',moves);$('mb').textContent=nb?moves:best;$('mmsg').textContent=`Done in ${moves} moves!${nb?' New best ♡':''}`}}
+    else{lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');a.setAttribute('aria-label','Card');c.setAttribute('aria-label','Card');open=[];lock=false},800)}}});
+$('mnew').addEventListener('click',newMem);newMem();
+/* word scramble */
+const WORDS=[['BIYAHE','What you\u2019re on right now'],['PASALUBONG','What everyone at home expects'],['SUNRISE','Look right around 6 AM'],['TICKET','Seat 8, Baliwag'],['LAKE','Your 4 PM date'],['PALAY','Fields you\u2019ll pass a lot'],['KALABAW','Count them out the window'],['SELFIE','Required at every stop'],['MERIENDA','Snack time'],['TERMINAL','Where the bus stops'],['CARDIGAN','Your aircon armor'],['PAHINGA','What this trip is for'],['MASAYA','How you\u2019ll feel later'],['CHRISTMAS','San Jose is its capital in Nueva Ecija'],['POWERBANK','Your phone\u2019s best friend'],['KAPE','First thing you\u2019ll want at 4 AM']];
+let wq=[],wi=-1,cur='',score=0,streak=0;
+const scram=w=>{let a;do{a=w.split('').sort(()=>Math.random()-.5).join('')}while(a===w&&w.length>2);return a};
+const nextW=()=>{if(!wq.length)wq=[...WORDS].sort(()=>Math.random()-.5);const[w,h]=wq.pop();cur=w;$('sl').textContent=scram(w);$('sh').textContent='Hint: '+h;$('si').value='';$('sfb').textContent=''};
+$('sf').addEventListener('submit',e=>{e.preventDefault();const g=$('si').value.trim().toUpperCase().replace(/\s+/g,'');if(!g)return;
+  if(g===cur){score++;streak++;$('sfb').textContent=['Tama! ♡','Galing mo!','Yes, girl!','Ang talino!'][streak%4];$('sfb').style.color='var(--rose)';setTimeout(nextW,900)}
+  else{streak=0;$('sfb').textContent='Hindi pa, try again ♡';$('sfb').style.color='var(--soft)'}
+  $('ss').textContent=score;$('sk').textContent=streak});
+$('sskip').addEventListener('click',()=>{streak=0;$('sk').textContent=0;$('sfb').textContent='It was '+cur;setTimeout(nextW,1100)});
+nextW();
+/* catch the bows */
+const CI={bow:'<svg viewBox="0 0 100 100"><path d="M50 50 C30 25 10 30 12 50 C10 70 30 75 50 50Z M50 50 C70 25 90 30 88 50 C90 70 70 75 50 50Z" fill="#e2557f"/><circle cx="50" cy="50" r="9" fill="#b83a62"/></svg>',heart:'<svg viewBox="0 0 100 100"><path d="M50 84 C18 62 12 40 26 28 C36 20 48 26 50 36 C52 26 64 20 74 28 C88 40 82 62 50 84Z" fill="#ff8fb0"/></svg>',
+ clock:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="32" fill="#5a1630"/><circle cx="50" cy="54" r="25" fill="#fff"/><path d="M50 54 V38 M50 54 H62" stroke="#5a1630" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="24" r="10" fill="#5a1630"/><circle cx="74" cy="24" r="10" fill="#5a1630"/></svg>'};
+let cScore=0,cT=0,cRun=null,cSp=null,raf=null;const cf=$('cf');const items=new Set();
+const drop=()=>{const r=Math.random(),k=r<.25?'clock':r<.62?'bow':'heart';const b=document.createElement('button');b.className='it';b.dataset.k=k;b.setAttribute('aria-label',k==='clock'?'Alarm clock, avoid':'Bow');b.innerHTML=CI[k];
+  b._x=Math.random()*(cf.clientWidth-48);b._y=-50;b._v=1.6+Math.random()*1.8+(30-cT)*.05;b.style.left=b._x+'px';cf.appendChild(b);items.add(b)};
+const loop=()=>{for(const b of items){b._y+=b._v;b.style.transform=`translateY(${b._y+50}px)`;if(b._y>cf.clientHeight){b.remove();items.delete(b)}}if(cRun)raf=requestAnimationFrame(loop)};
+cf.addEventListener('pointerdown',e=>{const b=e.target.closest('.it');if(!b||!cRun)return;e.preventDefault();cScore+=b.dataset.k==='clock'?-3:b.dataset.k==='heart'?2:1;cScore=Math.max(0,cScore);$('cs').textContent=cScore;b.remove();items.delete(b)});
+const endC=()=>{clearInterval(cRun);clearInterval(cSp);cRun=null;cancelAnimationFrame(raf);items.forEach(b=>b.remove());items.clear();const best=ld('lp-catch',0),nb=cScore>best;if(nb)sv('lp-catch',cScore);$('cb').textContent=Math.max(best,cScore);
+  $('co').innerHTML=`<b>${cScore} points!</b><span>${cScore>=40?'Coquette queen ♡':cScore>=20?'Cute! One more round?':'Antok pa yata. Kape muna ♡'}${nb?' New best!':''}</span><button class="pill" id="cgo2">Play again</button>`;$('co').hidden=false;$('cgo2').addEventListener('click',startC)};
+const startC=()=>{cScore=0;cT=30;$('cs').textContent=0;$('ct').textContent=30;$('co').hidden=true;cSp=setInterval(drop,520);cRun=setInterval(()=>{cT--;$('ct').textContent=cT;if(cT<=0)endC()},1000);raf=requestAnimationFrame(loop)};
+$('cgo').addEventListener('click',startC);$('cb').textContent=ld('lp-catch',0);
+/* window bingo */
+const WB=['Kalabaw','Rice field','Jeepney','Tricycle','Sari-sari store','Church','Sunrise','Gas station','Bridge','Christmas lights','Mountains','A dog on the road'];
+let wb=ld('lp-wb',{});
+const drawWB=()=>{$('wb').innerHTML=WB.map((t,i)=>`<button class="${wb[i]?'on':''}" data-i="${i}" aria-pressed="${!!wb[i]}">${t}</button>`).join('');const n=WB.filter((_,i)=>wb[i]).length;$('wn').textContent=n;$('wmsg').textContent=n===12?'BINGO! You saw everything ♡':''};
+$('wb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wb[b.dataset.i]=!wb[b.dataset.i];sv('lp-wb',wb);drawWB()});
+$('wreset').addEventListener('click',()=>{wb={};sv('lp-wb',wb);drawWB()});drawWB();
 }
 </script>
 </body>
